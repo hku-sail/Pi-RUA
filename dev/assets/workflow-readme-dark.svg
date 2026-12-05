@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 260" width="960" height="260" role="img" aria-label="Pi-RUA Three-Step Workflow: One Config to Harness, Run ./exp, Inspect and Export (Dark)">
+  <defs>
+    <style>
+      .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+    <filter id="card-shadow-dark" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3.5" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+    <marker id="arrow-terracotta-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#E47B54"/>
+    </marker>
+    <marker id="arrow-slate-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6EA4CC"/>
+    </marker>
+    <clipPath id="clip-c1-d"><rect x="20" y="16" width="284" height="196" rx="12"/></clipPath>
+    <clipPath id="clip-c2-d"><rect x="338" y="16" width="284" height="196" rx="12"/></clipPath>
+    <clipPath id="clip-c3-d"><rect x="656" y="16" width="284" height="196" rx="12"/></clipPath>
+  </defs>
+
+  <!-- Warm dark canvas -->
+  <rect x="1.5" y="1.5" width="957" height="257" rx="16" fill="#161412" stroke="#332E29" stroke-width="1.5"/>
+
+  <!-- STEP 01: One Config -> Harness -->
+  <g filter="url(#card-shadow-dark)">
+    <rect x="20" y="16" width="284" height="196" rx="12" fill="#201D1A" stroke="#3B352F" stroke-width="1.25"/>
+  </g>
+  <rect x="20" y="16" width="284" height="4.5" fill="#E47B54" clip-path="url(#clip-c1-d)"/>
+
+  <rect x="36" y="32" width="34" height="22" rx="11" fill="#2E1E18" stroke="#6B3826" stroke-width="1"/>
+  <text x="53" y="47" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#E47B54">01</text>
+  <text x="80" y="48" class="sans" font-size="15.5" font-weight="700" fill="#F5F1EB">One Config &#8594; Harness</text>
+  <line x1="36" y1="64" x2="288" y2="64" stroke="#332E29" stroke-width="1"/>
+
+  <!-- Signature box -->
+  <rect x="36" y="74" width="252" height="44" rx="8" fill="#2E1E18" stroke="#6B3826" stroke-width="1"/>
+  <text x="162" y="92" text-anchor="middle" class="mono" font-size="12" font-weight="600" fill="#F4A98B">benchmark + taskset</text>
+  <text x="162" y="110" text-anchor="middle" class="mono" font-size="12" font-weight="600" fill="#F4A98B">+ protocol + model</text>
+
+  <!-- Bullets -->
+  <circle cx="42" cy="136" r="2.8" fill="#E47B54"/>
+  <text x="52" y="140" class="sans" font-size="12" fill="#F5F1EB">Codex &#183; Claude Code &#183; Pi Agent</text>
+  <text x="52" y="156" class="sans" font-size="12" fill="#BDB5AA">+ prompts, skills &amp; MCP tools</text>
+
+  <circle cx="42" cy="178" r="2.8" fill="#E47B54"/>
+  <text x="52" y="182" class="sans" font-size="12.5" fill="#F5F1EB">Freezes immutable snapshot</text>
+  <text x="52" y="198" class="sans" font-size="12.5" fill="#BDB5AA">verified by <tspan class="mono" font-size="12" font-weight="600" fill="#F4A98B">harness_sha256</tspan></text>
+
+  <!-- Arrow 01 -> 02 -->
+  <line x1="308" y1="114" x2="332" y2="114" stroke="#E47B54" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow-terracotta-d)"/>
+
+  <!-- STEP 02: Run ./exp -->
+  <g filter="url(#card-shadow-dark)">
+    <rect x="338" y="16" width="284" height="196" rx="12" fill="#201D1A" stroke="#3B352F" stroke-width="1.25"/>
+  </g>
+  <rect x="338" y="16" width="284" height="4.5" fill="#6EA4CC" clip-path="url(#clip-c2-d)"/>
+
+  <rect x="354" y="32" width="34" height="22" rx="11" fill="#19242E" stroke="#335068" stroke-width="1"/>
+  <text x="371" y="47" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#6EA4CC">02</text>
+  <text x="398" y="48" class="sans" font-size="16" font-weight="700" fill="#F5F1EB">Run <tspan class="mono" font-size="15.5" fill="#6EA4CC">./exp</tspan></text>
+  <line x1="354" y1="64" x2="606" y2="64" stroke="#332E29" stroke-width="1"/>
+
+  <!-- Signature box -->
+  <rect x="354" y="74" width="252" height="44" rx="8" fill="#19242E" stroke="#335068" stroke-width="1"/>
+  <text x="480" y="92" text-anchor="middle" class="mono" font-size="12" font-weight="600" fill="#9DC6E3">plan &#8594; doctor</text>
+  <text x="480" y="110" text-anchor="middle" class="mono" font-size="12" font-weight="600" fill="#9DC6E3">&#8594; preflight &#8594; launch</text>
+
+  <!-- Bullets -->
+  <circle cx="360" cy="136" r="2.8" fill="#6EA4CC"/>
+  <text x="370" y="140" class="sans" font-size="12.5" fill="#F5F1EB">Dynamic multi-GPU worklist</text>
+  <text x="370" y="156" class="sans" font-size="12.5" fill="#BDB5AA">+ durable <tspan class="mono" font-size="12" font-weight="600" fill="#9DC6E3">AttemptStore</tspan></text>
+
+  <circle cx="360" cy="178" r="2.8" fill="#6EA4CC"/>
+  <text x="370" y="182" class="sans" font-size="12.5" fill="#F5F1EB">10 simulator &amp; robot adapters</text>
+  <text x="370" y="198" class="sans" font-size="12.5" fill="#BDB5AA">dispatched via MCP &amp; HTTP</text>
+
+  <!-- Arrow 02 -> 03 -->
+  <line x1="626" y1="114" x2="650" y2="114" stroke="#6EA4CC" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow-slate-d)"/>
+
+  <!-- STEP 03: Inspect & Export -->
+  <g filter="url(#card-shadow-dark)">
+    <rect x="656" y="16" width="284" height="196" rx="12" fill="#201D1A" stroke="#3B352F" stroke-width="1.25"/>
+  </g>
+  <rect x="656" y="16" width="284" height="4.5" fill="#45B07A" clip-path="url(#clip-c3-d)"/>
+
+  <rect x="672" y="32" width="34" height="22" rx="11" fill="#162920" stroke="#27573F" stroke-width="1"/>
+  <text x="689" y="47" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#45B07A">03</text>
+  <text x="716" y="48" class="sans" font-size="16" font-weight="700" fill="#F5F1EB">Inspect &amp; Export</text>
+  <line x1="672" y1="64" x2="924" y2="64" stroke="#332E29" stroke-width="1"/>
+
+  <!-- Signature box -->
+  <rect x="672" y="74" width="252" height="44" rx="8" fill="#162920" stroke="#27573F" stroke-width="1"/>
+  <text x="798" y="92" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#88D6AE">Live SSE Dashboard</text>
+  <text x="798" y="110" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#88D6AE">&amp; 3D Trace Viewer</text>
+
+  <!-- Bullets -->
+  <circle cx="678" cy="136" r="2.8" fill="#45B07A"/>
+  <text x="688" y="140" class="sans" font-size="12.5" fill="#F5F1EB">Synchronized multi-view RGB,</text>
+  <text x="688" y="156" class="sans" font-size="12.5" fill="#BDB5AA">tool receipts &amp; episode diff</text>
+
+  <circle cx="678" cy="178" r="2.8" fill="#45B07A"/>
+  <text x="688" y="182" class="sans" font-size="12.5" fill="#F5F1EB">ATIF-v1.8 Parquet &#8594; SFT export</text>
+  <text x="688" y="198" class="mono" font-size="11.5" font-weight="600" fill="#88D6AE">openai_messages / ms_swift</text>
+
+  <!-- Footer bar -->
+  <rect x="20" y="222" width="920" height="26" rx="8" fill="#201D1A" stroke="#332E29" stroke-width="1"/>
+  <text x="480" y="239" text-anchor="middle" class="sans" font-size="12" font-weight="500" fill="#BDB5AA">
+    New runs pick up config/prompt/skill edits &#183; Active &amp; resumed runs keep frozen snapshots
+  </text>
+</svg>
