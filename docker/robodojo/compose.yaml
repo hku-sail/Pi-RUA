@@ -1,0 +1,24 @@
+services:
+  simulator:
+    image: ${ROBODOJO_IMAGE:-robodojo:local}
+    init: true
+    shm_size: 8gb
+    environment:
+      OMNI_KIT_ACCEPT_EULA: ${OMNI_KIT_ACCEPT_EULA:?Set YES after accepting the NVIDIA Omniverse EULA}
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility,graphics,display
+    ports:
+      - "127.0.0.1:${ROBODOJO_PORT:-18760}:18760"
+    volumes:
+      - ${ROBODOJO_ASSETS:?Set absolute path to Assets}:/opt/assets:ro
+      - ${ROBODOJO_OUTPUTS:-./outputs}:/outputs
+      - kit-cache:/cache
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["${ROBODOJO_GPU:-0}"]
+              capabilities: [gpu]
+    command: [serve, --task, "${ROBODOJO_TASK:-push_T}", --run-id, "${ROBODOJO_RUN_ID:-smoke}", --no-depth]
+volumes:
+  kit-cache:

@@ -1,0 +1,8 @@
+name: robodojo
+description: "RoboDojo frozen-layout dual-arm manipulation in Isaac Sim"
+env_ref: robodojo
+integration: robodojo
+backend: local_venv
+cameras: [head, left_wrist, right_wrist]
+native_env:
+  PYTHONDONTWRITEBYTECODE: "1"

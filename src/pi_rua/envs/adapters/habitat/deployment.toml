@@ -1,0 +1,11 @@
+name = "r2r-ce"
+alias = "r2r_ce"
+python = "python3.11"
+imports = ["habitat_sim", "embodiedscore_envs"]
+constraints = ["numpy==1.26.4", "pillow==10.4.0"]
+packages = [
+    "habitat-sim @ https://github.com/jianzhou0420/EmbodiedScore-habitat/releases/download/v0.3.3-es.1/habitat_sim-0.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl#sha256=1a43ff35f1dabf256e0e6b7be58809b24e1c933abb19185197393f14f3d6aea8",
+    "embodiedscore-envs @ git+https://github.com/jianzhou0420/EmbodiedScore-envs.git@0905ede9de9d9cd8707c00cd3f32fb5c72689b8b",
+    "numpy==1.26.4",
+    "pillow==10.4.0",
+]

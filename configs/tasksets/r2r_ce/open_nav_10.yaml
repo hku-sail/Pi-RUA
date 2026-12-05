@@ -1,0 +1,15 @@
+name: r2r_ce/open_nav_10
+description: "First ten official episode IDs in the fixed OpenNav-100 manifest"
+benchmark: r2r_ce
+mode: seed_grid
+tasks:
+  - id: '7'
+  - id: '11'
+  - id: '13'
+  - id: '40'
+  - id: '42'
+  - id: '52'
+  - id: '70'
+  - id: '94'
+  - id: '116'
+  - id: '140'

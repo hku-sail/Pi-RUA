@@ -1,0 +1,79 @@
+name: deepseek_r2r_ce_open_nav_100_pi_agent_c1_baseline_v2
+description: "DeepSeek official on full 100 R2R-CE OpenNav-100 RGB navigation episodes via Pi Coding Agent — C1 Baseline v2 (vln_rgb_guided_v2 + identity)"
+
+benchmark: r2r_ce
+taskset: r2r_ce/open_nav_100
+protocol: vln_rgb_guided_v2
+model: deepseek_official
+
+harness_overrides:
+  agent:
+    backend: pi_agent
+    image_format: lossless_webp
+    sdk_tools:
+      mode: mcp_only
+      allow_capabilities: []
+      allow_builtins: []
+
+  sensors:
+    cameras: [ego]
+    image_size: 512
+    strict_image_size_check: true
+    depth: false
+    calibration:
+      intrinsics: false
+      extrinsics: false
+
+  prompts:
+    core_file: context/prompts/domains/vln_common_core.md
+    system_files:
+      - context/prompts/general/vln_guided_v2.md
+    hint: null
+
+  skills:
+    enabled: true
+    writing: false
+    root: context/skills
+    disclosure_mode: mcp_unified
+    auto_filter_by_capabilities: true
+    event_routing: true
+    select:
+      - nav-obstacle-and-doorway-recovery
+      - nav-staircase-navigation
+      - nav-disorientation-reset
+      - nav-stop-check
+
+  mcp_tools:
+    view_env_state: false
+    capture_scene: false
+    locate: false
+    move: false
+    grasp: false
+    release: false
+    hold: false
+    finish: false
+    navigation:
+      enabled: true
+      observe_after_step: true
+      visual_progress: true
+      stagnant_mae_threshold: 2.5
+
+  execution:
+    tool_return_mode: immediate
+    resource_scheduling: per-resource
+    model_parallel_tool_calls: false
+    max_turns: 200
+    episode_timeout_s: 3600
+    context_policy: identity
+    context_options:
+      max_input_tokens: null
+      target_input_tokens: null
+
+execution:
+  repeats: 1
+  concurrency: 64
+  gpus: [0, 1, 2, 3]
+  base_port: 19900
+  stop_on_invalid: false
+
+tags: [vln, r2r_ce, rgb, pi_agent, c1_baseline_v2, v2, deepseek, identity, open_nav_100]

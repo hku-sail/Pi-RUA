@@ -1,0 +1,90 @@
+schema_version: 2
+name: robotwin_smoke
+description: "Bounded Direct RGB Harness v2 protocol for testing RoboTwin evaluation startup"
+
+agent:
+  backend: auto
+  interaction_mode: tool_calling
+  sdk_tools:
+    mode: mcp_only
+    allow_capabilities: []
+    allow_builtins: []
+  image_format: lossless_webp
+  codex:
+    base_prompt: robot
+    web_search: disabled
+    mcp_parallel_dispatch: false
+  claude_code:
+    effort: inherit
+    max_budget_usd: null
+
+prompts:
+  core_file: context/prompts/domains/manipulation_common_core.md
+  system_files:
+    - context/prompts/general/manipulation_v1.md
+  hint: null
+
+skills:
+  enabled: true
+  writing: false
+  root: context/skills
+  disclosure_mode: mcp_unified
+  auto_filter_by_capabilities: true
+  select:
+    - evidence-driven-gripper
+    - rgb-grounding
+    - pose-targeting
+    - grasp-geometry
+    - held-object-geometry
+    - placement-and-engagement
+    - contact-effect
+    - motion-recovery
+    - robotwin
+
+mcp_tools:
+  view_env_state: true
+  capture_scene: true
+  locate:
+    enabled: true
+    methods: [triangulate]
+    sam3: false
+  crop_zoom: false
+  move:
+    enabled: true
+    max_steps_per_call: 32
+  grasp: true
+  release: true
+  hold: true
+  finish: true
+
+sensors:
+  cameras: [head_camera, left_camera, right_camera]
+  image_size: 320
+  strict_image_size_check: false
+  depth: false
+  calibration:
+    intrinsics: true
+    extrinsics: true
+
+presentation:
+  mode: compact
+  calibration_delta: "off"
+  short_snapshot_ids: true
+
+execution:
+  tool_return_mode: immediate
+  resource_scheduling: per-resource
+  model_parallel_tool_calls: true
+  max_turns: 16
+  episode_timeout_s: 240
+  context_policy: identity
+
+guardrails:
+  require_observation_after_motion: false
+  oracle_require_native_ended: false
+  max_stagnant_calls: null
+
+telemetry:
+  level: standard
+  save_exchanges: true
+  strict_startup_audit: true

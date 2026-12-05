@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Pi-RUA · Experiments Hub &amp; Online Dashboard</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a34f36'/%3E%3Cg fill='none' stroke='%23fff5ea' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 12.2C7.8 9.7 9.3 8.8 11.7 8.8H25'/%3E%3Cpath d='M13.2 9.1C12.7 14.9 11.9 19.6 10.6 23.2'/%3E%3Cpath d='M19.8 9.1L18.6 20.6C18.4 22.5 19.4 23.2 21 23.2C22 23.2 22.7 22.6 23.2 21.8'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/dashboard-fonts/type.css">
+  <link rel="stylesheet" href="/dashboard.css">
+</head>
+<body>
+  <!-- Fixed Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="brand" href="#hub" id="brandHomeLink">
+          <span class="brand-mark" aria-hidden="true"><svg class="brand-pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9.0C5.1 6.9 6.3 6.2 8.2 6.2H19.5M9.7 6.4C9.3 11.2 8.7 15.2 7.6 17.8M15.1 6.4L14.1 15.7C13.9 17.3 14.7 17.9 16.0 17.9C16.9 17.9 17.5 17.4 17.9 16.7"/></svg></span>
+          <span class="brand-name">Pi-RUA</span>
+          <span class="brand-tag">Hub</span>
+        </a>
+        <nav id="workspaceNav" class="ws-nav" aria-label="Workspace sections">
+          <button type="button" class="ws-nav-btn active" data-ws-view="hub">Experiments <small id="navHubCount">0</small></button>
+          <button type="button" class="ws-nav-btn" data-ws-view="monitor">Monitor</button>
+          <button type="button" class="ws-nav-btn" data-ws-view="compare">Compare <small id="navCompareCount" hidden>0</small></button>
+          <button type="button" class="ws-nav-btn" data-ws-view="recipes">Recipes</button>
+        </nav>
+        <div class="batch-picker" id="topbarBatchPicker" hidden>
+          <label for="batchSelect" class="sr-only">Evaluation batch</label>
+          <select id="batchSelect" class="select select-batch" aria-label="Select evaluation batch"></select>
+        </div>
+        <span id="watchBadge" class="watch-badge" hidden title="Watching directories for live runs"></span>
+      </div>
+
+      <div class="topbar-right">
+        <div id="health" class="live-pill connecting">
+          <span class="live-dot"></span>
+          <span id="healthText">Connecting…</span>
+        </div>
+        <div class="nav-links">
+          <button id="openPricingBtn" type="button" class="btn btn-ghost btn-sm" title="Configure model context window & token pricing">
+            <svg class="icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 4.5v7M10 6.2c0-.9-.9-1.5-2-1.5s-2 .6-2 1.5c0 .8.7 1.2 2 1.5 1.3.3 2 .7 2 1.6 0 .9-.9 1.5-2 1.5s-2-.6-2-1.5"/></svg>
+            <span id="pricingBtnLabel">Pricing</span>
+          </button>
+          <a aria-label="Open Trace Viewer" id="navTrace" class="btn btn-primary btn-sm" href="/trace#/overview" title="Explore trajectories and conversations" hidden>
+            <svg class="icon" viewBox="0 0 16 16"><path d="M2.5 4h11M2.5 8h7M2.5 12h9M12.5 9.5l2 2-2 2"/></svg>
+            <span>Trace Viewer</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- New Live Run Detected Banner -->
+    <div id="newRunBanner" class="live-discovery-banner" hidden>
+      <div class="live-discovery-left">
+        <span class="live-pulse-dot" aria-hidden="true"></span>
+        <span id="newRunText">New running experiment detected</span>
+      </div>
+      <div class="live-discovery-actions">
+        <button id="switchNewRunBtn" type="button" class="btn btn-primary btn-xs">Switch to live run</button>
+        <button id="dismissNewRunBtn" type="button" class="btn btn-ghost btn-xs">Dismiss</button>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         VIEW 1: EXPERIMENTS HUB (Catalog, Tags/Notes/Pin, Multi-Select Compare)
+         ==================================================================== -->
+    <div id="view-hub" class="ws-view">
+      <section class="hub-headline">
+        <div>
+          <div class="eyebrow"><span>WORK_DIRS REGISTRY</span><span aria-hidden="true">/</span><span id="hubControlModeBadge">Metadata-only safe mode</span></div>
+          <h1 class="page-title">Experiments Hub</h1>
+        </div>
+        <div class="hub-headline-actions">
+          <a id="hubBenchmarksTraceBtn" class="btn btn-secondary btn-sm" href="/trace#/benchmarks" hidden>Benchmarks in Trace ↗</a>
+          <button id="hubRefreshBtn" type="button" class="btn btn-secondary btn-sm">Refresh runs</button>
+          <button id="hubGotoRecipesBtn" type="button" class="btn btn-primary btn-sm">Browse Recipes ↗</button>
+        </div>
+      </section>
+
+      <div id="hubSummaryStrip" class="telemetry-strip" aria-label="Workspace experiments summary"></div>
+
+      <!-- Multi-Select Compare Bar -->
+      <div id="hubCompareBar" class="compare-sel-bar" hidden>
+        <div class="compare-sel-left">
+          <strong id="hubCompareLabel">0 selected</strong>
+          <div id="hubComparePills" class="compare-sel-pills"></div>
+        </div>
+        <div class="compare-sel-actions">
+          <button id="hubCompareClearBtn" type="button" class="btn btn-ghost btn-xs">Clear</button>
+          <a id="hubCompareTraceBtn" class="btn btn-secondary btn-sm" href="/trace#/compare" hidden>Compare in Trace ↗</a>
+          <button id="hubCompareGoBtn" type="button" class="btn btn-primary btn-sm" disabled>Compare selected →</button>
+        </div>
+      </div>
+
+      <section class="card table-card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h2 class="card-title">All experiments</h2>
+            <span id="hubTableCount" class="pill-count">0</span>
+          </div>
+          <div class="filter-bar">
+            <div class="search-wrap">
+              <svg class="icon search-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>
+              <input id="hubSearch" class="input" type="search" placeholder="Search runs, models, protocols, tags, notes…" aria-label="Search experiments">
+            </div>
+            <div id="hubStateFilter" class="segmented segmented-xs" role="group" aria-label="Filter experiments">
+              <button type="button" class="seg-btn active" data-hub-filter="all">All</button>
+              <button type="button" class="seg-btn" data-hub-filter="live">Live</button>
+              <button type="button" class="seg-btn" data-hub-filter="pinned">Pinned ★</button>
+              <button type="button" class="seg-btn" data-hub-filter="official">Official</button>
+              <button type="button" class="seg-btn" data-hub-filter="pilot">Pilot</button>
+            </div>
+            <select id="hubBenchFilter" class="select select-sm" aria-label="Filter by benchmark">
+              <option value="all">All benchmarks</option>
+            </select>
+            <select id="hubTasksetFilter" class="select select-sm" aria-label="Filter by taskset">
+              <option value="all">All tasksets</option>
+            </select>
+            <select id="hubSort" class="select select-sm" aria-label="Sort experiments">
+              <option value="default">Live &amp; Pinned first</option>
+              <option value="newest">Newest updated</option>
+              <option value="pass_desc">Highest pass rate</option>
+              <option value="tokens_desc">Most tokens</option>
+              <option value="cost_desc">Highest cost</option>
+            </select>
+            <label class="hub-toggle-hidden">
+              <input type="checkbox" id="hubShowHidden">
+              <span>Show originals / hidden</span>
+            </label>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table hub-table">
+            <thead>
+              <tr>
+                <th class="hub-col-chk"><span class="sr-only">Compare</span></th>
+                <th class="hub-col-pin"><span class="sr-only">Pin</span></th>
+                <th>Experiment &amp; Note</th>
+                <th>Model / Protocol</th>
+                <th>State &amp; Progress</th>
+                <th>Pass Rate</th>
+                <th class="num">Tokens / Cache</th>
+                <th class="num">Est. Cost</th>
+                <th class="num">Updated</th>
+                <th class="actions-col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="hubTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ====================================================================
+         VIEW 2: SINGLE-EXPERIMENT ONLINE MONITOR (Traj + Config + Logs + Retry)
+         ==================================================================== -->
+    <div id="view-monitor" class="ws-view" hidden>
+      <!-- Batch Overview Header -->
+      <section class="section-batch" aria-labelledby="batchTitle">
+        <div class="batch-headline">
+          <div>
+            <div class="eyebrow">
+              <button type="button" class="eyebrow-back" id="backToHubBtn">← All experiments</button>
+              <span aria-hidden="true">·</span>
+              <span id="batchModel"></span>
+              <span aria-hidden="true">/</span>
+              <span id="batchBaseline"></span>
+            </div>
+            <div class="batch-title-row">
+              <h1 id="batchTitle" class="page-title">Batch overview</h1>
+              <button type="button" id="monitorPinBtn" class="icon-btn pin-btn" title="Pin experiment to top of Hub" aria-label="Pin experiment">☆</button>
+              <span id="monitorTagBadge" class="tag-pill" hidden></span>
+              <button type="button" id="monitorEditMetaBtn" class="btn btn-ghost btn-xs" title="Edit tag & note">✎ Note / Tag</button>
+            </div>
+            <p id="monitorNoteLine" class="batch-note-line" hidden></p>
+          </div>
+          <div id="batchMetaRight" class="batch-meta-right"></div>
+        </div>
+        <div class="overview-layout">
+          <div id="batchKpis" class="overview-stats" aria-busy="true">Loading results…</div>
+          <div id="scenePreview" class="scene-preview"></div>
+        </div>
+        <!-- Online Batch Telemetry Strip -->
+        <div id="batchTelemetryStrip" class="telemetry-strip" aria-label="Batch token, context, cache and cost metrics"></div>
+      </section>
+
+      <!-- Monitor Sub-View Switcher (Tasks | Config | Live Logs | Retry Builder) -->
+      <div id="monitorSubTabs" class="monitor-subtabs" role="tablist" aria-label="Experiment panels">
+        <button type="button" class="subtab-btn active" data-mon-sub="tasks" role="tab" aria-selected="true">Tasks &amp; Live Traj</button>
+        <button type="button" class="subtab-btn" data-mon-sub="config" role="tab" aria-selected="false">Config Snapshot</button>
+        <button type="button" class="subtab-btn" data-mon-sub="logs" role="tab" aria-selected="false">Live Logs <small id="monLogBadge"></small></button>
+        <button type="button" class="subtab-btn" data-mon-sub="retry" role="tab" aria-selected="false">Retry Builder <small id="monRetryBadge"></small></button>
+      </div>
+
+      <!-- SUB-VIEW A: Tasks Table / Live Grid -->
+      <div id="monSub-tasks" class="mon-subview">
+        <section class="suite-section" aria-label="Filter by suite"><div id="suiteStrip" class="suite-strip" hidden></div></section>
+
+        <section class="card table-card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2 class="card-title">Task results</h2>
+              <span id="tableCount" class="pill-count">0</span>
+            </div>
+            <div class="filter-bar">
+              <div id="viewModeToggle" class="segmented segmented-xs" role="group" aria-label="Task view mode">
+                <button type="button" class="seg-btn active" data-view="table">Table</button>
+                <button type="button" class="seg-btn" data-view="grid">Live Grid</button>
+              </div>
+              <div class="search-wrap">
+                <svg class="icon search-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>
+                <input id="taskSearch" class="input" type="search" placeholder="Search tasks, suites, errors…" aria-label="Search tasks">
+              </div>
+              <div id="statusFilter" class="segmented" role="group" aria-label="Filter by outcome">
+                <button type="button" class="seg-btn active" data-status="all">All</button>
+                <button type="button" class="seg-btn" data-status="running">Running</button>
+                <button type="button" class="seg-btn" data-status="success">Passed</button>
+                <button type="button" class="seg-btn" data-status="failure">Failed</button>
+                <button type="button" class="seg-btn" data-status="invalid">Invalid</button>
+              </div>
+              <select id="taskSort" class="select select-sm" aria-label="Sort tasks">
+                <option value="index">Task order</option>
+                <option value="running_first">Running first</option>
+                <option value="context_desc">Highest context</option>
+                <option value="cost_desc">Highest cost</option>
+                <option value="tokens_desc">Most tokens</option>
+                <option value="cache_asc">Lowest cache hit</option>
+                <option value="elapsed_desc">Longest duration</option>
+                <option value="steps_desc">Most steps</option>
+                <option value="turns_desc">Most turns</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="tableViewWrap" class="table-scroll">
+            <table class="data-table tasks-table">
+              <thead>
+                <tr>
+                  <th>Task</th>
+                  <th>Outcome</th>
+                  <th title="Simulation steps executed / budget">Steps</th>
+                  <th class="num col-turns" title="Execution commands issued to the environment (move, grasp/grip, release, hold, finish, ...)">Turns</th>
+                  <th class="col-context">Context</th>
+                  <th class="num col-io">Cum In / Out</th>
+                  <th class="num col-cache">Cache Hit</th>
+                  <th class="num col-cost">Est. Cost</th>
+                  <th class="num col-dur">Duration</th>
+                  <th class="actions-col">Trajectory</th>
+                </tr>
+              </thead>
+              <tbody id="results"></tbody>
+            </table>
+          </div>
+
+          <div id="liveGridWrap" class="live-grid" hidden></div>
+        </section>
+      </div>
+
+      <!-- SUB-VIEW B: Config Snapshot -->
+      <div id="monSub-config" class="mon-subview" hidden>
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2 class="card-title">Config Snapshot</h2>
+              <span id="configSourceMeta" class="card-meta">—</span>
+            </div>
+            <div class="card-tools-inline">
+              <input id="configSearch" class="input input-xs" type="search" placeholder="Filter config lines…" aria-label="Filter config">
+              <button id="copyConfigBtn" type="button" class="btn btn-secondary btn-xs">Copy YAML</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <pre id="configYamlBody" class="code-block code-block-tall">Loading config snapshot…</pre>
+          </div>
+        </section>
+      </div>
+
+      <!-- SUB-VIEW C: Live Logs -->
+      <div id="monSub-logs" class="mon-subview" hidden>
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2 class="card-title">Live Logs</h2>
+              <span id="logFileMeta" class="card-meta">—</span>
+            </div>
+            <div class="filter-bar">
+              <select id="logFileSelect" class="select select-sm" aria-label="Select log file"></select>
+              <select id="logTailSelect" class="select select-sm" aria-label="Line limit">
+                <option value="120">Last 120 lines</option>
+                <option value="300" selected>Last 300 lines</option>
+                <option value="1000">Last 1000 lines</option>
+              </select>
+              <input id="logFilterInput" class="input input-xs" type="search" placeholder="Filter (e.g. 429, ERROR)…" aria-label="Filter log lines">
+              <button id="logAutoTailBtn" type="button" class="btn btn-xs follow-btn active" aria-pressed="true">
+                <span class="follow-dot" aria-hidden="true"></span>
+                <span>Auto-tail</span>
+              </button>
+              <button id="logRefreshBtn" type="button" class="btn btn-ghost btn-xs">Refresh</button>
+              <button id="copyLogBtn" type="button" class="btn btn-secondary btn-xs">Copy</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div id="logViewerBody" class="log-viewer" role="log" aria-live="polite">Select a log file…</div>
+          </div>
+        </section>
+      </div>
+
+      <!-- SUB-VIEW D: Retry Failed / Invalid Command Builder -->
+      <div id="monSub-retry" class="mon-subview" hidden>
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2 class="card-title">Retry Failed &amp; Invalid Tasks</h2>
+              <span id="retrySummaryMeta" class="card-meta">Metadata-only safe mode · Generates ready-to-run commands</span>
+            </div>
+            <div class="card-tools-inline">
+              <button id="retrySelectInvalidBtn" type="button" class="btn btn-ghost btn-xs">Select invalid only</button>
+              <button id="retrySelectAllBadBtn" type="button" class="btn btn-ghost btn-xs">Select failed + invalid</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div id="retryBuilderBody"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         VIEW 3: MULTI-EXPERIMENT COMPARE & CONFIG DIFF STUDIO
+         ==================================================================== -->
+    <div id="view-compare" class="ws-view" hidden>
+      <section class="hub-headline">
+        <div>
+          <div class="eyebrow"><span>ABLATION &amp; DIFF STUDIO</span><span aria-hidden="true">/</span><span>2–4 runs side-by-side</span></div>
+          <h1 class="page-title">Compare experiments</h1>
+        </div>
+        <div class="hub-headline-actions">
+          <a id="compareTraceBtn" class="btn btn-primary btn-sm" href="/trace#/compare" hidden>Compare in Trace Viewer →</a>
+          <button id="compareCopyCliBtn" type="button" class="btn btn-secondary btn-sm">Copy <code>./exp compare</code> CLI</button>
+          <button id="compareSwapBtn" type="button" class="btn btn-ghost btn-sm">Swap baseline</button>
+        </div>
+      </section>
+
+      <!-- Compare Batch Picker -->
+      <section class="card compare-picker-card">
+        <div class="compare-picker-inner">
+          <div id="compareSlotPickers" class="compare-slots"></div>
+          <button id="compareAddSlotBtn" type="button" class="btn btn-secondary btn-sm">+ Add run</button>
+        </div>
+      </section>
+
+      <div id="compareContent" class="compare-stack"></div>
+    </div>
+
+    <!-- ====================================================================
+         VIEW 4: RECIPES LIBRARY & SAFE LAUNCH BUILDER
+         ==================================================================== -->
+    <div id="view-recipes" class="ws-view" hidden>
+      <section class="hub-headline">
+        <div>
+          <div class="eyebrow"><span>EXPERIMENTS/**/*.YAML</span><span aria-hidden="true">/</span><span>Safe command builder (metadata-only mode)</span></div>
+          <h1 class="page-title">Experiment recipes</h1>
+        </div>
+        <div class="hub-headline-actions">
+          <div class="search-wrap">
+            <svg class="icon search-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>
+            <input id="recipeSearch" class="input" type="search" placeholder="Search recipes, models, protocols…" aria-label="Search recipes">
+          </div>
+          <select id="recipeBenchFilter" class="select select-sm" aria-label="Filter recipes by benchmark">
+            <option value="all">All benchmarks</option>
+          </select>
+        </div>
+      </section>
+
+      <div class="recipes-split">
+        <div id="recipesList" class="recipes-list"></div>
+        <div id="recipeInspector" class="recipe-inspector card"></div>
+      </div>
+    </div>
+
+    <!-- Selected Episode Inspector (Shared Drawer) -->
+    <dialog id="inspector" class="inspector" aria-labelledby="epTitle">
+      <div class="drawer-inner">
+        <div class="inspector-bar">
+          <div class="inspector-title-wrap">
+            <div class="inspector-nav">
+              <button type="button" id="closeInspector" class="icon-btn close-panel" aria-label="Close task details" autofocus>×</button>
+              <button id="prevTask" type="button" class="icon-btn" title="Previous task ([)">‹</button>
+              <button id="nextTask" type="button" class="icon-btn" title="Next task (])">›</button>
+            </div>
+            <div class="inspector-heading">
+              <div class="inspector-title-row">
+                <h2 id="epTitle" class="inspector-title">—</h2>
+                <span id="epSuite" class="tag-subtle" hidden></span>
+                <span id="epBadge" class="status-badge neutral">—</span>
+              </div>
+              <div id="epSubtitle" class="inspector-sub">Select a task to inspect its run</div>
+            </div>
+          </div>
+          <div class="inspector-actions">
+            <label for="episode" class="sr-only">Choose task</label>
+            <select id="episode" class="select select-sm" aria-label="Switch task"></select>
+            <a id="epTraceLink" class="btn btn-primary btn-sm" href="/trace#/overview" hidden>
+              <svg class="icon" viewBox="0 0 16 16"><path d="M2.5 4h11M2.5 8h7M2.5 12h9M12.5 9.5l2 2-2 2"/></svg>
+              <span>Read trajectory</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="inspector-tabs" role="group" aria-label="Task details">
+          <button type="button" data-pane="evidence" aria-controls="pane-evidence" aria-pressed="true">Live Monitor</button>
+          <button type="button" data-pane="requests" aria-controls="pane-requests" aria-pressed="false">Requests</button>
+          <button type="button" data-pane="audit" aria-controls="pane-audit" aria-pressed="false">Diagnostics</button>
+        </div>
+
+        <!-- PANE 1: Unified Online Live Monitor -->
+        <div class="pane" id="pane-evidence">
+          <div id="onlineKpiRibbon" class="online-kpi-ribbon"></div>
+
+          <div class="online-split">
+            <div class="online-col-traj">
+              <section class="card">
+                <div class="card-header">
+                  <div class="card-title-group">
+                    <h3 class="card-title">Live Trajectory</h3>
+                    <span id="frameGroupMeta" class="card-meta">—</span>
+                  </div>
+                  <div class="frame-nav-btns">
+                    <button id="followLiveBtn" type="button" class="btn btn-xs follow-btn" title="Pin to latest observation during active runs">
+                      <span class="follow-dot" aria-hidden="true"></span>
+                      <span>Follow live</span>
+                    </button>
+                    <button id="framePrev" type="button" class="btn btn-ghost btn-xs" title="Previous observation">‹</button>
+                    <button id="frameNext" type="button" class="btn btn-ghost btn-xs" title="Next observation">›</button>
+                    <button id="frameLatest" type="button" class="btn btn-ghost btn-xs" title="Jump to latest observation">Latest</button>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div id="liveActivityBanner" class="live-activity-pill" hidden></div>
+                  <div id="actionRail" aria-label="Robot actions"></div>
+                  <div id="images" class="camera-grid"></div>
+                  <div id="trajTelemetryBox" class="traj-telemetry-box" hidden></div>
+                  <details id="actionDetail" class="action-detail" hidden></details>
+                  <a id="stepTrace" class="step-trace" hidden>View this step in Frames ↗</a>
+                  <div id="frameScrubberWrap" class="scrubber-wrap" hidden>
+                    <input id="frameSlider" type="range" min="0" max="0" value="0" step="1" aria-label="Observation frame">
+                    <div class="scrubber-foot">
+                      <span id="frameLabel" class="mono">—</span>
+                      <span id="frameBatchTag" class="muted">—</span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <div id="verdictEvidence"></div>
+            </div>
+
+            <div class="online-col-charts">
+              <section class="card chart-card">
+                <div class="card-header">
+                  <div class="card-title-group">
+                    <h3 class="card-title">Context usage</h3>
+                    <span id="ctxChartMeta" class="card-meta">—</span>
+                  </div>
+                  <div class="chart-legend">
+                    <span class="legend-item"><i class="swatch swatch-cache"></i>Cached</span>
+                    <span class="legend-item"><i class="swatch swatch-uncached"></i>Uncached</span>
+                  </div>
+                </div>
+                <div class="card-body chart-body">
+                  <div id="liveContextChart" class="chart-stage"></div>
+                </div>
+              </section>
+
+              <section class="card chart-card">
+                <div class="card-header">
+                  <div class="card-title-group">
+                    <h3 class="card-title">Cumulative Input / Output</h3>
+                    <span id="ioChartMeta" class="card-meta">—</span>
+                  </div>
+                  <div class="chart-legend">
+                    <span class="legend-item"><i class="swatch swatch-total"></i>Cum In</span>
+                    <span class="legend-item"><i class="swatch swatch-cache"></i>Cached In</span>
+                    <span class="legend-item"><i class="swatch swatch-output"></i>Cum Out</span>
+                  </div>
+                </div>
+                <div class="card-body chart-body">
+                  <div id="liveIoChart" class="chart-stage"></div>
+                </div>
+              </section>
+
+              <section class="card chart-card">
+                <div class="card-header">
+                  <div class="card-title-group">
+                    <h3 class="card-title">Cache hit rate</h3>
+                    <span id="cacheChartMeta" class="card-meta">—</span>
+                  </div>
+                  <div class="chart-legend">
+                    <span class="legend-item"><i class="swatch swatch-cache"></i>Hit %</span>
+                  </div>
+                </div>
+                <div class="card-body chart-body">
+                  <div id="liveCacheChart" class="chart-stage"></div>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h3 class="card-title">Tool calls</h3>
+                <span id="callCount" class="pill-count">0</span>
+              </div>
+              <div class="card-tools-inline">
+                <input id="toolSearch" class="input input-xs" type="search" placeholder="Filter tools…" aria-label="Filter tool calls">
+                <button id="toggleCalls" type="button" class="btn btn-ghost btn-xs">Show all</button>
+              </div>
+            </div>
+            <div class="card-body calls-body">
+              <div id="calls" class="calls-list"></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- PANE 2: Detailed Requests Breakdown -->
+        <div class="pane" id="pane-requests" hidden>
+          <div id="epKpis" class="kpi-grid kpi-grid-4"></div>
+
+          <div class="grid-2">
+            <section class="card chart-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h3 class="card-title">Request performance</h3>
+                  <span id="barChartMeta" class="card-meta">Select a bar to inspect a request</span>
+                </div>
+                <div id="barMetricTabs" class="segmented segmented-xs" role="group" aria-label="Chart metric">
+                  <button type="button" class="seg-btn active" data-metric="speed">token/s</button>
+                  <button type="button" class="seg-btn" data-metric="latency">Latency</button>
+                  <button type="button" class="seg-btn" data-metric="context">Context</button>
+                </div>
+              </div>
+              <div class="card-body chart-body">
+                <div id="perfChart" class="chart-stage"></div>
+              </div>
+            </section>
+
+            <section class="card chart-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h3 class="card-title">Token usage over time</h3>
+                  <span id="tokenChartMeta" class="card-meta">—</span>
+                </div>
+                <div class="chart-legend">
+                  <span class="legend-item"><i class="swatch swatch-total"></i>Total tokens</span>
+                  <span class="legend-item"><i class="swatch swatch-cache"></i>Cached input</span>
+                </div>
+              </div>
+              <div class="card-body chart-body">
+                <div id="tokenChart" class="chart-stage"></div>
+              </div>
+            </section>
+          </div>
+
+          <section id="requestsCard" class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h3 class="card-title">Request log</h3>
+                <span id="usageNote" class="card-meta">—</span>
+              </div>
+              <div class="card-tools-inline">
+                <div id="reqFilter" class="segmented segmented-xs" role="group" aria-label="Filter requests">
+                  <button type="button" class="seg-btn active" data-filter="all">All</button>
+                  <button type="button" class="seg-btn" data-filter="error">Errors / retries</button>
+                  <button type="button" class="seg-btn" data-filter="tools">With tools</button>
+                </div>
+                <button id="more" type="button" class="btn btn-secondary btn-xs">Show all requests</button>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table req-table">
+                <thead>
+                  <tr>
+                    <th>Request</th>
+                    <th>Status</th>
+                    <th class="num">Latency</th>
+                    <th class="num">Input</th>
+                    <th class="num">Cached (Hit%)</th>
+                    <th class="num">Output / Reason</th>
+                    <th class="num">Est. Cost</th>
+                    <th class="num">tok/s</th>
+                    <th class="num">TTFT</th>
+                    <th class="num">Retries</th>
+                    <th>Tools</th>
+                  </tr>
+                </thead>
+                <tbody id="requests"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- PANE 3: Diagnostics -->
+        <div class="pane" id="pane-audit" hidden>
+          <div id="alertStack" class="alert-stack" hidden></div>
+
+          <div class="grid-2 diagnostics-row">
+            <section class="card">
+              <div class="card-header">
+                <h3 class="card-title">Run configuration and cache</h3>
+                <span class="card-meta">Recorded metrics</span>
+              </div>
+              <div class="card-body">
+                <div id="extraGrid" class="kv-grid"></div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <h3 class="card-title">Attempt history</h3>
+                <button id="copyAttempts" type="button" class="btn btn-ghost btn-xs">Copy JSON</button>
+              </div>
+              <div class="card-body">
+                <details id="attemptsDetails" class="audit-details">
+                  <summary id="attemptsSummary">View raw attempt JSON</summary>
+                  <pre id="attempts" class="code-block"></pre>
+                </details>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+      <div id="chartTooltip" class="chart-tooltip" hidden></div>
+    </dialog>
+
+    <footer class="footer">
+      <span>Pi-RUA · Unified Experiments Hub &amp; Trace Viewer</span>
+      <span class="footer-links">
+        <a id="footerTrace" href="/trace#/overview" hidden>Trace Viewer</a>
+      </span>
+    </footer>
+  </main>
+
+  <!-- Edit Experiment Metadata (Tag / Note / Pin / Hide) Dialog -->
+  <dialog id="metaDialog" class="pricing-dialog" aria-labelledby="metaDialogTitle">
+    <form id="metaForm" class="pricing-form" method="dialog">
+      <div class="pricing-head">
+        <div>
+          <h3 id="metaDialogTitle" class="card-title">Edit Experiment Metadata</h3>
+          <p id="metaDialogSub" class="muted" style="margin:2px 0 0;font-size:12px;">Persisted safely to <code>work_dirs/registry_tags.json</code></p>
+        </div>
+        <button type="button" id="closeMetaBtn" class="icon-btn" aria-label="Close">×</button>
+      </div>
+      <div class="meta-presets" id="metaTagPresets">
+        <button type="button" class="tag-preset-btn" data-tag-preset="official">official</button>
+        <button type="button" class="tag-preset-btn" data-tag-preset="baseline">baseline</button>
+        <button type="button" class="tag-preset-btn" data-tag-preset="ablation">ablation</button>
+        <button type="button" class="tag-preset-btn" data-tag-preset="pilot">pilot</button>
+        <button type="button" class="tag-preset-btn" data-tag-preset="retry">retry</button>
+        <button type="button" class="tag-preset-btn" data-tag-preset="aborted">aborted</button>
+      </div>
+      <label class="pricing-field">
+        <span>Tag</span>
+        <input id="metaTagInput" class="input" type="text" maxlength="48" placeholder="e.g. official, ablation, pilot">
+      </label>
+      <label class="pricing-field">
+        <span>Experiment Note</span>
+        <textarea id="metaNoteInput" class="input textarea-note" rows="4" maxlength="1000" placeholder="Record prompt changes, hypothesis, or findings…"></textarea>
+      </label>
+      <div class="meta-checks">
+        <label class="hub-toggle-hidden"><input type="checkbox" id="metaPinnedInput"><span>Pin to top of Experiments Hub (★)</span></label>
+        <label class="hub-toggle-hidden"><input type="checkbox" id="metaHiddenInput"><span>Hide / archive from default Hub list</span></label>
+      </div>
+      <div class="pricing-foot">
+        <span class="muted" style="font-size:11px;">Synced with <code>./exp tag</code></span>
+        <div style="display:flex;gap:8px;">
+          <button type="button" id="cancelMetaBtn" class="btn btn-secondary btn-sm">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Save metadata</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Pricing & Context Window Configuration Dialog -->
+  <dialog id="pricingDialog" class="pricing-dialog" aria-labelledby="pricingTitle">
+    <form id="pricingForm" class="pricing-form" method="dialog">
+      <div class="pricing-head">
+        <div>
+          <h3 id="pricingTitle" class="card-title">Model Pricing &amp; Context Window</h3>
+          <p id="pricingModelSub" class="muted" style="margin:2px 0 0;font-size:12px;">Used for live token cost &amp; context occupancy calculation (saved locally in browser)</p>
+        </div>
+        <button type="button" id="closePricingBtn" class="icon-btn" aria-label="Close">×</button>
+      </div>
+      <div class="pricing-grid">
+        <label class="pricing-field">
+          <span>Context window (tokens)</span>
+          <input id="cfgContextWindow" class="input" type="number" min="1000" step="1000" required>
+        </label>
+        <label class="pricing-field">
+          <span>Input ($ / 1M tokens)</span>
+          <input id="cfgInputRate" class="input" type="number" min="0" step="0.01" required>
+        </label>
+        <label class="pricing-field">
+          <span>Cached input ($ / 1M tokens)</span>
+          <input id="cfgCachedRate" class="input" type="number" min="0" step="0.001" required>
+        </label>
+        <label class="pricing-field">
+          <span>Cache write ($ / 1M tokens)</span>
+          <input id="cfgWriteRate" class="input" type="number" min="0" step="0.01" required>
+        </label>
+        <label class="pricing-field">
+          <span>Output ($ / 1M tokens)</span>
+          <input id="cfgOutputRate" class="input" type="number" min="0" step="0.01" required>
+        </label>
+      </div>
+      <div class="pricing-foot">
+        <button type="button" id="resetPricingBtn" class="btn btn-ghost btn-sm">Reset preset</button>
+        <div style="display:flex;gap:8px;">
+          <button type="button" id="cancelPricingBtn" class="btn btn-secondary btn-sm">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Apply rates</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Image Lightbox Modal -->
+  <dialog id="lightbox" class="lightbox" aria-label="Enlarged observation">
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <figure class="lightbox-content">
+      <button type="button" class="lightbox-close" data-close-lightbox aria-label="Close">✕</button>
+      <img id="lightboxImg" alt="">
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </dialog>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/static/dashboard/main.js"></script>
+</body>
+</html>

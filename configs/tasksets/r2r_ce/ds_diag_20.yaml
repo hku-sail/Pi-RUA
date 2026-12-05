@@ -1,0 +1,29 @@
+name: r2r_ce/ds_diag_20
+description: "20-episode R2R-CE OpenNav-100 diagnostic and regression-guard subset (4 blocked, 6 near-miss, 6 wrong-route/stuck, 4 baseline-passing)"
+benchmark: r2r_ce
+mode: seed_grid
+tasks:
+  # Blocked (4)
+  - id: '70'
+  - id: '156'
+  - id: '171'
+  - id: '176'
+  # Near-miss (6)
+  - id: '13'
+  - id: '52'
+  - id: '187'
+  - id: '377'
+  - id: '531'
+  - id: '1085'
+  # Wrong-route / stuck (6)
+  - id: '247'
+  - id: '362'
+  - id: '516'
+  - id: '715'
+  - id: '804'
+  - id: '1084'
+  # Baseline-passing regression guard (4)
+  - id: '259'
+  - id: '810'
+  - id: '439'
+  - id: '116'

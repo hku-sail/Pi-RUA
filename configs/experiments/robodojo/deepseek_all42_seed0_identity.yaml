@@ -1,0 +1,85 @@
+# Approved for launch after environment validation.
+# Requires all 42 task-specific frozen layout files in the selected runtime assets.
+name: deepseek_robodojo_all42_seed0_identity
+description: "DeepSeek official on all 42 RoboDojo tasks, one frozen layout per task, bimanual skills and identity context"
+benchmark: robodojo
+taskset: robodojo/all42_seed0
+protocol: direct_rgb_compact_v2
+model: deepseek_official
+harness_overrides:
+  sensors:
+    cameras:
+    - head
+    - left_wrist
+    - right_wrist
+    strict_image_size_check: false
+  mcp_tools:
+    view_env_state: true
+    capture_scene: true
+    locate:
+      enabled: true
+      methods:
+      - triangulate
+      - epipolar
+      epipolar_guidance: true
+      sam3: false
+    crop_zoom: true
+    move:
+      enabled: true
+      max_steps_per_call: 32
+    grasp: true
+    release: true
+    hold: true
+    finish: true
+  skills:
+    enabled: true
+    disclosure_mode: mcp_unified
+    auto_filter_by_capabilities: true
+    select:
+    - evidence-driven-gripper
+    - rgb-grounding
+    - pose-targeting
+    - grasp-geometry
+    - held-object-geometry
+    - placement-and-engagement
+    - contact-effect
+    - motion-recovery
+    - grasp-verification-and-calibration
+    - bimanual-handover-and-workspace
+    - goal-state-verification
+  prompts:
+    system_files:
+    - context/prompts/general/manipulation_v1.md
+    - context/prompts/robots/arx_x5_robodojo.md
+  agent:
+    backend: codex
+    sdk_tools:
+      mode: mcp_only
+      allow_capabilities: []
+      allow_builtins: []
+  execution:
+    context_policy: identity
+    max_turns: 0  # No turn cap; environment step budget and wall-clock limit still apply.
+    episode_timeout_s: 10800  # 3 hours after environment readiness, per episode.
+  telemetry:
+    level: standard
+execution:
+  repeats: 1  # Exactly 42 planned episodes; no repeated initial states.
+  concurrency: 8  # Two environments per L20; validated with the local CPU/thread startup profile.
+  gpus: [0, 1, 2, 3]
+  base_port: 19860
+  max_retries_per_job: 0
+  stop_on_invalid: false  # An isolated invalid task does not stop the batch.
+  max_consecutive_invalid: 6  # Pause the batch on repeated infrastructure/invalid failures.
+  max_slot_failures: 3
+tags:
+- all42
+- seed0
+- baseline
+- robodojo
+- rgb
+- deepseek
+- bimanual
+- crop_zoom
+- epipolar
+- identity

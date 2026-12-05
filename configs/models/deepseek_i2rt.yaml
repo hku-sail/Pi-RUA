@@ -1,0 +1,12 @@
+name: deepseek_i2rt
+model: deepseek-flash
+provider_profile: passthrough.responses
+provider_url: https://api.deepseek.com
+provider_url_env: DEEPSEEK_BASE_URL
+api_key_env: DEEPSEEK_API_KEY
+# Supply DEEPSEEK_API_KEY through the deployment environment.
+use_proxy: false
+reasoning_effort: high
+context_window: 1048576
+provider_timeout_s: 120
+provider_retries: 0

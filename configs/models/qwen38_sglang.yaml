@@ -1,0 +1,15 @@
+name: qwen38_sglang
+description: "Self-hosted Qwen3.8-Flash-Next SGLang Responses/Chat endpoint template"
+model: Qwen/Qwen3.8-Flash-Next
+provider_profile: sglang.responses
+provider_url: null
+provider_url_env: LIBERO_MODEL_URL
+api_key_env: LIBERO_MODEL_API_KEY
+env_file: null
+use_proxy: false
+reasoning_effort: medium
+provider_timeout_s: 600
+provider_retries: 2
+preflight:
+  first_tool_choice: auto
+  second_tool_choice: auto

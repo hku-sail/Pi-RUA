@@ -1,0 +1,2 @@
+# Runtime otherwise reuses the existing Pi-RUA i2rt environment.
+imageio-ffmpeg==0.6.0

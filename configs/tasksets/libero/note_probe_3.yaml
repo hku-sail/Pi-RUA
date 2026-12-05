@@ -1,0 +1,34 @@
+name: libero/note_probe_3
+benchmark: libero
+description: "3-task LIBERO probe subset carved from libero/baseline_12 (libero-goal-0, libero-10-0, libero-spatial-0) for C1 concise execution note compliance check"
+mode: pinned_task_dirs
+tasks:
+  - id: libero-spatial-0
+    suite: libero_spatial
+    name: pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate
+    task_dir: src/pi_rua/envs/adapters/libero/pinned_tasks/tasks/libero-spatial-0
+    task_sha256: "4a3fce5ef0e5991c28090266f3b1180d3a14d1c377a8fdd9cd05357c4722103f"
+    init_state_sha256: "ccd92c0f41bb3f1488a62470e9f513963b673f6f1f422f7ebbbaf66fa22b4d7a"
+    seed: 0
+    max_steps: 280
+    settle_steps: 50
+
+  - id: libero-goal-0
+    suite: libero_goal
+    name: open_the_middle_drawer_of_the_cabinet
+    task_dir: src/pi_rua/envs/adapters/libero/pinned_tasks/tasks/libero-goal-0
+    task_sha256: "e1914b03494a6a47b1123ee77462ae2c926b6067acf22c58f0b8c1c37984d534"
+    init_state_sha256: "22402694d63e4ed8f037554b32733e0c63ff5126c39471ae5a961bc1aeba28ae"
+    seed: 0
+    max_steps: 300
+    settle_steps: 50
+
+  - id: libero-10-0
+    suite: libero_10
+    name: LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket
+    task_dir: src/pi_rua/envs/adapters/libero/pinned_tasks/tasks/libero-10-0
+    task_sha256: "cb1107a584b506889c91a5d7e750d9151e9a84cb4e7dfd825d6c75d5202c9196"
+    init_state_sha256: "86feed314ae0d8a83bcc7663dd499169bba668c3c9a2067fe95b6b6f16c55320"
+    seed: 0
+    max_steps: 520
+    settle_steps: 50

@@ -1,0 +1,15 @@
+@font-face {
+  font-family: "RUA Serif SC";
+  src: url("./noto-serif-sc-ui-wght-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "RUA Serif Latin";
+  src: url("./source-serif-4-latin-wght-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+}

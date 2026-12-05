@@ -1,0 +1,21 @@
+name: maniskill/core_vision_5
+benchmark: maniskill_gpu
+description: "5 core ManiSkill 3 GPU vision tasks across seeds 0..4 (25 episodes)"
+mode: seed_grid
+seeds: [0, 1, 2, 3, 4]
+tasks:
+  - id: plug-charger-vision
+    suite: precision
+    max_steps: 60
+  - id: peg-insertion-side-vision
+    suite: precision
+    max_steps: 150
+  - id: stack-pyramid-vision
+    suite: manipulation
+    max_steps: 60
+  - id: pull-cube-tool
+    suite: tool_use
+    max_steps: 40
+  - id: pick-moving-cube-vision
+    suite: dynamic
+    max_steps: 150

@@ -1,0 +1,141 @@
+name: robodojo/all42_seed0
+benchmark: robodojo
+description: "All 42 canonical RoboDojo simulation tasks, one standard frozen layout each"
+# Canonical groups: third_party/RoboDojo/scripts/internal/task_inventory.py
+# Excludes *_random variants; each base task appears exactly once.
+# Deployment resolves Assets/Eval_Layout/RoboDojo/arx_x5/0/<task>_0.json.
+# max_steps mirrors native task step_lim for scheduling/reporting; it does not override the simulator.
+mode: seed_grid
+seeds: [0]
+tasks:
+  # generalization (12 tasks)
+  - id: stack_bowls
+    suite: robodojo
+    max_steps: 800
+  - id: push_T
+    suite: robodojo
+    max_steps: 600
+  - id: pack_objects_into_box
+    suite: robodojo
+    max_steps: 1300
+  - id: fold_clothes
+    suite: robodojo
+    max_steps: 500
+  - id: hang_mugs
+    suite: robodojo
+    max_steps: 800
+  - id: sweep_blocks
+    suite: robodojo
+    max_steps: 1000
+  - id: pour_liquid_into_cup
+    suite: robodojo
+    max_steps: 400
+  - id: make_toast
+    suite: robodojo
+    max_steps: 1400
+  - id: arrange_largest_number
+    suite: robodojo
+    max_steps: 1050
+  - id: sort_nesting_dolls_by_size
+    suite: robodojo
+    max_steps: 1050
+  - id: store_laptop_and_headphones
+    suite: robodojo
+    max_steps: 800
+  - id: stack_blocks
+    suite: robodojo
+    max_steps: 550
+  # memory (6 tasks)
+  - id: cover_blocks
+    suite: robodojo
+    max_steps: 800
+  - id: match_and_pick_from_conveyor
+    suite: robodojo
+    max_steps: 700
+  - id: swap_blocks
+    suite: robodojo
+    max_steps: 700
+  - id: swap_T
+    suite: robodojo
+    max_steps: 400
+  - id: press_by_number
+    suite: robodojo
+    max_steps: 700
+  - id: imitate_sorting_sequence
+    suite: robodojo
+    max_steps: 1600
+  # precision (8 tasks)
+  - id: fasten_screws
+    suite: robodojo
+    max_steps: 1900
+  - id: plug_in_charger
+    suite: robodojo
+    max_steps: 400
+  - id: insert_tubes
+    suite: robodojo
+    max_steps: 500
+  - id: pour_balls_into_vase
+    suite: robodojo
+    max_steps: 600
+  - id: play_Xylophone
+    suite: robodojo
+    max_steps: 500
+  - id: deposit_coin
+    suite: robodojo
+    max_steps: 300
+  - id: insert_key
+    suite: robodojo
+    max_steps: 300
+  - id: build_tower
+    suite: robodojo
+    max_steps: 1050
+  # long-horizon (8 tasks)
+  - id: fill_pen_holder
+    suite: robodojo
+    max_steps: 1100
+  - id: classify_objects
+    suite: robodojo
+    max_steps: 1100
+  - id: put_bottles_into_dustbin
+    suite: robodojo
+    max_steps: 700
+  - id: play_tic_tac_toe
+    suite: robodojo
+    max_steps: 1100
+  - id: fill_egg_holder
+    suite: robodojo
+    max_steps: 700
+  - id: organize_table
+    suite: robodojo
+    max_steps: 1000
+  - id: make_kong
+    suite: robodojo
+    max_steps: 600
+  - id: play_stacking_toy
+    suite: robodojo
+    max_steps: 1200
+  # open (8 tasks)
+  - id: align_blocks
+    suite: robodojo
+    max_steps: 200
+  - id: general_pickup
+    suite: robodojo
+    max_steps: 200
+  - id: solve_equation
+    suite: robodojo
+    max_steps: 300
+  - id: stack_blocks_by_language
+    suite: robodojo
+    max_steps: 400
+  - id: classify_objects_by_language
+    suite: robodojo
+    max_steps: 1100
+  - id: pick_from_conveyor_by_image
+    suite: robodojo
+    max_steps: 700
+  - id: store_tools_in_toolbox
+    suite: robodojo
+    max_steps: 900
+  - id: pour_by_language
+    suite: robodojo
+    max_steps: 800

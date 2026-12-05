@@ -1,0 +1,4 @@
+name = "robotwin"
+python = "python3.11"
+revision = "ea8b21121ebb3cd201ff5b3fe361944ac94eda3f"
+imports = ["sapien", "torch", "mplib", "curobo", "open3d"]

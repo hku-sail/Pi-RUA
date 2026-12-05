@@ -1,0 +1,102 @@
+schema_version: 2
+name: direct_rgb_compact_v2
+description: "跨基准严格纯视觉紧凑闭环协议：immediate 同步动作、MCP-only 白名单、双平面载荷瘦身、Agent Skills v2"
+
+# ===========================================================================
+# A. Agent 侧（后端 SDK、Prompt 注入、按需 Skills、MCP 工具集）
+# ===========================================================================
+
+agent:
+  backend: auto                        # auto (取 model.yaml 的 agent_backend，默认 codex) | codex | claude_code
+  interaction_mode: tool_calling       # tool_calling
+  sdk_tools:
+    mode: mcp_only                     # mcp_only | allowlist | unrestricted
+    allow_capabilities: []
+    allow_builtins: []
+  image_format: lossless_webp
+  codex:
+    base_prompt: robot
+    mcp_parallel_dispatch: false
+  claude_code:
+    effort: inherit
+    max_budget_usd: null
+
+prompts:
+  core_file: context/prompts/domains/manipulation_common_core.md
+  system_files:
+    - context/prompts/general/manipulation_v1.md
+  hint: null
+
+skills:
+  enabled: true
+  writing: false
+  root: context/skills
+  disclosure_mode: mcp_unified
+  auto_filter_by_capabilities: true
+  select:
+    - evidence-driven-gripper
+    - rgb-grounding
+    - pose-targeting
+    - grasp-geometry
+    - held-object-geometry
+    - placement-and-engagement
+    - contact-effect
+    - motion-recovery
+
+mcp_tools:
+  view_env_state: true
+  capture_scene: true
+  locate:
+    enabled: true
+    methods: auto
+    sam3: false
+  crop_zoom: false
+
+  move:
+    enabled: true
+    max_steps_per_call: 32
+  grasp: true
+  release: true
+  hold: true
+
+  finish: true
+
+# ===========================================================================
+# B. 环境与观测侧（物理传感器、观测/工具返回载荷投影）
+# ===========================================================================
+
+sensors:
+  cameras: inherit
+  image_size: 320
+  strict_image_size_check: true
+  depth: false
+  calibration:
+    intrinsics: true
+    extrinsics: true
+
+presentation:
+  mode: compact
+  calibration_delta: "off"
+  short_snapshot_ids: true
+
+# ===========================================================================
+# C. 运行时治理侧（执行调度、护栏与可观测性）
+# ===========================================================================
+
+execution:
+  tool_return_mode: immediate
+  resource_scheduling: per-resource
+  model_parallel_tool_calls: true
+  max_turns: 0
+  episode_timeout_s: 10800
+  context_policy: identity
+
+guardrails:
+  require_observation_after_motion: false
+  oracle_require_native_ended: false
+  max_stagnant_calls: null
+
+telemetry:
+  level: standard
+  save_exchanges: true
+  strict_startup_audit: true

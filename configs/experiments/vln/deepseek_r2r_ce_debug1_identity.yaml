@@ -1,0 +1,26 @@
+name: deepseek_r2r_ce_debug1_identity
+description: "1-task debug recipe for DeepSeek official Responses API (identity mode) on R2R-CE episode 11"
+
+benchmark: r2r_ce
+taskset: r2r_ce/debug_ep11
+protocol: vln_rgb_minimal
+model: deepseek_official
+
+harness_overrides:
+  execution:
+    context_policy: identity
+    context_options:
+      max_input_tokens: null
+      target_input_tokens: null
+    episode_timeout_s: 7200
+  telemetry:
+    level: debug
+
+execution:
+  repeats: 1
+  concurrency: 1
+  gpus: [1]
+  base_port: 19850
+  stop_on_invalid: true
+
+tags: [debug, vln, r2r_ce, rgb, deepseek, identity]

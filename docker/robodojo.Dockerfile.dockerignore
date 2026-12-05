@@ -1,0 +1,18 @@
+# Allowlist: do not send credentials, results, assets or runtime archives to Docker.
+**
+!docker/
+!docker/robodojo/
+!docker/robodojo/build.py
+!docker/robodojo/entrypoint.py
+!src/
+!src/pi_rua/
+!src/pi_rua/envs/
+!src/pi_rua/envs/adapters/
+!src/pi_rua/envs/adapters/robodojo/
+!src/pi_rua/envs/adapters/robodojo/deployment.toml
+!src/pi_rua/envs/adapters/robodojo/build_compat.py
+
+!src/pi_rua/**
+**/__pycache__/**
+**/*.pyc
+!docker/robodojo/assets.py

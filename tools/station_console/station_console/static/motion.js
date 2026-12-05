@@ -1,0 +1,26 @@
+// Local canvas projection of measured world-frame XYZ. No external assets or robot controls.
+const sides=['left','right'];
+const views=Object.fromEntries(sides.map(n=>[n,{yaw:-.65,pitch:.55,zoom:1}]));
+let current=[],plan={};
+const $=s=>document.querySelector(s);
+function canvas(id){const c=$(id),r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;if(!r.width||!r.height)return null;const w=Math.round(r.width*d),h=Math.round(r.height*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}const ctx=c.getContext('2d');ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,r.width,r.height);return {ctx,w:r.width,h:r.height}}
+function project(p,v,center,scale,w,h){const x=p[0]-center[0],y=p[1]-center[1],z=p[2]-center[2];const u=Math.cos(v.yaw)*x-Math.sin(v.yaw)*y,depth=Math.sin(v.yaw)*x+Math.cos(v.yaw)*y;return [w/2+u*scale,h/2+(Math.sin(v.pitch)*depth-Math.cos(v.pitch)*z)*scale]}
+function xyz(name){const surface=canvas('#tcp-'+name);if(!surface)return;const {ctx,w,h}=surface,v=views[name];const poses=current.map(p=>p.state?.tcp?.[name]?.position).filter(p=>p?.length===3&&p.every(Number.isFinite));const predicted=(plan[name]||[]).filter(p=>p?.length===3&&p.every(Number.isFinite));const all=[...poses,...predicted];const lo=[0,1,2].map(i=>all.length?all.reduce((v,p)=>Math.min(v,p[i]),Infinity):-.1),hi=[0,1,2].map(i=>all.length?all.reduce((v,p)=>Math.max(v,p[i]),-Infinity):.1);const center=lo.map((x,i)=>(x+hi[i])/2),span=Math.max(.1,...hi.map((x,i)=>x-lo[i]))*1.25,scale=Math.min(w-70,h-70)/span*.65*v.zoom;
+ const P=p=>project(p,v,center,scale,w,h),line=(a,b,color)=>{ctx.strokeStyle=color;ctx.beginPath();ctx.moveTo(...P(a));ctx.lineTo(...P(b));ctx.stroke()};
+ ctx.lineWidth=1;const half=span/2,base=center.map(x=>x-half);
+ for(let i=0;i<=4;i++){const a=[base[0]+span*i/4,base[1],base[2]],b=[a[0],base[1]+span,base[2]];line(a,b,'#e1e1e1');line([base[0],base[1]+span*i/4,base[2]],[base[0]+span,base[1]+span*i/4,base[2]],'#e1e1e1')}
+ ctx.font='11px ui-monospace,monospace';['X','Y','Z'].forEach((axis,i)=>{const end=[...base];end[i]+=span;line(base,end,['#555','#888','#aaa'][i]);ctx.fillStyle='#444';const p=P(end);ctx.fillText(axis+' '+end[i].toFixed(2),p[0]+4,p[1]-4)});
+ ctx.save();ctx.beginPath();ctx.rect(1,1,w-2,h-2);ctx.clip();
+ for(const [rows,dash,color] of [[poses,[],'#111'],[predicted,[5,4],'#888']]){ctx.lineWidth=2;ctx.strokeStyle=color;ctx.setLineDash(dash);ctx.beginPath();rows.forEach((p,i)=>i?ctx.lineTo(...P(p)):ctx.moveTo(...P(p)));ctx.stroke()}
+ ctx.setLineDash([]);if(poses.length){ctx.fillStyle='#111';ctx.beginPath();ctx.arc(...P(poses[poses.length-1]),4,0,Math.PI*2);ctx.fill()}ctx.restore();
+ ctx.fillStyle='#666';ctx.font='11px sans-serif';ctx.fillText('世界系 / m · 拖动旋转 · 滚轮缩放',10,18);if(!all.length){ctx.textAlign='center';ctx.fillText('等待实测 TCP 反馈',w/2,h/2);ctx.textAlign='left'}
+ $('#xyz-'+name).textContent=poses.length?'XYZ / m: '+poses[poses.length-1].map(x=>x.toFixed(3)).join(' / '):'暂无实测反馈';
+}
+function width(name){const surface=canvas('#width-'+name);if(!surface)return;const {ctx,w,h}=surface;const rows=current.filter(p=>Number.isFinite(p.monotonic_s)&&Number.isFinite(p.state?.arms?.[name]?.position?.[6]));const t0=current[0]?.monotonic_s||0,t1=Math.max(t0+1,current[current.length-1]?.monotonic_s||t0+1);const x=t=>42+(t-t0)/(t1-t0)*(w-56),y=q=>h-26-q*(h-52);ctx.font='10px ui-monospace,monospace';ctx.strokeStyle='#ddd';ctx.fillStyle='#666';
+ for(const q of [0,.5,1]){ctx.beginPath();ctx.moveTo(42,y(q));ctx.lineTo(w-14,y(q));ctx.stroke();ctx.fillText(q.toFixed(1),12,y(q)+3)}
+ ctx.strokeStyle='#333';ctx.lineWidth=1.5;ctx.beginPath();let previous=null;for(const r of rows){const t=r.monotonic_s,q=r.state.arms[name].position[6];if(previous===null||t-previous>.5)ctx.moveTo(x(t),y(q));else ctx.lineTo(x(t),y(q));previous=t}ctx.stroke();ctx.fillText('0 s',40,h-8);ctx.fillText((t1-t0).toFixed(1)+' s',w-65,h-8);ctx.fillText('Width / 归一化开度 0–1',10,14);
+ $('#gripper-'+name).textContent=rows.length?'当前开度 '+rows[rows.length-1].state.arms[name].position[6].toFixed(3):'暂无夹爪反馈';
+}
+function redraw(){for(const n of sides){xyz(n);width(n)}}
+export function plotMotion(points,planned={}){current=points;plan=planned;redraw()}
+for(const n of sides){const c=$('#tcp-'+n);if(!c)continue;let drag=null;c.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)});c.addEventListener('pointermove',e=>{if(!drag)return;views[n].yaw+=(e.clientX-drag[0])*.009;views[n].pitch=Math.max(-1.45,Math.min(1.45,views[n].pitch+(e.clientY-drag[1])*.009));drag=[e.clientX,e.clientY];xyz(n)});for(const event of ['pointerup','pointercancel','lostpointercapture'])c.addEventListener(event,()=>{drag=null});c.addEventListener('wheel',e=>{e.preventDefault();views[n].zoom=Math.max(.25,Math.min(6,views[n].zoom*Math.exp(-e.deltaY*.001)));xyz(n)},{passive:false});c.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();views[n].yaw+=e.key==='ArrowLeft'?-.1:e.key==='ArrowRight'?.1:0;views[n].pitch+=e.key==='ArrowUp'?.1:e.key==='ArrowDown'?-.1:0;xyz(n)});$('#reset-'+n).onclick=()=>{views[n]={yaw:-.65,pitch:.55,zoom:1};xyz(n)};new ResizeObserver(redraw).observe(c);new ResizeObserver(redraw).observe($('#width-'+n))}

@@ -1,0 +1,21 @@
+name: robodojo/debug4_seed0
+benchmark: robodojo
+description: "Four RoboDojo tasks: pushing, block/bowl stacking, and toaster manipulation; one frozen layout each"
+# Each task resolves Assets/Eval_Layout/RoboDojo/arx_x5/0/<task>_0.json.
+# max_steps mirrors native step_lim for reporting; it does not override the simulator.
+# Full per-task budgets copied from robodojo/all42_seed0; no shortened debug horizon.
+mode: seed_grid
+seeds: [0]
+tasks:
+  - id: push_T
+    suite: robodojo
+    max_steps: 600
+  - id: stack_blocks
+    suite: robodojo
+    max_steps: 550
+  - id: stack_bowls
+    suite: robodojo
+    max_steps: 800
+  - id: make_toast
+    suite: robodojo
+    max_steps: 1400

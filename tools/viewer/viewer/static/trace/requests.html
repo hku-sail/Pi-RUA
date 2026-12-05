@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recorded model input · Pi-RUA Trace Viewer</title>
+  <link rel="stylesheet" href="/static/shared/tokens.css">
+  <link rel="stylesheet" href="/static/trace/css/shell.css">
+</head>
+<body class="trace-document" data-standalone-requests="1">
+  <h1>Model Input · Recorded Requests</h1>
+  <p class="notice">Shows the full archived context for each request: system instructions, conversation history, tool calls and results, images, and tool definitions. Provider captures reflect actual API inputs; gateway captures show the wire payload recorded at the gateway (without unlogged downstream transforms). Request indices do not equal action numbers.</p>
+  <header>
+    <button id="previous" aria-label="Previous request">Previous</button>
+    <button id="next" aria-label="Next request">Next</button>
+    <label>Request <select id="request" aria-label="Select request"></select></label>
+    <a id="download" hidden>Download raw JSON (with images)</a>
+    <button id="expand">Expand all</button>
+    <button id="collapse">Collapse all</button>
+    <label><input type="checkbox" id="raw">View raw archived JSON</label>
+    <p id="status" role="status">Loading request list…</p>
+  </header>
+  <main id="content"></main>
+  <script type="module" src="/static/trace/requests.js"></script>
+</body>
+</html>

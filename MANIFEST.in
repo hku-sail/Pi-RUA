@@ -1,0 +1,11 @@
+include README.md LICENSE
+recursive-include docs/packaging *.md
+recursive-include docs/concepts *.md
+recursive-include src/pi_rua *.md *.toml *.json *.urdf *.typed
+include src/pi_rua/envs/adapters/libero/pinned_tasks/tasks/LICENSE
+include src/pi_rua/envs/adapters/libero/pinned_tasks/tasks/NOTICE
+include src/pi_rua/envs/adapters/robodojo/UPSTREAM_LICENSE
+include src/pi_rua/resources/scratch/snap_tools.py
+recursive-exclude * __pycache__ *.py[cod]
+prune build
+prune dist

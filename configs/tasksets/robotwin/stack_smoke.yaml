@@ -1,0 +1,9 @@
+name: robotwin/stack_smoke
+benchmark: robotwin
+description: "One native RoboTwin episode to verify the evaluation path"
+mode: seed_grid
+seeds: [0]
+tasks:
+  - id: stack_blocks_two
+    suite: dual_arm_clean
+    max_steps: 1

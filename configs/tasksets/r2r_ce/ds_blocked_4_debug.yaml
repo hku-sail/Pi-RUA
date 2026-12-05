@@ -1,0 +1,9 @@
+name: r2r_ce/ds_blocked_4_debug
+description: "First 4 R2R-CE OpenNav-100 episodes that were BLOCKED in the DeepSeek baseline run"
+benchmark: r2r_ce
+mode: seed_grid
+tasks:
+  - id: '70'
+  - id: '156'
+  - id: '171'
+  - id: '176'

@@ -1,0 +1,78 @@
+name: libero_pro/perturbations_core
+benchmark: libero_pro
+description: "Stratified 10-unit LIBERO-PRO core set spanning all 5 official perturbation axes (_env, _object, _swap, _task, _lan)"
+mode: libero_suite
+defaults:
+  init_state_index: 0
+  seed: 0
+  settle_steps: 10
+tasks:
+  - id: lpro_spatial_env_0
+    suite: libero_spatial_env
+    task: "0"
+    name: spatial_env_0
+    perturbation_axis: env
+    max_steps: 220
+
+  - id: lpro_object_env_0
+    suite: libero_object_env
+    task: "0"
+    name: object_env_0
+    perturbation_axis: env
+    max_steps: 280
+
+  - id: lpro_spatial_object_0
+    suite: libero_spatial_object
+    task: "0"
+    name: spatial_object_0
+    perturbation_axis: object
+    max_steps: 220
+
+  - id: lpro_goal_object_0
+    suite: libero_goal_object
+    task: "0"
+    name: goal_object_0
+    perturbation_axis: object
+    max_steps: 300
+
+  - id: lpro_spatial_swap_0
+    suite: libero_spatial_swap
+    task: "0"
+    name: spatial_swap_0
+    perturbation_axis: swap
+    max_steps: 220
+
+  - id: lpro_object_swap_0
+    suite: libero_object_swap
+    task: "0"
+    name: object_swap_0
+    perturbation_axis: swap
+    max_steps: 280
+
+  - id: lpro_goal_task_0
+    suite: libero_goal_task
+    task: "0"
+    name: goal_task_0
+    perturbation_axis: task
+    max_steps: 300
+
+  - id: lpro_10_task_0
+    suite: libero_10_task
+    task: "0"
+    name: long_task_0
+    perturbation_axis: task
+    max_steps: 520
+
+  - id: lpro_spatial_lan_0
+    suite: libero_spatial_lan
+    task: "0"
+    name: spatial_lan_0
+    perturbation_axis: language
+    max_steps: 220
+
+  - id: lpro_goal_lan_0
+    suite: libero_goal_lan
+    task: "0"
+    name: goal_lan_0
+    perturbation_axis: language
+    max_steps: 300

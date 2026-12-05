@@ -1,0 +1,53 @@
+schema_version: 2
+name: vln_rgb_minimal
+description: "First-person RGB and two MCP tools for continuous navigation"
+
+agent:
+  backend: codex
+  image_format: lossless_webp
+  sdk_tools:
+    mode: mcp_only
+  codex:
+    web_search: disabled
+    mcp_parallel_dispatch: false
+
+prompts:
+  core_file: context/prompts/domains/vln_common_core.md
+  system_files: []
+  hint: null
+
+skills:
+  enabled: false
+
+mcp_tools:
+  view_env_state: false
+  capture_scene: false
+  locate: false
+  move: false
+  grasp: false
+  release: false
+  hold: false
+  finish: false
+  navigation: true
+
+sensors:
+  cameras: [ego]
+  image_size: 512
+  depth: false
+  calibration:
+    intrinsics: false
+    extrinsics: false
+
+execution:
+  tool_return_mode: immediate
+  resource_scheduling: per-resource
+  model_parallel_tool_calls: false
+  max_turns: 200
+  episode_timeout_s: 2400
+  context_policy: sliding_window
+  context_options:
+    max_input_tokens: 65536
+    target_input_tokens: 49152
+
+telemetry:
+  strict_startup_audit: true

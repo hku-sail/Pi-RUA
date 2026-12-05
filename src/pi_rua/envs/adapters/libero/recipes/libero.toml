@@ -1,0 +1,19 @@
+name = "libero-native"
+alias = "libero"
+python = "python3.11"
+packages = [
+    "mujoco==3.3.0",
+    "hf-libero==0.1.4",
+    "robosuite==1.4.0",
+    "bddl==1.0.1",
+    "numpy>=1.24,<2",
+    "scipy>=1.10,<2",
+    "pillow>=10",
+    "pyyaml>=6",
+    "imageio>=2.34",
+    "imageio-ffmpeg>=0.5",
+    "matplotlib>=3.7",
+]
+imports = ["mujoco", "robosuite", "libero", "bddl", "yaml", "scipy", "matplotlib"]
+asset_repository = "lerobot/libero-assets"
+asset_revision = "0b3ea86be5fe169d0fd036ae63d1070ec09e90f6"

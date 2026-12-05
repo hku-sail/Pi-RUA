@@ -1,0 +1,15 @@
+name: deepseek_official_messages
+description: "DeepSeek official Anthropic Messages API (deepseek-flash) via enterprise proxy for Claude Code"
+agent_backend: claude_code
+model: deepseek-flash
+provider_profile: passthrough.messages
+provider_url: https://api.deepseek.com/anthropic
+provider_url_env: DEEPSEEK_ANTHROPIC_BASE_URL
+api_key_env: DEEPSEEK_API_KEY
+env_file: null
+use_proxy: true
+claude_effort: null
+reasoning_effort: null
+context_window: 1048576
+provider_timeout_s: 300
+provider_retries: 2

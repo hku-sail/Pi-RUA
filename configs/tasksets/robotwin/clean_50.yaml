@@ -1,0 +1,174 @@
+name: robotwin/clean_50
+benchmark: robotwin
+description: All 50 RoboTwin 2.0 demo_clean dual-arm tasks, 1 verified official eval
+  seed (>=100000) per task
+mode: seed_grid
+seeds:
+- 100000
+tasks:
+- id: adjust_bottle
+  suite: dual_arm_clean
+  max_steps: 250
+  seeds:
+  - 100001
+- id: beat_block_hammer
+  suite: dual_arm_clean
+  max_steps: 250
+- id: blocks_ranking_rgb
+  suite: dual_arm_clean
+  max_steps: 250
+- id: blocks_ranking_size
+  suite: dual_arm_clean
+  max_steps: 250
+- id: click_alarmclock
+  suite: dual_arm_clean
+  max_steps: 250
+- id: click_bell
+  suite: dual_arm_clean
+  max_steps: 250
+- id: dump_bin_bigbin
+  suite: dual_arm_clean
+  max_steps: 250
+  seeds:
+  - 100001
+- id: grab_roller
+  suite: dual_arm_clean
+  max_steps: 250
+- id: handover_block
+  suite: dual_arm_clean
+  max_steps: 250
+- id: handover_mic
+  suite: dual_arm_clean
+  max_steps: 250
+- id: hanging_mug
+  suite: dual_arm_clean
+  max_steps: 250
+- id: lift_pot
+  suite: dual_arm_clean
+  max_steps: 250
+- id: move_can_pot
+  suite: dual_arm_clean
+  max_steps: 250
+- id: move_pillbottle_pad
+  suite: dual_arm_clean
+  max_steps: 250
+  seeds:
+  - 100002
+- id: move_playingcard_away
+  suite: dual_arm_clean
+  max_steps: 250
+- id: move_stapler_pad
+  suite: dual_arm_clean
+  max_steps: 250
+- id: open_laptop
+  suite: dual_arm_clean
+  max_steps: 250
+- id: open_microwave
+  suite: dual_arm_clean
+  max_steps: 250
+- id: pick_diverse_bottles
+  suite: dual_arm_clean
+  max_steps: 250
+- id: pick_dual_bottles
+  suite: dual_arm_clean
+  max_steps: 250
+- id: place_a2b_left
+  suite: dual_arm_clean
+  max_steps: 250
+- id: place_a2b_right
+  suite: dual_arm_clean
+  max_steps: 250
+- id: place_bread_basket
+  suite: dual_arm_clean
+  max_steps: 250
+- id: place_bread_skillet
+  suite: dual_arm_clean
+  max_steps: 250
+  seeds:
+  - 100004
+- id: place_burger_fries
+  suite: dual_arm_clean
+  max_steps: 250
+- id: place_can_basket
+  suite: dual_arm_clean
+  max_steps: 250
+- id: place_cans_plasticbox
+  suite: dual_arm_clean
+  max_steps: 250
+- id: place_container_plate
+  suite: dual_arm_clean
+  max_steps: 250
+- id: place_dual_shoes
+  suite: dual_arm_clean
+  max_steps: 250
+  seeds:
+  - 100001
+- id: place_empty_cup
+  suite: dual_arm_clean
+  max_steps: 250
+- id: place_fan
+  suite: dual_arm_clean
+  max_steps: 250
+  seeds:
+  - 100002
+- id: place_mouse_pad
+  suite: dual_arm_clean
+  max_steps: 250
+- id: place_object_basket
+  suite: dual_arm_clean
+  max_steps: 250
+- id: place_object_scale
+  suite: dual_arm_clean
+  max_steps: 250
+- id: place_object_stand
+  suite: dual_arm_clean
+  max_steps: 250
+- id: place_phone_stand
+  suite: dual_arm_clean
+  max_steps: 250
+- id: place_shoe
+  suite: dual_arm_clean
+  max_steps: 250
+- id: press_stapler
+  suite: dual_arm_clean
+  max_steps: 250
+- id: put_bottles_dustbin
+  suite: dual_arm_clean
+  max_steps: 250
+- id: put_object_cabinet
+  suite: dual_arm_clean
+  max_steps: 250
+  seeds:
+  - 100044
+- id: rotate_qrcode
+  suite: dual_arm_clean
+  max_steps: 250
+- id: scan_object
+  suite: dual_arm_clean
+  max_steps: 250
+  seeds:
+  - 100006
+- id: shake_bottle
+  suite: dual_arm_clean
+  max_steps: 250
+- id: shake_bottle_horizontally
+  suite: dual_arm_clean
+  max_steps: 250
+- id: stack_blocks_three
+  suite: dual_arm_clean
+  max_steps: 250
+- id: stack_blocks_two
+  suite: dual_arm_clean
+  max_steps: 250
+- id: stack_bowls_three
+  suite: dual_arm_clean
+  max_steps: 250
+- id: stack_bowls_two
+  suite: dual_arm_clean
+  max_steps: 250
+- id: stamp_seal
+  suite: dual_arm_clean
+  max_steps: 250
+- id: turn_switch
+  suite: dual_arm_clean
+  max_steps: 250

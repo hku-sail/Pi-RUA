@@ -1,0 +1,11 @@
+name: robocasa/note_probe_1
+benchmark: robocasa
+description: "1-task RoboCasa long-horizon probe subset carved from robocasa/ctx_dev_8 (pick-place-counter-to-cabinet-kitchen8, seed=1) for C1 concise execution note compliance check"
+mode: seed_grid
+seeds: [0]
+tasks:
+  - id: robocasa-pick-place-counter-to-cabinet-kitchen8
+    suite: robocasa_pnp
+    name: PickPlaceCounterToCabinet (kitchen 8)
+    seeds: [1]
+    max_steps: 800

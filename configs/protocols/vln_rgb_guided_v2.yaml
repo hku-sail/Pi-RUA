@@ -1,0 +1,73 @@
+schema_version: 2
+name: vln_rgb_guided_v2
+description: "Guided first-person RGB navigation protocol v2: post-step RGB observation, pure-RGB stagnation/oscillation feedback, concise operational playbook, event-routed on-demand VLN skills, and bounded image sliding window"
+
+agent:
+  backend: codex
+  image_format: lossless_webp
+  sdk_tools:
+    mode: mcp_only
+  codex:
+    web_search: disabled
+    mcp_parallel_dispatch: false
+
+prompts:
+  core_file: context/prompts/domains/vln_common_core.md
+  system_files:
+    - context/prompts/general/vln_guided_v2.md
+  hint: null
+
+skills:
+  enabled: true
+  writing: false
+  root: context/skills
+  disclosure_mode: mcp_unified
+  auto_filter_by_capabilities: true
+  event_routing: true
+  select:
+    - nav-obstacle-and-doorway-recovery
+    - nav-staircase-navigation
+    - nav-disorientation-reset
+    - nav-stop-check
+
+mcp_tools:
+  view_env_state: false
+  capture_scene: false
+  locate: false
+  move: false
+  grasp: false
+  release: false
+  hold: false
+  finish: false
+  navigation:
+    enabled: true
+    observe_after_step: true
+    visual_progress: true
+
+sensors:
+  cameras: [ego]
+  image_size: 512
+  depth: false
+  calibration:
+    intrinsics: false
+    extrinsics: false
+
+execution:
+  tool_return_mode: immediate
+  resource_scheduling: per-resource
+  model_parallel_tool_calls: false
+  max_turns: 200
+  episode_timeout_s: 3600
+  context_policy: sliding_window
+  context_options:
+    max_input_tokens: 120000
+    target_input_tokens: 80000
+    keep_recent_blocks: 6
+    keep_observation_blocks: 2
+    min_recent_tool_images: 16
+    image_eviction_batch_size: 8
+
+telemetry:
+  level: standard
+  save_exchanges: true
+  strict_startup_audit: true

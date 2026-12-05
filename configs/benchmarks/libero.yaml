@@ -1,0 +1,17 @@
+name: libero
+description: "Native LIBERO simulation with MuJoCo EGL headless rendering (zero robouse dependency)"
+integration: libero
+native_python: .venvs/libero-local/native/bin/python
+verify_native_harness: true
+cameras:
+  - agentview
+  - robot0_eye_in_hand
+unit_cli_args:
+  suite: --suite
+  init_state_index: --init-state-index
+  settle_steps: --settle-steps
+  max_steps: --max-steps
+native_env:
+  MUJOCO_GL: egl
+  PYOPENGL_PLATFORM: egl
+  PYTHONDONTWRITEBYTECODE: "1"

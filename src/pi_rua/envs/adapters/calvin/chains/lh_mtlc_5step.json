@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "split": "D_validation",
+  "chains": [
+    {
+      "id": "calvin_chain_000",
+      "subtasks": [
+        {"task_id": "open_drawer", "instruction": "open the drawer"},
+        {"task_id": "move_slider_left", "instruction": "slide the door to the left"},
+        {"task_id": "turn_on_lightbulb", "instruction": "turn on the light bulb"},
+        {"task_id": "lift_red_block_table", "instruction": "pick up the red block from the table"},
+        {"task_id": "place_in_drawer", "instruction": "put the block inside the drawer"}
+      ]
+    },
+    {
+      "id": "calvin_chain_001",
+      "subtasks": [
+        {"task_id": "turn_on_led", "instruction": "press the green button to turn on the LED light"},
+        {"task_id": "push_blue_block_left", "instruction": "push the blue block to the left"},
+        {"task_id": "move_slider_right", "instruction": "slide the door to the right"},
+        {"task_id": "lift_pink_block_table", "instruction": "lift the pink block from the table"},
+        {"task_id": "place_in_slider", "instruction": "place the block into the sliding cabinet"}
+      ]
+    },
+    {
+      "id": "calvin_chain_002",
+      "subtasks": [
+        {"task_id": "rotate_blue_block_right", "instruction": "rotate the blue block to the right"},
+        {"task_id": "open_drawer", "instruction": "pull open the drawer"},
+        {"task_id": "lift_blue_block_table", "instruction": "pick up the blue block"},
+        {"task_id": "place_in_drawer", "instruction": "place the block in the drawer"},
+        {"task_id": "close_drawer", "instruction": "close the drawer"}
+      ]
+    },
+    {
+      "id": "calvin_chain_003",
+      "subtasks": [
+        {"task_id": "move_slider_left", "instruction": "move the sliding door to the left"},
+        {"task_id": "lift_red_block_slider", "instruction": "grasp the red block from the slider"},
+        {"task_id": "place_in_drawer", "instruction": "put the block inside the drawer"},
+        {"task_id": "turn_on_lightbulb", "instruction": "flip the switch to turn on the lightbulb"},
+        {"task_id": "turn_on_led", "instruction": "press the button to turn on the LED"}
+      ]
+    },
+    {
+      "id": "calvin_chain_004",
+      "subtasks": [
+        {"task_id": "push_red_block_right", "instruction": "push the red block to the right"},
+        {"task_id": "turn_off_led", "instruction": "press the button to turn off the LED"},
+        {"task_id": "open_drawer", "instruction": "open the drawer"},
+        {"task_id": "lift_pink_block_drawer", "instruction": "take the pink block out of the drawer"},
+        {"task_id": "stack_block", "instruction": "stack the block on top of another block"}
+      ]
+    }
+  ]
+}

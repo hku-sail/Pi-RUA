@@ -1,0 +1,22 @@
+name: libero_pro/smoke_2
+benchmark: libero_pro
+description: "Fast 2-task LIBERO-PRO smoke set across environment and object perturbation suites"
+mode: libero_suite
+defaults:
+  init_state_index: 0
+  seed: 0
+  settle_steps: 10
+tasks:
+  - id: lpro_spatial_env_0
+    suite: libero_spatial_env
+    task: "0"
+    name: libero_pro_spatial_env_0
+    perturbation_axis: environment
+    max_steps: 220
+
+  - id: lpro_goal_object_0
+    suite: libero_goal_object
+    task: "0"
+    name: libero_pro_goal_object_0
+    perturbation_axis: object
+    max_steps: 300

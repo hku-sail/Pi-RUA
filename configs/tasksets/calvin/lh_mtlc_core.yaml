@@ -1,0 +1,29 @@
+name: calvin/lh_mtlc_core
+benchmark: calvin
+description: "5-chain CALVIN LH-MTLC validation core (5 sequential subtasks per chain, 360 steps/subtask)"
+mode: calvin_chain
+defaults:
+  chain_file: src/pi_rua/envs/adapters/calvin/chains/lh_mtlc_5step.json
+  advance_mode: agent_finish
+  subtask_max_steps: 360
+  seeds: [0]
+tasks:
+  - id: calvin_chain_000
+    suite: calvin_lh_mtlc
+    chain_index: 0
+
+  - id: calvin_chain_001
+    suite: calvin_lh_mtlc
+    chain_index: 1
+
+  - id: calvin_chain_002
+    suite: calvin_lh_mtlc
+    chain_index: 2
+
+  - id: calvin_chain_003
+    suite: calvin_lh_mtlc
+    chain_index: 3
+
+  - id: calvin_chain_004
+    suite: calvin_lh_mtlc
+    chain_index: 4

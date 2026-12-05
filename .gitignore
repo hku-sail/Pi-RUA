@@ -1,0 +1,98 @@
+# Local credentials and tool state
+/.agents/
+/.aws/
+/.claude/
+/.codex/
+/.cursor/skills/
+/.local/
+/.local-tools/
+/.pi/
+**/.pi_agent/
+/tools/viewer/auth/
+.env
+.env.*
+!.env.example
+
+# Machine-local and corporate configuration overlays
+/configs/runtime.local.yaml
+/configs/local/*
+!/configs/local/README.md
+/configs/models/local/
+
+# Internal / enterprise-only documentation and provider overlays (isolated local overlay or private repo mount)
+/docs/internal/
+/inhouse/
+
+# Virtual environments and package/runtime caches
+/.venvs/
+/.uv-cache/
+/.runtime-cache/
+/.cache/
+/.hf-cache/
+/.pytest_cache/
+/.ruff_cache/
+**/__pycache__/
+*.py[cod]
+**/.mypy_cache/
+**/.pytest_cache/
+**/.ruff_cache/
+**/.venv/
+**/node_modules/
+
+# Python build & wheel artifacts
+**/build/
+**/dist/
+**/*.egg-info/
+*.whl
+
+# Experiment outputs, generated catalogs, historical archives, and external checkouts
+/site/
+/work_dirs/
+/outputs/
+/runs/
+/EXPERIMENTS.md
+/artifacts
+/archive/
+/third_party/
+/.robotwin-downloader/
+
+# Local query databases, coverage, and editor/OS artifacts
+*.duckdb
+*.duckdb.wal
+*.sqlite
+*.sqlite3
+.coverage
+.coverage.*
+htmlcov/
+.DS_Store
+*.swp
+*.swo
+
+# Model weights, large datasets, media, and logs
+/models/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.engine
+*.parquet
+*.arrow
+*.h5
+*.hdf5
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.7z
+*.log
+*.tmp
+
+/projects/
+
+# Private physical station paths, calibration and credentials stay on the host.
+/configs/stations/

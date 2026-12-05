@@ -1,0 +1,8 @@
+# Public starting point for a single-host managed LIBERO workspace.
+# Copy to runtime.local.yaml on a fresh checkout; preserve existing host settings.
+planner_python: .venvs/libero-local/planner/bin/python
+cache_dir: .runtime-cache/envs
+overlay_root: .runtime-cache/overlays
+use_overlays: true
+default_gpus: [0]
+default_scheduler: dynamic_worklist

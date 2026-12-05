@@ -1,0 +1,93 @@
+name: robocasa/ctx_holdout_16
+benchmark: robocasa
+description: "Held-out 16-task RoboCasa blind validation split (exact complement of robocasa/ctx_dev_8 within robocasa/atomic_24; 9 baseline-pass, 3 budget_exhausted, 4 completion_claimed)"
+mode: seed_grid
+seeds: [0]
+tasks:
+  # Articulation (4)
+  - id: robocasa-close-drawer-kitchen2
+    suite: robocasa_articulation
+    name: CloseDrawer (kitchen 2)
+    seeds: [0]
+    max_steps: 400
+  - id: robocasa-close-drawer-kitchen7
+    suite: robocasa_articulation
+    name: CloseDrawer (kitchen 7)
+    seeds: [1]
+    max_steps: 400
+  - id: robocasa-close-kettle-lid-kitchen1
+    suite: robocasa_articulation
+    name: CloseElectricKettleLid (kitchen 1)
+    seeds: [0]
+    max_steps: 400
+  - id: robocasa-close-kettle-lid-kitchen10
+    suite: robocasa_articulation
+    name: CloseElectricKettleLid (kitchen 10)
+    seeds: [0]
+    max_steps: 400
+
+  # Pick and Place (8)
+  - id: robocasa-pick-place-counter-to-cabinet-kitchen3
+    suite: robocasa_pnp
+    name: PickPlaceCounterToCabinet (kitchen 3)
+    seeds: [1]
+    max_steps: 800
+  - id: robocasa-pick-place-counter-to-cabinet-kitchen9
+    suite: robocasa_pnp
+    name: PickPlaceCounterToCabinet (kitchen 9)
+    seeds: [0]
+    max_steps: 800
+  - id: robocasa-pick-place-counter-to-sink
+    suite: robocasa_pnp
+    name: PickPlaceCounterToSink (kitchen 1)
+    seeds: [2]
+    max_steps: 800
+  - id: robocasa-pick-place-counter-to-sink-kitchen2b
+    suite: robocasa_pnp
+    name: PickPlaceCounterToSink (kitchen 2b)
+    seeds: [2]
+    max_steps: 800
+  - id: robocasa-pick-place-counter-to-sink-kitchen3
+    suite: robocasa_pnp
+    name: PickPlaceCounterToSink (kitchen 3)
+    seeds: [6]
+    max_steps: 800
+  - id: robocasa-pick-place-counter-to-sink-kitchen4
+    suite: robocasa_pnp
+    name: PickPlaceCounterToSink (kitchen 4)
+    seeds: [0]
+    max_steps: 800
+  - id: robocasa-pick-place-counter-to-sink-kitchen5
+    suite: robocasa_pnp
+    name: PickPlaceCounterToSink (kitchen 5)
+    seeds: [0]
+    max_steps: 800
+  - id: robocasa-pick-place-counter-to-sink-kitchen6
+    suite: robocasa_pnp
+    name: PickPlaceCounterToSink (kitchen 6)
+    seeds: [0]
+    max_steps: 800
+
+  # Appliances (2)
+  - id: robocasa-turn-off-faucet-kitchen2
+    suite: robocasa_appliance
+    name: TurnOffSinkFaucet (kitchen 2)
+    seeds: [0]
+    max_steps: 400
+  - id: robocasa-turn-on-toaster-kitchen8
+    suite: robocasa_appliance
+    name: TurnOnToaster (kitchen 8)
+    seeds: [0]
+    max_steps: 300
+
+  # Stove (2)
+  - id: robocasa-turn-off-stove-kitchen9
+    suite: robocasa_stove
+    name: TurnOffStove (kitchen 9)
+    seeds: [0]
+    max_steps: 500
+  - id: robocasa-turn-on-stove-kitchen2
+    suite: robocasa_stove
+    name: TurnOnStove (kitchen 2)
+    seeds: [1]
+    max_steps: 500

@@ -1,0 +1,53 @@
+name: robocasa/atomic_core
+benchmark: robocasa
+description: "8-task RoboCasa atomic kitchen manipulation core spanning articulation, pick-and-place, appliances, and stove controls"
+mode: seed_grid
+seeds: [0]
+tasks:
+  - id: robocasa-close-drawer-kitchen2
+    suite: robocasa_articulation
+    name: close_drawer_kitchen2
+    seeds: [0]
+    max_steps: 400
+
+  - id: robocasa-close-kettle-lid-kitchen1
+    suite: robocasa_articulation
+    name: close_kettle_lid_kitchen1
+    seeds: [0]
+    max_steps: 400
+
+  - id: robocasa-pick-place-counter-to-sink
+    suite: robocasa_pnp
+    name: pick_place_counter_to_sink_kitchen1
+    seeds: [2]
+    max_steps: 800
+
+  - id: robocasa-pick-place-counter-to-cabinet-kitchen3
+    suite: robocasa_pnp
+    name: pick_place_counter_to_cabinet_kitchen3
+    seeds: [1]
+    max_steps: 800
+
+  - id: robocasa-turn-on-toaster-kitchen7
+    suite: robocasa_appliance
+    name: turn_on_toaster_kitchen7
+    seeds: [0]
+    max_steps: 300
+
+  - id: robocasa-turn-off-faucet-kitchen2
+    suite: robocasa_appliance
+    name: turn_off_faucet_kitchen2
+    seeds: [0]
+    max_steps: 400
+
+  - id: robocasa-turn-on-stove-kitchen2
+    suite: robocasa_stove
+    name: turn_on_stove_kitchen2
+    seeds: [1]
+    max_steps: 500
+
+  - id: robocasa-turn-off-stove-kitchen2
+    suite: robocasa_stove
+    name: turn_off_stove_kitchen2
+    seeds: [0]
+    max_steps: 500

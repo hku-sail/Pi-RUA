@@ -1,0 +1,67 @@
+name: robodojo/astra_pending20_20261130
+benchmark: robodojo
+description: Unstarted tasks from Astra all42 run 20261129T135811Z_43503
+mode: seed_grid
+seeds:
+- 0
+tasks:
+- id: push_T
+  suite: robodojo
+  max_steps: 600
+- id: fold_clothes
+  suite: robodojo
+  max_steps: 500
+- id: pour_liquid_into_cup
+  suite: robodojo
+  max_steps: 400
+- id: stack_blocks
+  suite: robodojo
+  max_steps: 550
+- id: swap_T
+  suite: robodojo
+  max_steps: 400
+- id: press_by_number
+  suite: robodojo
+  max_steps: 700
+- id: plug_in_charger
+  suite: robodojo
+  max_steps: 400
+- id: insert_tubes
+  suite: robodojo
+  max_steps: 500
+- id: pour_balls_into_vase
+  suite: robodojo
+  max_steps: 600
+- id: play_Xylophone
+  suite: robodojo
+  max_steps: 500
+- id: deposit_coin
+  suite: robodojo
+  max_steps: 300
+- id: insert_key
+  suite: robodojo
+  max_steps: 300
+- id: put_bottles_into_dustbin
+  suite: robodojo
+  max_steps: 700
+- id: fill_egg_holder
+  suite: robodojo
+  max_steps: 700
+- id: make_kong
+  suite: robodojo
+  max_steps: 600
+- id: align_blocks
+  suite: robodojo
+  max_steps: 200
+- id: general_pickup
+  suite: robodojo
+  max_steps: 200
+- id: solve_equation
+  suite: robodojo
+  max_steps: 300
+- id: stack_blocks_by_language
+  suite: robodojo
+  max_steps: 400
+- id: pick_from_conveyor_by_image
+  suite: robodojo
+  max_steps: 700

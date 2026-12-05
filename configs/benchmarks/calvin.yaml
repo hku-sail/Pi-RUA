@@ -1,0 +1,18 @@
+name: calvin
+description: "CALVIN LH-MTLC 5-subtask sequential chains via isolated PyBullet runtime"
+integration: calvin
+env_ref: calvin
+backend: local_venv
+docker_image: robot-gpt/calvin:latest
+cameras:
+  - rgb_static
+  - rgb_gripper
+unit_cli_args:
+  chain_file: --chain-file
+  chain_index: --chain-index
+  advance_mode: --advance-mode
+  subtask_max_steps: --subtask-max-steps
+verify_native_harness: true
+native_env:
+  PYOPENGL_PLATFORM: egl
+  PYTHONDONTWRITEBYTECODE: "1"

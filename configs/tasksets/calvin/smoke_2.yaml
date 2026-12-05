@@ -1,0 +1,17 @@
+name: calvin/smoke_2
+benchmark: calvin
+description: "2-chain CALVIN LH-MTLC smoke set (default zero-leak agent_finish mode)"
+mode: calvin_chain
+defaults:
+  chain_file: src/pi_rua/envs/adapters/calvin/chains/lh_mtlc_5step.json
+  advance_mode: agent_finish
+  subtask_max_steps: 360
+  seeds: [0]
+tasks:
+  - id: calvin_chain_000
+    suite: calvin_lh_mtlc
+    chain_index: 0
+
+  - id: calvin_chain_001
+    suite: calvin_lh_mtlc
+    chain_index: 1
