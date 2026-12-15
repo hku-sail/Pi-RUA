@@ -38,6 +38,8 @@ Before dispatching into the active Thin Overlay (or planner venv) `exp_runner` p
 | `./exp run-prepared` | — | Execute a prepared multi-worker or dynamic_worklist run directory |
 | `./exp resume` | — | Resume a dynamic_worklist run, add retry budget, unblock pre-start errors, or compensate archives |
 | `./exp run-worker` | — | Internal: execute one prepared worker directory |
+| `./exp pool` | — | Run multiple dynamic_worklist recipes or runs in one shared episode-level dynamic slot pool |
+| `./exp run-pool` | — | Execute or resume a prepared cross-recipe slot pool directory |
 | `./exp traj` | — | Trajectory Store CLI (`traj_store`) for ATIF-v1.8 Parquet packing, querying, and export |
 
 ## Subcommand Details
@@ -439,6 +441,56 @@ exp run-worker [-h] --worker-dir WORKER_DIR
 | Argument / Flag | Type / Choices | Default / Req | Description |
 | --- | --- | --- | --- |
 | `--worker-dir` | `Path` | required | — |
+
+### `./exp pool`
+
+Run multiple dynamic_worklist recipes or runs in one shared episode-level dynamic slot pool
+
+```text
+exp pool [-h] [--max-slots MAX_SLOTS] [--policy {priority,fair}]
+                [--max-per-recipe MAX_PER_RECIPE] [--gpus GPUS]
+                [--base-port BASE_PORT] [--model MODEL] [--repeats REPEATS]
+                [--tag TAGS] [--name NAME] [--output-root OUTPUT_ROOT]
+                [--pool-dir POOL_DIR] [--plan] [--bg]
+                targets [targets ...]
+```
+
+| Argument / Flag | Type / Choices | Default / Req | Description |
+| --- | --- | --- | --- |
+| `targets` | `str...` | required | Experiment YAML recipes, existing dynamic_worklist run directories, or @path/to/list.txt in priority order |
+| `--max-slots`, `--workers`, `--concurrency` | `int` | — | Global concurrent episode slot budget shared across all recipes (default: max per-recipe concurrency) |
+| `--policy` | choice: `priority`, `fair` | `priority` | Slot allocation policy: 'priority' (fill earlier recipes first, backfill freed episodes immediately) or 'fair' (balance active slots) |
+| `--max-per-recipe` | `int` | — | Optional per-recipe concurrency cap overriding each recipe YAML's execution.concurrency |
+| `--gpus` | `str` | — | Override execution.gpus across all recipes/runs in the pool (comma-separated nonnegative indices, e.g. 0 or 0,1) |
+| `--base-port` | `int` | — | Starting port for the shared PortLeasePool across all runs ([1024, 65500]) |
+| `--model` | `str` | — | Override experiment.model for all recipe targets |
+| `--repeats` | `int` | — | Override execution.repeats for all recipe targets |
+| `--tag` | `str` | `[]` | Append tag to all recipe targets (repeatable) |
+| `--name` | `str` | — | Optional name for the pool directory and tmux session |
+| `--output-root` | `Path` | — | Override parent output root directory for prepared runs |
+| `--pool-dir` | `Path` | — | Explicit directory for pool metadata and background logs |
+| `--plan`, `--dry-run` | `flag` | `false` | Validate all targets offline and print the pool schedule plan without starting simulators |
+| `--bg` | `flag` | `false` | Prepare all runs and host the shared pool coordinator in a background tmux session |
+
+### `./exp run-pool`
+
+Execute or resume a prepared cross-recipe slot pool directory
+
+```text
+exp run-pool [-h] --pool-dir POOL_DIR [--resume] [--bg]
+                    [--max-slots MAX_SLOTS] [--policy {priority,fair}]
+                    [--gpus GPUS] [--base-port BASE_PORT]
+```
+
+| Argument / Flag | Type / Choices | Default / Req | Description |
+| --- | --- | --- | --- |
+| `--pool-dir` | `Path` | required | Prepared pool directory containing pool_manifest.json |
+| `--resume` | `flag` | `false` | Resume all incomplete member runs in the pool |
+| `--bg` | `flag` | `false` | Host pool execution/resume in a background tmux session |
+| `--max-slots`, `--workers`, `--concurrency` | `int` | — | Override global concurrent episode slot budget for this execution |
+| `--policy` | choice: `priority`, `fair` | — | Override slot allocation policy ('priority' or 'fair') for this execution |
+| `--gpus` | `str` | — | Topology override: GPU indices (comma-separated) |
+| `--base-port` | `int` | — | Override shared port pool starting port ([1024, 65500]) |
 
 ## Trajectory Store CLI (`./exp traj`)
 

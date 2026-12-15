@@ -136,10 +136,14 @@ The example has no special capability requirements. For a skill that does, add o
 | `depth` | Depth observations are available |
 | `bimanual` | The environment exposes at least two arms |
 | `sam3` | The runtime has a SAM3 perception service |
+| `metric_opening` | The environment exposes metric gripper opening calibration (`gripper_opening_models`) |
+| `file_tools` | The agent backend policy permits file reading and shell execution (absent in `mcp_only` mode) |
+| `epipolar` | The session exposes `locate(method="epipolar")` |
+| `project` | The session exposes `locate(method="project")` |
 
 A triangulation procedure can declare `requires: [calibrated_pose]`; unknown tags are errors. When `auto_filter_by_capabilities: true`, the runtime withholds skills whose requirements are not met. Declaring a capability does not enable that sensor, service, or tool.
 
-The example has no reference files. For longer material, optionally add Markdown files under `references/` and refer to them from `SKILL.md`, for example `references/placement-checks.md`. The frozen skill bundle contains **`SKILL.md` and `references/**/*.md` only**. Arbitrary scripts, images, and other sibling files are not included by this mechanism. Referenced Markdown files must exist within the skill directory; symlink escapes are rejected.
+The example has no reference files. For longer material, optionally add Markdown files under `references/` and refer to them from `SKILL.md`, for example `references/placement-checks.md`. Individual `references/*.md` files may also declare YAML frontmatter `metadata.requires` tags; when `auto_filter_by_capabilities: true`, references whose requirements are not met are excluded from both the MCP `read_skill` allowlist and the materialized `native_sdk` mount tree (without hiding the parent skill itself). The frozen skill bundle contains **`SKILL.md` and `references/**/*.md` only**. Arbitrary scripts, images, and other sibling files are not included by this mechanism. Referenced Markdown files must exist within the skill directory; symlink escapes are rejected.
 
 ## 3. Activate the Skill in the Same Experiment
 

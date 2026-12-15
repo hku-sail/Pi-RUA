@@ -117,6 +117,27 @@ If a run is stopped or encounters transient provider errors, resume from its per
 
 `./exp resume` automatically reuses the exact immutable Thin Overlay and frozen `context/` assets recorded when the run originally started.
 
+### Cross-Benchmark Dynamic Slot Pool (`./exp pool`)
+
+When evaluating multiple `dynamic_worklist` recipes against a shared model endpoint (for example, LIBERO + RoboCasa + CALVIN), use `./exp pool` to share one global episode-level concurrency budget across all runs instead of waiting for one benchmark's long tail to finish before starting the next:
+
+```bash
+# Dry-run validate and inspect the combined slot schedule
+./exp pool configs/experiments/libero/deepseek_libero_managed_demo.yaml \
+  configs/experiments/robocasa/deepseek_robocasa_atomic24_identity.yaml \
+  --max-slots 48 --policy priority --plan
+
+# Prepare independent standard work_dirs/<benchmark>/<run>/ directories and run in tmux
+./exp pool recipe_a.yaml recipe_b.yaml --max-slots 48 --gpus 0 --bg
+
+# Resume an interrupted pool directory (or mix existing dynamic_worklist run dirs + new recipes)
+./exp run-pool --pool-dir work_dirs/_pools/<pool_name>_<timestamp> --resume --bg
+```
+
+- **Per-episode backfill (`--policy priority`, default)**: earlier targets saturate up to their own `execution.concurrency` cap first, and every single freed episode slot immediately backfills into the next queued recipe (including during a prior recipe's tail).
+- **Balanced sharing (`--policy fair`)**: distributes active episode permits evenly across all ready recipes.
+- **Standard isolated outputs**: each recipe still creates its own standard `work_dirs/<benchmark>/<run>/` directory (`RESULTS.md`, `summary.json`, `resolved_harness.json`, `./exp report`, `./exp compare`, and `./exp viewer` work unchanged), while pool coordination state lives under `work_dirs/_pools/<pool>/pool_state.json`. Target lists may also be loaded from `@path/to/queue.txt`.
+
 ---
 
 ## 3. Comparing Runs & Generating Reports

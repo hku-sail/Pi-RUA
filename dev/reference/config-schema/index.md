@@ -322,6 +322,7 @@ Post-startup empirical record written to session_dir/effective_harness.json.
 | Field | Type | Default | Constraints & Notes |
 | --- | --- | --- | --- |
 | `bundle_format_version` | `Literal[1]` | `1` | — |
+| `coord_convention` | `str` | `'xy_abs_wh'` | — |
 | `resolved_harness_sha256` | `str` | **required** | — |
 | `effective_tools_sha256` | `str` | **required** | — |
 | `effective_prompt_sha256` | `str` | **required** | — |
@@ -340,7 +341,7 @@ Actual environment sensor/hardware capabilities observed after startup.
 | Field | Type | Default | Constraints & Notes |
 | --- | --- | --- | --- |
 | `cameras` | `tuple[str, ...]` | `()` | — |
-| `camera_image_sizes` | `Mapping` | `{}` | — |
+| `camera_image_sizes_hw` | `Mapping` | `{}` | — |
 | `depth_cameras` | `tuple[str, ...]` | `()` | — |
 | `calibrated_cameras` | `tuple[str, ...]` | `()` | — |
 | `arm_count` | `int` | `1` | ge=0 |
@@ -349,6 +350,9 @@ Actual environment sensor/hardware capabilities observed after startup.
 | `has_intrinsics` | `bool \| None` | `null` | — |
 | `has_extrinsics` | `bool \| None` | `null` | — |
 | `has_sam3` | `bool` | `false` | — |
+| `has_metric_opening` | `bool` | `false` | — |
+| `has_file_tools` | `bool` | `false` | — |
+| `locate_methods` | `tuple[str, ...]` | `()` | — |
 
 ## Benchmark Capability Matrix (`configs/benchmarks/*.yaml`)
 
@@ -361,6 +365,9 @@ Actual environment sensor/hardware capabilities observed after startup.
 | `libero_pro` | `libero_pro` | env: `libero_pro`, `local_venv` | `agentview`, `robot0_eye_in_hand` | `true` | LIBERO-PRO official perturbation suites via isolated robosuite 1.4.0 runtime |
 | `maniskill_gpu` | `robouse` (`maniskill_gpu`) | custom `native_python` | `scene`, `front` | `true` | ManiSkill 3 GPU (SAPIEN 3 + PhysX/Vulkan) via RoboUse worker bridge |
 | `r2r_ce` | `habitat` | env: `r2r_ce`, `local_venv` | `ego` | `false` | R2R-CE continuous navigation in headless Habitat-Sim |
+| `r2r_ce_train` | `habitat` | env: `r2r_ce`, `local_venv` | `ego` | `false` | R2R-CE continuous navigation (official train split across 60 leak-free rebuilt MP3D train scenes) in headless Habitat-Sim |
 | `robocasa` | `robocasa` | env: `robocasa`, `local_venv` | `robot0_agentview_left`, `robot0_agentview_right`, `robot0_eye_in_hand` | `true` | RoboCasa multi-view kitchen manipulation via native single-process robosuite 1.5.2 runtime |
 | `robodojo` | `robodojo` | env: `robodojo`, `local_venv` | `head`, `left_wrist`, `right_wrist` | `false` | RoboDojo frozen-layout dual-arm manipulation in Isaac Sim |
 | `robotwin` | `robotwin` | custom `native_python` | _simulator-defined_ | `false` | RoboTwin 2.0 dual-arm (aloha-agilex) native integration |
+| `robotwin_train_clean` | `robotwin` | custom `native_python` | _simulator-defined_ | `false` | RoboTwin 2.0 dual-arm (aloha-agilex) training data collection — demo_clean, seen instructions, non-strict seed fallback |
+| `robotwin_train_randomized` | `robotwin` | custom `native_python` | _simulator-defined_ | `false` | RoboTwin 2.0 dual-arm (aloha-agilex) training data collection — demo_randomized, seen instructions, non-strict seed fallback |

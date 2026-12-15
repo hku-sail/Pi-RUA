@@ -35,9 +35,12 @@ Generated from `configs/benchmarks/*.yaml`; these are declared capabilities, not
 | `libero_pro` | `libero_pro` | env: `libero_pro`, `local_venv` | `agentview`, `robot0_eye_in_hand` | `true` | LIBERO-PRO official perturbation suites via isolated robosuite 1.4.0 runtime |
 | `maniskill_gpu` | `robouse` (`maniskill_gpu`) | custom `native_python` | `scene`, `front` | `true` | ManiSkill 3 GPU (SAPIEN 3 + PhysX/Vulkan) via RoboUse worker bridge |
 | `r2r_ce` | `habitat` | env: `r2r_ce`, `local_venv` | `ego` | `false` | R2R-CE continuous navigation in headless Habitat-Sim |
+| `r2r_ce_train` | `habitat` | env: `r2r_ce`, `local_venv` | `ego` | `false` | R2R-CE continuous navigation (official train split across 60 leak-free rebuilt MP3D train scenes) in headless Habitat-Sim |
 | `robocasa` | `robocasa` | env: `robocasa`, `local_venv` | `robot0_agentview_left`, `robot0_agentview_right`, `robot0_eye_in_hand` | `true` | RoboCasa multi-view kitchen manipulation via native single-process robosuite 1.5.2 runtime |
 | `robodojo` | `robodojo` | env: `robodojo`, `local_venv` | `head`, `left_wrist`, `right_wrist` | `false` | RoboDojo frozen-layout dual-arm manipulation in Isaac Sim |
 | `robotwin` | `robotwin` | custom `native_python` | _simulator-defined_ | `false` | RoboTwin 2.0 dual-arm (aloha-agilex) native integration |
+| `robotwin_train_clean` | `robotwin` | custom `native_python` | _simulator-defined_ | `false` | RoboTwin 2.0 dual-arm (aloha-agilex) training data collection — demo_clean, seen instructions, non-strict seed fallback |
+| `robotwin_train_randomized` | `robotwin` | custom `native_python` | _simulator-defined_ | `false` | RoboTwin 2.0 dual-arm (aloha-agilex) training data collection — demo_randomized, seen instructions, non-strict seed fallback |
 
 ---
 
