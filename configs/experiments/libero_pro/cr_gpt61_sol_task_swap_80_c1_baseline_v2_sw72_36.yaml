@@ -1,0 +1,73 @@
+name: cr_gpt61_sol_task_swap_80_c1_baseline_v2_sw72_36
+description: "Code Router GPT-6.1-Sol on LIBERO-PRO task_swap_80 (80 Task+Swap variants, init_state_index=0) — C1 Baseline v2 (manipulation_v1 + project) with sliding_window (72/36)"
+
+benchmark: libero_pro
+taskset: libero_pro/task_swap_80
+protocol: direct_rgb_compact_v2
+model: cr_gpt_61_sol
+
+harness_overrides:
+  mcp_tools:
+    view_env_state: true
+    capture_scene: true
+    locate:
+      enabled: true
+      methods: [triangulate, epipolar, project]
+      epipolar_guidance: true
+      sam3: false
+    crop_zoom: true
+    move:
+      enabled: true
+      max_steps_per_call: 32
+    grasp: true
+    release: true
+    hold: true
+    finish: true
+
+  skills:
+    enabled: true
+    disclosure_mode: mcp_unified
+    auto_filter_by_capabilities: true
+    select:
+      - evidence-driven-gripper
+      - rgb-grounding
+      - pose-targeting
+      - grasp-geometry
+      - held-object-geometry
+      - placement-and-engagement
+      - contact-effect
+      - motion-recovery
+      - grasp-verification-and-calibration
+      - goal-state-verification
+
+  prompts:
+    system_files:
+      - context/prompts/general/manipulation_v1.md
+
+  agent:
+    backend: codex
+    sdk_tools:
+      mode: mcp_only
+      allow_capabilities: []
+      allow_builtins: []
+
+  execution:
+    context_policy: sliding_window
+    context_options:
+      max_input_tokens: 400000
+      target_input_tokens: 300000
+      keep_recent_blocks: 6
+      keep_observation_blocks: 2
+      min_recent_tool_images: 72
+      image_eviction_batch_size: 36
+      min_recent_reasoning_items: null
+      ephemeral_image_tools: [crop_zoom, locate]
+
+execution:
+  repeats: 1
+  concurrency: 20
+  gpus: [0]
+  base_port: 23400
+  stop_on_invalid: false
+
+tags: [libero_pro, task_swap_80, c1_baseline_v2, sw72_36, gpt61_sol, code_router, harness_v2, compact, project]

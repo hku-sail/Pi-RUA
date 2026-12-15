@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Pi-RUA Logo">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="node-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#cffafe"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bg-grad)"/>
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.2"/>
+  <!-- Stylized pi gantry + articulated gripper -->
+  <path d="M15 21 H49" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M23 21 V45" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M41 21 V35 L47 41" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M41 35 L35 41" stroke="#cffafe" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+  <!-- Precision target node -->
+  <circle cx="41" cy="46" r="4.2" fill="url(#node-grad)"/>
+  <circle cx="23" cy="45" r="2.2" fill="#cffafe"/>
+</svg>

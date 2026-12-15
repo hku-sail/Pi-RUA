@@ -1,0 +1,26 @@
+name = "libero-plus"
+alias = "libero_plus"
+python = "python3.11"
+repository = "https://github.com/sylvestf/LIBERO-plus.git"
+revision = "4976dc30028e805ff8094b55501d532c48fec182"
+packages = [
+    "mujoco==3.3.0",
+    "robosuite==1.4.0",
+    "bddl==1.0.1",
+    "numpy>=1.24,<2",
+    "scipy>=1.10,<2",
+    "pillow>=10",
+    "pyyaml>=6",
+    "h5py>=3.9",
+    "matplotlib>=3.7",
+    "imageio>=2.34",
+    "imageio-ffmpeg>=0.5",
+    "easydict>=1.10",
+    "einops>=0.7",
+    "cloudpickle>=2.2",
+    "gym>=0.26,<0.27",
+    "gymnasium>=0.29",
+    "scikit-image>=0.22",
+    "torch>=2.1,<2.6",
+]
+imports = ["mujoco", "robosuite", "bddl", "yaml", "h5py", "matplotlib", "torch", "easydict", "cloudpickle", "cv2"]

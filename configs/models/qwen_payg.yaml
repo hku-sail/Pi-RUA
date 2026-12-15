@@ -1,0 +1,16 @@
+name: qwen_payg
+description: Qwen Cloud Responses API (qwen3.8-flash, Token Plan endpoint)
+model: qwen3.8-flash
+provider_profile: qwen.responses
+provider_url: https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1
+api_key_env: API_KEY
+env_file: null
+use_proxy: true
+reasoning_effort: high
+# Responses reserves about 20% of the model's 1M context window.
+context_window: 800000
+provider_timeout_s: 600
+provider_retries: 2
+preflight:
+  first_tool_choice: auto
+  second_tool_choice: auto

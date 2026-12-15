@@ -1,0 +1,13 @@
+title: "LIBERO baseline_12 · GPT-6.1-Sol 轨迹对照"
+description: "按任务和初态配对。两轮均使用 Code Router、high 推理、4 并发，每题一次。重点查看 libero-10-3 的放碗与关抽屉，以及 libero-10-9 的放杯与关门。"
+output: work_dirs/comparisons/libero_gpt61_sol_nohint_vs_compact_v2.md
+
+runs:
+  - label: "11-17 · nohint"
+    run: work_dirs/libero/cr_gpt61_sol_baseline12_r1_20261117T085203Z
+    harness: "codex/direct_rgb_nohint"
+    notes: "7/11 有效任务成功；libero-spatial-4 因限流无有效终局。"
+  - label: "11-23 · compact_v2"
+    run: work_dirs/libero/cr_gpt61_sol_baseline12_compact_v2_r1_20261123T064625Z
+    harness: "codex/direct_rgb_compact_v2"
+    notes: "八技能，4/12 成功；在两轮共同有效的 11 题中成功 4 题。"

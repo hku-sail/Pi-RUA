@@ -1,0 +1,37 @@
+name: robotwin/ctx_dev_10
+benchmark: robotwin
+description: "10-task RoboTwin 2.0 Dev split matching clean_10 task IDs but pinned to official eval seed 100000 (exact initial-state parity with robotwin/clean_50)"
+mode: seed_grid
+seeds:
+  - 100000
+tasks:
+  - id: stack_blocks_two
+    suite: dual_arm_clean
+    max_steps: 250
+  - id: place_empty_cup
+    suite: dual_arm_clean
+    max_steps: 250
+  - id: handover_block
+    suite: dual_arm_clean
+    max_steps: 250
+  - id: blocks_ranking_rgb
+    suite: dual_arm_clean
+    max_steps: 250
+  - id: blocks_ranking_size
+    suite: dual_arm_clean
+    max_steps: 250
+  - id: stack_blocks_three
+    suite: dual_arm_clean
+    max_steps: 250
+  - id: place_mouse_pad
+    suite: dual_arm_clean
+    max_steps: 250
+  - id: rotate_qrcode
+    suite: dual_arm_clean
+    max_steps: 250
+  - id: handover_mic
+    suite: dual_arm_clean
+    max_steps: 250
+  - id: click_bell
+    suite: dual_arm_clean
+    max_steps: 250

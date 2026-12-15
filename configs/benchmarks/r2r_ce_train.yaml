@@ -1,0 +1,14 @@
+name: r2r_ce_train
+description: "R2R-CE continuous navigation (official train split across 60 leak-free rebuilt MP3D train scenes) in headless Habitat-Sim"
+env_ref: r2r_ce
+integration: habitat
+backend: local_venv
+cameras: [ego]
+extra_cli_args:
+  split: train
+  max_steps: 200
+native_env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  EMBODIEDSCORE_DATA_ROOT: "{workspace_root}/.runtime-cache/r2r-ce/data"
+  EMBODIEDSCORE_SCENE_ROOT: "{workspace_root}/.runtime-cache/r2r-ce/mp3d-rebuilt"
+  HABITAT_EGL_DIR: "{workspace_root}/.runtime-cache/robotwin-vulkan"

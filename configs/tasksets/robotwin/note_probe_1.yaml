@@ -1,0 +1,10 @@
+name: robotwin/note_probe_1
+benchmark: robotwin
+description: "1-task RoboTwin probe subset carved from robotwin/ctx_dev_10 (handover_mic, seed=100000) for C1 concise execution note compliance check"
+mode: seed_grid
+seeds:
+  - 100000
+tasks:
+  - id: handover_mic
+    suite: dual_arm_clean
+    max_steps: 250

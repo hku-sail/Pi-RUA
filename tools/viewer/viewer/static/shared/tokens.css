@@ -1,0 +1,59 @@
+@import url("/static/dashboard-fonts/type.css");
+
+/* Unified warm-paper design tokens shared across Dashboard, Trace Viewer, and /login. */
+:root {
+  color-scheme: light;
+
+  /* Typography */
+  --font-serif: "RUA Serif Latin", "RUA Serif SC", Georgia, "Iowan Old Style", "Palatino Linotype", "Noto Serif CJK SC", "Songti SC", STSong, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", ui-monospace, Menlo, monospace;
+
+  /* Warm-paper surfaces & borders */
+  --canvas: #faf9f5;
+  --paper: var(--canvas);
+  --surface-1: #fffdf9;
+  --surface: var(--surface-1);
+  --surface-2: #f5f2eb;
+  --surface-3: #f0ebe2;
+  --surface-4: #e9e2d6;
+  --surface-subtle: var(--surface-2);
+  --hairline: #ddd5c9;
+  --line: var(--hairline);
+  --hairline-strong: #b9aa96;
+  --line-strong: var(--hairline-strong);
+
+  /* Ink & hierarchy */
+  --ink: #25231f;
+  --text-primary: var(--ink);
+  --ink-muted: #47433d;
+  --ink-subtle: #5d574e;
+  --ink-tertiary: #635c52;
+
+  /* Brand & semantic accents */
+  --brand: #a34f36;
+  --brand-hover: #873f2a;
+  --brand-soft: #f1e5da;
+
+  --success: #2f674d;
+  --success-bg: #e8f2ec;
+  --warning: #8f621f;
+  --warning-bg: #f6eedc;
+  --danger: #a03331;
+  --err: var(--danger);
+  --danger-bg: #f8e7e6;
+  --info: #355f74;
+  --info-bg: #e7f0f4;
+  --purple: #6b4e71;
+
+  /* Charts & comparison series */
+  --chart-total: #2c6e6a;
+  --chart-cache: #3d8b7d;
+
+  /* Radii & elevation */
+  --radius: 8px;
+  --radius-lg: 11px;
+  --shadow-sm: 0 1px 2px rgba(37, 35, 31, 0.04);
+  --shadow-md: 0 6px 20px rgba(37, 35, 31, 0.08);
+  --shadow: var(--shadow-md);
+}

@@ -1,0 +1,24 @@
+name: deepseek_r2r_ce_open_nav_100_identity
+description: "DeepSeek official Responses API (identity context policy) on full 100 R2R-CE OpenNav-100 RGB navigation episodes"
+
+benchmark: r2r_ce
+taskset: r2r_ce/open_nav_100
+protocol: vln_rgb_minimal
+model: deepseek_official
+
+harness_overrides:
+  execution:
+    context_policy: identity
+    context_options:
+      max_input_tokens: null
+      target_input_tokens: null
+    episode_timeout_s: 7200
+
+execution:
+  repeats: 1
+  concurrency: 16
+  gpus: [0, 1, 2, 3]
+  base_port: 19900
+  stop_on_invalid: false
+
+tags: [vln, r2r_ce, rgb, deepseek, identity, open_nav_100]

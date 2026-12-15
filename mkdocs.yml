@@ -1,0 +1,168 @@
+site_name: Pi-RUA
+site_description: One Config, One Harness — a unified, realistic, and modular evaluation platform for vision-language robot-use agents.
+site_url: https://pi-rua.com/docs/
+
+docs_dir: docs
+exclude_docs: |
+  internal/
+  internal/**
+  packaging/
+  packaging/**
+  _examples/
+  _examples/**
+
+theme:
+  name: material
+  language: en
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - navigation.path
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+
+plugins:
+  - search
+  - gen-files:
+      scripts:
+        - scripts/docs/gen_reference.py
+  - section-index
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            docstring_style: google
+            show_source: true
+            show_root_heading: true
+            show_symbol_type_heading: true
+            show_symbol_type_toc: true
+            members_order: source
+            separate_signature: true
+            show_signature_annotations: true
+  - minify:
+      minify_html: true
+
+hooks:
+  - scripts/docs/hooks.py
+
+extra_javascript:
+  - assets/javascripts/copy-markdown.js
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+extra:
+  version:
+    provider: mike
+    default: stable
+
+nav:
+  - Home: index.md
+  - Getting Started:
+      - getting-started/index.md
+      - Agent Install Guide: INSTALL_AGENT.md
+      - Installation: getting-started/installation.md
+      - First Evaluation: getting-started/quickstart.md
+      - Workspace Overview: getting-started/workspace-overview.md
+  - Guides:
+      - guides/index.md
+      - Configure an Agent:
+          - One Config, One Harness: guides/one-config-one-harness.md
+          - Model Providers: guides/models.md
+          - Skills & Prompts: guides/skills-and-prompts.md
+          - Experiment YAML: guides/experiment-config.md
+      - Benchmarks:
+          - guides/benchmarks/index.md
+          - LIBERO (Plus & PRO): guides/benchmarks/libero.md
+          - RoboTwin 2.0: guides/benchmarks/robotwin.md
+          - RoboCasa & CALVIN: guides/benchmarks/robocasa-calvin.md
+          - ManiSkill 3: guides/benchmarks/maniskill.md
+          - Habitat VLN (R2R-CE): guides/benchmarks/habitat.md
+          - RoboDojo & RoboLab: guides/benchmarks/robodojo-robolab.md
+      - Real Robots:
+          - i2rt YAM Overview: i2rt/index.md
+          - Architecture & Control: i2rt/architecture.md
+          - Station Setup: i2rt/station-setup.md
+          - Panel Operations: i2rt/operations.md
+          - Troubleshooting & Validation: i2rt/troubleshooting.md
+      - Run and Evaluate:
+          - Batch Experiments: guides/experiments.md
+          - Evaluation Setting: guides/evaluation-setting.md
+          - Reproducibility: guides/reproducibility.md
+      - Inspect and Operate:
+          - Dashboard & Trace Viewer: guides/viewer-and-trajectories.md
+          - Trajectory Store: guides/trajectory-store.md
+          - Docker & Harbor Bridge: guides/docker-and-harbor.md
+          - Troubleshooting: guides/troubleshooting.md
+  - Concepts:
+      - concepts/index.md
+      - Design Principles: concepts/design-principles.md
+      - Five-Layer Architecture: concepts/architecture.md
+      - Codex Inference Loop: concepts/codex-inference-loop.md
+      - Environment Integrations: concepts/integrations.md
+      - Architecture Decisions:
+          - adr/index.md
+          - ADR-0001 Five-Layer DAG: adr/0001-five-layer-unidirectional-dag.md
+  - Development:
+      - Extension Recipes: guides/extending.md
+      - Development Boundaries: concepts/development.md
+      - Coding Standards: coding_standards.md
+      - Release Readiness: concepts/release-readiness.md
+  - Reference:
+      - reference/index.md
+      - ./exp CLI: reference/cli-exp.md
+      - Embodied Tools: reference/tools.md
+      - Config & Harness Schema: reference/config-schema.md
+      - Underlying pi-rua Engine & SDK: reference/engine-and-sdk.md
+      - Changelog: reference/changelog.md

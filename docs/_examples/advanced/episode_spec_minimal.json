@@ -1,0 +1,19 @@
+{
+  "harness_bundle_path": "work_dirs/libero/demo_run/resolved_harness.json",
+  "integration": "robouse",
+  "task": "libero-goal-7",
+  "seed": 0,
+  "output_dir": "work_dirs/libero/demo_run/runs",
+  "model": {
+    "model": "deepseek-flash",
+    "provider_profile": "passthrough.responses",
+    "provider_url": "https://api.deepseek.com",
+    "reasoning_effort": "high",
+    "context_window": 1048576
+  },
+  "env_url": "http://127.0.0.1:19690",
+  "log_level": "INFO",
+  "integration_options": {
+    "task_dir": "src/pi_rua/envs/adapters/libero/pinned_tasks/tasks/libero-goal-7"
+  }
+}

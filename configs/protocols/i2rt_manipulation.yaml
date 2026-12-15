@@ -1,0 +1,78 @@
+schema_version: 2
+name: i2rt_manipulation
+description: i2rt full manipulation with grasp TCP, skills and PEAR controller
+agent:
+  backend: codex
+  image_format: jpeg
+  sdk_tools:
+    mode: allowlist
+    allow_capabilities:
+    - shell
+    - image_view
+  codex:
+    base_prompt: robot
+    web_search: disabled
+    isolated: true
+prompts:
+  core_file: context/prompts/domains/manipulation_common_core.md
+  hint: Perform the supplied manipulation task using the declared grasp TCP and live
+    feedback. Read applicable skills on demand. finish accepts summary only.
+  system_files:
+  - context/prompts/general/manipulation_v1.md
+  - context/prompts/robots/i2rt_yam_ultra.md
+skills:
+  enabled: true
+  writing: false
+  root: context/skills
+  disclosure_mode: mcp_unified
+  auto_filter_by_capabilities: true
+  select:
+  - evidence-driven-gripper
+  - rgb-grounding
+  - pose-targeting
+  - grasp-geometry
+  - held-object-geometry
+  - placement-and-engagement
+  - contact-effect
+  - motion-recovery
+mcp_tools:
+  view_env_state: true
+  capture_scene: true
+  crop_zoom: true
+  locate:
+    enabled: true
+    methods:
+    - epipolar
+    - triangulate
+    - project
+    sam3: false
+  plan_motion: true
+  move: true
+  grasp: true
+  release: true
+  hold: true
+  finish: true
+sensors:
+  cameras:
+  - head
+  - left_wrist
+  - right_wrist
+  image_size: 480
+  strict_image_size_check: false
+  depth: false
+  calibration:
+    intrinsics: true
+    extrinsics: true
+presentation:
+  mode: raw
+  short_snapshot_ids: false
+execution:
+  tool_return_mode: immediate
+  resource_scheduling: per-resource
+  model_parallel_tool_calls: false
+  max_turns: 80
+  episode_timeout_s: 2400
+  context_policy: identity
+telemetry:
+  level: standard
+  save_exchanges: true

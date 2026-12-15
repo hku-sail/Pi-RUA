@@ -1,0 +1,38 @@
+name: robodojo/astra_remaining10_20261130_058ebb
+benchmark: robodojo
+description: Remaining seven interrupted/pending tasks then three invalid/review tasks;
+  prior 32 valid results retained
+mode: seed_grid
+seeds:
+- 0
+tasks:
+- id: plug_in_charger
+  suite: robodojo
+  max_steps: 400
+- id: deposit_coin
+  suite: robodojo
+  max_steps: 300
+- id: insert_key
+  suite: robodojo
+  max_steps: 300
+- id: align_blocks
+  suite: robodojo
+  max_steps: 200
+- id: general_pickup
+  suite: robodojo
+  max_steps: 200
+- id: solve_equation
+  suite: robodojo
+  max_steps: 300
+- id: stack_blocks_by_language
+  suite: robodojo
+  max_steps: 400
+- id: pack_objects_into_box
+  suite: robodojo
+  max_steps: 1300
+- id: make_toast
+  suite: robodojo
+  max_steps: 1400
+- id: store_laptop_and_headphones
+  suite: robodojo
+  max_steps: 800

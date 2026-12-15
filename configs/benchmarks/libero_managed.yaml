@@ -1,0 +1,14 @@
+name: libero
+description: "Native LIBERO through the managed runtime installed by ./exp env install libero"
+integration: libero
+env_ref: libero
+backend: local_venv
+verify_native_harness: true
+cameras:
+  - agentview
+  - robot0_eye_in_hand
+unit_cli_args:
+  suite: --suite
+  init_state_index: --init-state-index
+  settle_steps: --settle-steps
+  max_steps: --max-steps

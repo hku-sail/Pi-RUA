@@ -1,0 +1,25 @@
+name: r2r_ce/train_r2r_ce_pilot20
+description: "Leak-free 20-episode R2R-CE train pilot taskset across 20 distinct rebuilt MP3D train scenes (subset of train_r2r_ce_500, 0 val_unseen overlap)"
+benchmark: r2r_ce_train
+mode: seed_grid
+tasks:
+  - id: '2430'  # scene=SN83YJsR3w2 traj=1569
+  - id: '2022'  # scene=gZ6f7yhEvPG traj=1304
+  - id: '2337'  # scene=jh4fc5c5qoQ traj=1501
+  - id: '3067'  # scene=rPc6DW4iMge traj=2016
+  - id: '370'  # scene=sKLMLpTHeUy traj=248
+  - id: '5494'  # scene=EDJbREhghzL traj=3632
+  - id: '2484'  # scene=e9zR4mvMWw7 traj=1603
+  - id: '2810'  # scene=sT4fr6TAbpF traj=1848
+  - id: '9852'  # scene=V2XKFyX4ASd traj=6613
+  - id: '8266'  # scene=PX4nDJXEHrG traj=5526
+  - id: '3862'  # scene=ur6pFq6Qu1A traj=2550
+  - id: '7276'  # scene=7y3sRwLe3Va traj=4833
+  - id: '1142'  # scene=Pm6F8kyY3z2 traj=719
+  - id: '3076'  # scene=gTV8FGcVJC9 traj=2029
+  - id: '6985'  # scene=b8cTxDM8gDG traj=4639
+  - id: '5853'  # scene=JeFG25nYj2p traj=3853
+  - id: '9871'  # scene=GdvgFV5R1Z5 traj=6633
+  - id: '7285'  # scene=ZMojNkEp431 traj=4841
+  - id: '5940'  # scene=5LpN3gDmAk7 traj=3909
+  - id: '10530'  # scene=XcA2TqTSSAj traj=7104

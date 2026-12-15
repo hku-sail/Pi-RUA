@@ -1,0 +1,4 @@
+name = "robolab"
+python = "python3.11"
+revision = "ad45d4f974725d020f82c2b0d77d78533aeba2b3"
+imports = ["robolab", "isaaclab", "torch", "scipy", "trimesh", "fcl", "pxr"]

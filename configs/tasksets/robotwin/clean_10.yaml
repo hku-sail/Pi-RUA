@@ -1,0 +1,36 @@
+name: robotwin/clean_10
+benchmark: robotwin
+description: "Ten RoboTwin 2.0 demo_clean tasks, one episode per task pinned to official eval seed 100000"
+mode: seed_grid
+seeds: [100000]
+tasks:
+  - id: stack_blocks_two
+    suite: dual_arm_clean
+    max_steps: 250
+  - id: place_empty_cup
+    suite: dual_arm_clean
+    max_steps: 250
+  - id: handover_block
+    suite: dual_arm_clean
+    max_steps: 250
+  - id: blocks_ranking_rgb
+    suite: dual_arm_clean
+    max_steps: 250
+  - id: blocks_ranking_size
+    suite: dual_arm_clean
+    max_steps: 250
+  - id: stack_blocks_three
+    suite: dual_arm_clean
+    max_steps: 250
+  - id: place_mouse_pad
+    suite: dual_arm_clean
+    max_steps: 250
+  - id: rotate_qrcode
+    suite: dual_arm_clean
+    max_steps: 250
+  - id: handover_mic
+    suite: dual_arm_clean
+    max_steps: 250
+  - id: click_bell
+    suite: dual_arm_clean
+    max_steps: 250

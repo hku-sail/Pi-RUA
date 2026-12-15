@@ -1,0 +1,53 @@
+name: robocasa/ctx_dev_8
+benchmark: robocasa
+description: "Stratified 8-task RoboCasa Dev split (2 per suite; 3 baseline-pass regression guards, 3 budget_exhausted, 2 completion_claimed) carved from atomic_24 with identical seeds/max_steps for DeepSeek context & memory ablation"
+mode: seed_grid
+seeds: [0]
+tasks:
+  # Articulation (2) — 2 baseline-pass regression guards
+  - id: robocasa-close-kettle-lid-kitchen6
+    suite: robocasa_articulation
+    name: CloseElectricKettleLid (kitchen 6)
+    seeds: [0]
+    max_steps: 400
+  - id: robocasa-close-drawer-kitchen10
+    suite: robocasa_articulation
+    name: CloseDrawer (kitchen 10)
+    seeds: [4]
+    max_steps: 400
+
+  # Pick and Place (2) — 1 budget_exhausted (383k/55 crop) + 1 completion_claimed (296k/52 crop)
+  - id: robocasa-pick-place-counter-to-cabinet-kitchen8
+    suite: robocasa_pnp
+    name: PickPlaceCounterToCabinet (kitchen 8)
+    seeds: [1]
+    max_steps: 800
+  - id: robocasa-pick-place-counter-to-sink-kitchen2
+    suite: robocasa_pnp
+    name: PickPlaceCounterToSink (kitchen 2)
+    seeds: [0]
+    max_steps: 800
+
+  # Appliances (2) — 1 budget_exhausted (281k/45 crop) + 1 high-crop baseline-pass regression guard (233k/43 crop)
+  - id: robocasa-turn-off-faucet-kitchen9
+    suite: robocasa_appliance
+    name: TurnOffSinkFaucet (kitchen 9)
+    seeds: [0]
+    max_steps: 400
+  - id: robocasa-turn-on-toaster-kitchen7
+    suite: robocasa_appliance
+    name: TurnOnToaster (kitchen 7)
+    seeds: [0]
+    max_steps: 300
+
+  # Stove (2) — 1 budget_exhausted (302k/58 crop, highest crop_zoom) + 1 completion_claimed (335k/42 crop)
+  - id: robocasa-turn-off-stove-kitchen2
+    suite: robocasa_stove
+    name: TurnOffStove (kitchen 2)
+    seeds: [0]
+    max_steps: 500
+  - id: robocasa-turn-on-stove-kitchen7
+    suite: robocasa_stove
+    name: TurnOnStove (kitchen 7)
+    seeds: [1]
+    max_steps: 500

@@ -1,0 +1,9 @@
+name: robodojo/push_t_debug
+benchmark: robodojo
+description: "One frozen push_T layout for environment and agent loop validation"
+mode: seed_grid
+seeds: [0]
+tasks:
+  - id: push_T
+    suite: robodojo
+    max_steps: 100

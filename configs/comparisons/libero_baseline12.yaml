@@ -1,0 +1,42 @@
+# ============================================================================
+# 多模型 / 多 Harness 横向对比汇总模板
+# 用法：
+#   1. 按本文件格式新增或修改 YAML，运行：
+#      ./exp compare configs/comparisons/libero_baseline12.yaml
+#   2. 也可不写 YAML，直接在命令行临时对比任意批次（支持 Label=run_id 语法）：
+#      ./exp compare "DeepSeek=libero12_deepseek" "GPT-6.1-Sol=cr_gpt61_sol_baseline12_r1_20261117T085203Z" -o work_dirs/comparisons/ad_hoc.md
+# ============================================================================
+
+title: "LIBERO 12 原生基准任务 — 多模型 / Harness 横向评测对比"
+description: "统一在 libero/baseline_12 固定初态（双路 RGB + Direct 机械臂控制 + 无坐标真值泄漏）下对比各模型的准确率、单集平均 Token 消耗、交互轮数与物理步数。"
+
+# 默认导出的报告路径（同时会在同目录自动生成同名 .csv 与 .json 供二次分析）
+output: work_dirs/comparisons/libero_baseline12.md
+
+# 待对比的实验批次列表（支持填完整路径、work_dirs 下目录名或唯一子串）
+runs:
+  - label: "DeepSeek-Flash (r2)"
+    run: libero12_deepseek-official_c12_r2_20261116T172500Z
+    harness: "codex/direct_rgb_nohint"
+    notes: "DeepSeek 官方 Responses API, reasoning=high, 12并发×2重复"
+
+  - label: "GPT-6.1-Sol (r1)"
+    run: cr_gpt61_sol_baseline12_r1_20261117T085203Z
+    harness: "codex/direct_rgb_nohint"
+    notes: "Code Router AzureResponsesAPI, reasoning=high, 4并发×1重复"
+
+  - label: "DeepSeek-Flash noshell (r1)"
+    run: deepseek_baseline12_noshell_r1_20261118T104020Z
+    harness: "codex/direct_rgb_noshell_nohint"
+    notes: "DeepSeek 官方 Responses API, 禁用 shell & view_image, 纯 MCP 工具, 12并发×1重复"
+
+  - label: "DeepSeek-Flash cropzoom (r1)"
+    run: deepseek_baseline12_cropzoom_r1_20261118T104030Z
+    harness: "codex/direct_rgb_cropzoom_nohint"
+    notes: "DeepSeek 官方 Responses API, 禁用 shell, 启用原生 crop_zoom, 12并发×1重复"
+
+  # 后续跑完新模型或新 Harness（如 Qwen3.8-Flash / Ark DeepSeek V4.1 / RGB-D 协议等），直接追加一行即可：
+  # - label: "Qwen3.8-Flash (r1)"
+  #   run: qwen_token_plan_baseline12_r1_<TIMESTAMP>
+  #   harness: "codex/direct_rgb_nohint"
+  #   notes: "千问 Token Plan Responses API"

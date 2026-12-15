@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "chains": [
+    {
+      "id": "calvin_smoke_chain_0",
+      "subtasks": [
+        {"task_id": "open_drawer", "instruction": "open the drawer"},
+        {"task_id": "move_slider_left", "instruction": "slide the door to the left"},
+        {"task_id": "turn_on_lightbulb", "instruction": "turn on the light bulb"},
+        {"task_id": "lift_red_block_table", "instruction": "pick up the red block from the table"},
+        {"task_id": "place_in_drawer", "instruction": "put the block inside the drawer"}
+      ]
+    }
+  ]
+}

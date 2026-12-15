@@ -1,0 +1,22 @@
+name: robocasa
+description: "RoboCasa multi-view kitchen manipulation via native single-process robosuite 1.5.2 runtime"
+integration: robocasa
+env_ref: robocasa
+backend: local_venv
+verify_native_harness: true
+cameras:
+  - robot0_agentview_left
+  - robot0_agentview_right
+  - robot0_eye_in_hand
+unit_cli_args:
+  env_name: --env-name
+  layout_id: --layout-id
+  style_id: --style-id
+  control_mode: --control-mode
+  max_steps: --max-steps
+  settle_steps: --settle-steps
+native_env:
+  MUJOCO_GL: egl
+  PYOPENGL_PLATFORM: egl
+  PYTHONDONTWRITEBYTECODE: "1"
+  PYTHONHASHSEED: "0"

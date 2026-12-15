@@ -1,0 +1,64 @@
+name: libero_plus/perturbations_core
+benchmark: libero_plus
+description: "Stratified 8-unit LIBERO-Plus core set spanning spatial, object, goal, and long-horizon suites"
+mode: libero_suite
+defaults:
+  init_state_index: 0
+  seed: 0
+  settle_steps: 10
+tasks:
+  - id: lp_spatial_0
+    suite: libero_spatial
+    task: "0"
+    name: spatial_0_camera_layout
+    perturbation_axis: camera_and_layout
+    max_steps: 220
+
+  - id: lp_spatial_3
+    suite: libero_spatial
+    task: "3"
+    name: spatial_3_lighting_background
+    perturbation_axis: background_and_lighting
+    max_steps: 220
+
+  - id: lp_object_0
+    suite: libero_object
+    task: "0"
+    name: object_0_appearance
+    perturbation_axis: object_appearance
+    max_steps: 280
+
+  - id: lp_object_2
+    suite: libero_object
+    task: "2"
+    name: object_2_clutter
+    perturbation_axis: distractor_clutter
+    max_steps: 280
+
+  - id: lp_goal_0
+    suite: libero_goal
+    task: "0"
+    name: goal_0_articulated_drawer
+    perturbation_axis: articulated_goal
+    max_steps: 300
+
+  - id: lp_goal_5
+    suite: libero_goal
+    task: "5"
+    name: goal_5_push_and_stove
+    perturbation_axis: contact_goal
+    max_steps: 300
+
+  - id: lp_10_0
+    suite: libero_10
+    task: "0"
+    name: long_0_dual_object_basket
+    perturbation_axis: long_horizon_language
+    max_steps: 520
+
+  - id: lp_10_3
+    suite: libero_10
+    task: "3"
+    name: long_3_drawer_close
+    perturbation_axis: long_horizon_init_state
+    max_steps: 520

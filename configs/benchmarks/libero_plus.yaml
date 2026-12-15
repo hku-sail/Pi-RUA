@@ -1,0 +1,14 @@
+name: libero_plus
+description: "LIBERO-Plus official perturbations via isolated robosuite 1.4.0 runtime"
+integration: libero_plus
+env_ref: libero_plus
+backend: local_venv
+cameras:
+  - agentview
+  - robot0_eye_in_hand
+unit_cli_args:
+  suite: --suite
+  init_state_index: --init-state-index
+  settle_steps: --settle-steps
+  max_steps: --max-steps
+verify_native_harness: true

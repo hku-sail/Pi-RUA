@@ -1,0 +1,17 @@
+name: robocasa/smoke_2
+benchmark: robocasa
+description: "Fast 2-task RoboCasa kitchen smoke set covering articulation and counter-to-cabinet pick-and-place"
+mode: seed_grid
+seeds: [0]
+tasks:
+  - id: robocasa-close-drawer-kitchen2
+    suite: robocasa_articulation
+    name: close_drawer_kitchen2
+    seeds: [0]
+    max_steps: 400
+
+  - id: robocasa-pick-place-counter-to-cabinet-kitchen3
+    suite: robocasa_pnp
+    name: pick_place_counter_to_cabinet_kitchen3
+    seeds: [1]
+    max_steps: 800

@@ -1,0 +1,15 @@
+name: maniskill_gpu
+description: "ManiSkill 3 GPU (SAPIEN 3 + PhysX/Vulkan) via RoboUse worker bridge"
+integration: robouse
+runtime_profile: maniskill_gpu
+native_python: .venvs/libero-local/native/bin/python
+worker_python: third_party/data_engine/maniskill3/.venv/bin/python
+verify_native_harness: true
+cameras:
+  - scene
+  - front
+native_env:
+  MUJOCO_GL: egl
+  PYOPENGL_PLATFORM: egl
+  VK_ICD_FILENAMES: "{workspace_root}/third_party/data_engine/maniskill3/.local/nvidia_gl/usr/share/vulkan/icd.d/nvidia_icd.json"
+  PYTHONDONTWRITEBYTECODE: "1"

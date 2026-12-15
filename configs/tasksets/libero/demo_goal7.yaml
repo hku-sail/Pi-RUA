@@ -1,0 +1,14 @@
+name: libero/demo_goal7
+benchmark: libero
+description: "Minimal 1-task LIBERO smoke taskset (turn on the stove)"
+mode: pinned_task_dirs
+tasks:
+  - id: libero-goal-7
+    suite: libero_goal
+    name: turn_on_the_stove
+    task_dir: src/pi_rua/envs/adapters/libero/pinned_tasks/tasks/libero-goal-7
+    task_sha256: "4d38ac3d26c8474df5dc0590f72f6175cd7f791001dec5dbb9748fabca01f529"
+    init_state_sha256: "a58627d379bb9dc363e17b0890eb668f5b660b96544cc4db9a1b6083c25ff344"
+    seed: 0
+    max_steps: 300
+    settle_steps: 50

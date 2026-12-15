@@ -1,0 +1,6 @@
+name: r2r_ce/debug_ep11
+description: "Single short R2R-CE OpenNav-100 episode (11, scene 2azQ1b91cZZ) for fast debugging"
+benchmark: r2r_ce
+mode: seed_grid
+tasks:
+  - id: '11'

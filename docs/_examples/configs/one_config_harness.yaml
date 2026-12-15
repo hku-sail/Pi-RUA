@@ -1,0 +1,45 @@
+name: libero_evidence_harness
+benchmark: libero_managed
+taskset: libero/demo_goal7
+protocol: direct_rgb_compact_v2
+model: deepseek_official
+
+harness_overrides:
+  agent:
+    backend: codex
+    sdk_tools:
+      mode: mcp_only
+      allow_capabilities: []
+  prompts:
+    system_files:
+      - context/prompts/general/manipulation_v1.md
+      - context/prompts/task_evidence.md
+  skills:
+    enabled: true
+    disclosure_mode: mcp_unified
+    auto_filter_by_capabilities: true
+    select:
+      - rgb-grounding
+      - grasp-geometry
+      - evidence-check
+  mcp_tools:
+    crop_zoom: true
+    locate:
+      enabled: true
+      methods: [triangulate]
+      sam3: false
+    move:
+      max_steps_per_call: 16
+  sensors:
+    image_size: 320
+    depth: false
+  execution:
+    context_policy: identity
+    max_turns: 30
+    episode_timeout_s: 600
+
+execution:
+  repeats: 1
+  concurrency: 1
+  gpus: [0]
+  max_retries_per_job: 0

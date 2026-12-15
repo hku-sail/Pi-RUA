@@ -1,0 +1,12 @@
+name: robotwin/dump_bin_bigbin_patch
+benchmark: robotwin
+description: "Single RoboTwin 2.0 task (dump_bin_bigbin) patch run with server.py automatic expert-seed fallback"
+mode: seed_grid
+seeds:
+- 100000
+tasks:
+- id: dump_bin_bigbin
+  suite: dual_arm_clean
+  max_steps: 250
+  seeds:
+  - 100001

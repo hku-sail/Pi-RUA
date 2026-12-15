@@ -1,0 +1,124 @@
+name: libero/baseline_12
+benchmark: libero
+description: "Fixed 12 LIBERO native tasks (3 per suite) with pinned bundled demo_0 states[0] initial states (note: libero/ctx_holdout_28 and libero/all_40 use official pruned_init[0] instead)"
+mode: pinned_task_dirs
+tasks:
+  - id: libero-spatial-0
+    suite: libero_spatial
+    name: pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate
+    task_dir: src/pi_rua/envs/adapters/libero/pinned_tasks/tasks/libero-spatial-0
+    task_sha256: "4a3fce5ef0e5991c28090266f3b1180d3a14d1c377a8fdd9cd05357c4722103f"
+    init_state_sha256: "ccd92c0f41bb3f1488a62470e9f513963b673f6f1f422f7ebbbaf66fa22b4d7a"
+    seed: 0
+    max_steps: 280
+    settle_steps: 50
+
+  - id: libero-spatial-3
+    suite: libero_spatial
+    name: pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate
+    task_dir: src/pi_rua/envs/adapters/libero/pinned_tasks/tasks/libero-spatial-3
+    task_sha256: "bc70d219996e4f88a0d0c4457aabe29ada31230c4c7e191deaaeb3c509fc2ddf"
+    init_state_sha256: "4da2b90b56c3a5ccedcbba3dcbdfee8f8b97015cdb37d7c914b50eb638fb8e73"
+    seed: 0
+    max_steps: 280
+    settle_steps: 50
+
+  - id: libero-spatial-4
+    suite: libero_spatial
+    name: pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate
+    task_dir: src/pi_rua/envs/adapters/libero/pinned_tasks/tasks/libero-spatial-4
+    task_sha256: "85d5953510c70b963e15edf418c4219a842b34fc4844bae6866e20bc8bb45a70"
+    init_state_sha256: "dccfad9e77590454e442740b239f8aa7a9c215ea7ea8c5e8a3e0c48c8c7f5bba"
+    seed: 0
+    max_steps: 280
+    settle_steps: 50
+
+  - id: libero-object-0
+    suite: libero_object
+    name: pick_up_the_alphabet_soup_and_place_it_in_the_basket
+    task_dir: src/pi_rua/envs/adapters/libero/pinned_tasks/tasks/libero-object-0
+    task_sha256: "3ff464d263e759576d700e035cdd931543ee3476861e8b9ba2b57858db289f32"
+    init_state_sha256: "1d91f5e596a55417c77f134a1eceaa6ffe4c7b14b53718bcfd5056fcad38a7bb"
+    seed: 0
+    max_steps: 280
+    settle_steps: 50
+
+  - id: libero-object-1
+    suite: libero_object
+    name: pick_up_the_cream_cheese_and_place_it_in_the_basket
+    task_dir: src/pi_rua/envs/adapters/libero/pinned_tasks/tasks/libero-object-1
+    task_sha256: "fa3d21651fafe17ace7a2e2228610521506406489adeeb06d48de6d09b099055"
+    init_state_sha256: "2d243e20c350a68ce89bdbb81e0ca35e6684ec3cf71ee3ca14ed94c5ff1539b1"
+    seed: 0
+    max_steps: 280
+    settle_steps: 50
+
+  - id: libero-object-2
+    suite: libero_object
+    name: pick_up_the_salad_dressing_and_place_it_in_the_basket
+    task_dir: src/pi_rua/envs/adapters/libero/pinned_tasks/tasks/libero-object-2
+    task_sha256: "da45885f0a9fba181676a44fdcd7c7d3114fb8094ba421fd2721e03600d8bf60"
+    init_state_sha256: "137e2f26c344d2a0c395d8b8811754775071841d9d2205ef83110ecf86bc3c30"
+    seed: 0
+    max_steps: 280
+    settle_steps: 50
+
+  - id: libero-goal-0
+    suite: libero_goal
+    name: open_the_middle_drawer_of_the_cabinet
+    task_dir: src/pi_rua/envs/adapters/libero/pinned_tasks/tasks/libero-goal-0
+    task_sha256: "e1914b03494a6a47b1123ee77462ae2c926b6067acf22c58f0b8c1c37984d534"
+    init_state_sha256: "22402694d63e4ed8f037554b32733e0c63ff5126c39471ae5a961bc1aeba28ae"
+    seed: 0
+    max_steps: 300
+    settle_steps: 50
+
+  - id: libero-goal-5
+    suite: libero_goal
+    name: push_the_plate_to_the_front_of_the_stove
+    task_dir: src/pi_rua/envs/adapters/libero/pinned_tasks/tasks/libero-goal-5
+    task_sha256: "3e5ac880cd2fbca029df6c655b844d35a6be7ba65310c71738f17fb1b69828c5"
+    init_state_sha256: "4cf2ec0d4382a8e1afd57998d42567381630562c1657eb1363155f1eab396578"
+    seed: 0
+    max_steps: 300
+    settle_steps: 50
+
+  - id: libero-goal-7
+    suite: libero_goal
+    name: turn_on_the_stove
+    task_dir: src/pi_rua/envs/adapters/libero/pinned_tasks/tasks/libero-goal-7
+    task_sha256: "4d38ac3d26c8474df5dc0590f72f6175cd7f791001dec5dbb9748fabca01f529"
+    init_state_sha256: "a58627d379bb9dc363e17b0890eb668f5b660b96544cc4db9a1b6083c25ff344"
+    seed: 0
+    max_steps: 300
+    settle_steps: 50
+
+  - id: libero-10-0
+    suite: libero_10
+    name: LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket
+    task_dir: src/pi_rua/envs/adapters/libero/pinned_tasks/tasks/libero-10-0
+    task_sha256: "cb1107a584b506889c91a5d7e750d9151e9a84cb4e7dfd825d6c75d5202c9196"
+    init_state_sha256: "86feed314ae0d8a83bcc7663dd499169bba668c3c9a2067fe95b6b6f16c55320"
+    seed: 0
+    max_steps: 520
+    settle_steps: 50
+
+  - id: libero-10-3
+    suite: libero_10
+    name: KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it
+    task_dir: src/pi_rua/envs/adapters/libero/pinned_tasks/tasks/libero-10-3
+    task_sha256: "cabfe4765ff25a938dcf79ccccc0380181e3153cad749635f1b29247da73d031"
+    init_state_sha256: "043b477aa7c4f71e5f17ea2e151246ce023a0e6c1f462036cc7d7bee5ac9c7de"
+    seed: 0
+    max_steps: 520
+    settle_steps: 50
+
+  - id: libero-10-9
+    suite: libero_10
+    name: KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it
+    task_dir: src/pi_rua/envs/adapters/libero/pinned_tasks/tasks/libero-10-9
+    task_sha256: "2a98c72eb2fe98ca41bb8858ffbf7c20585f4046af9d23e9fe013fb72d0c9725"
+    init_state_sha256: "0d0a8ac7902f6cf4d7c3e3125cdc17bf6dd8a15884b055d8db1e8ee8c2f807fd"
+    seed: 0
+    max_steps: 520
+    settle_steps: 50

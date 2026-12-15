@@ -1,0 +1,21 @@
+name: robocasa/blocked_3_debug
+benchmark: robocasa
+description: "3 RoboCasa PnP tasks that previously hit the 120-image API cap under identity context policy"
+mode: seed_grid
+seeds: [0]
+tasks:
+  - id: robocasa-pick-place-counter-to-cabinet-kitchen8
+    suite: robocasa_pnp
+    name: PickPlaceCounterToCabinet (kitchen 8)
+    seeds: [1]
+    max_steps: 800
+  - id: robocasa-pick-place-counter-to-cabinet-kitchen9
+    suite: robocasa_pnp
+    name: PickPlaceCounterToCabinet (kitchen 9)
+    seeds: [0]
+    max_steps: 800
+  - id: robocasa-pick-place-counter-to-sink
+    suite: robocasa_pnp
+    name: PickPlaceCounterToSink (kitchen 1)
+    seeds: [2]
+    max_steps: 800

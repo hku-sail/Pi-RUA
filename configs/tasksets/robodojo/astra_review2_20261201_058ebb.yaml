@@ -1,0 +1,14 @@
+name: robodojo/astra_review2_20261201_058ebb
+benchmark: robodojo
+description: Rerun two NEEDS_REVIEW tasks from remaining10 (pack_objects_into_box, store_laptop_and_headphones);
+  prior 40 valid results retained
+mode: seed_grid
+seeds:
+- 0
+tasks:
+- id: pack_objects_into_box
+  suite: robodojo
+  max_steps: 1300
+- id: store_laptop_and_headphones
+  suite: robodojo
+  max_steps: 800

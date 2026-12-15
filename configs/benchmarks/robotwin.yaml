@@ -1,0 +1,19 @@
+name: robotwin
+description: "RoboTwin 2.0 dual-arm (aloha-agilex) native integration"
+integration: robotwin
+runtime_profile: null
+# Point native_python to provisioned RoboTwin venv and native_root to checkout (e.g. .robotwin-downloader)
+native_python: .venvs/robotwin/bin/python
+native_root: .robotwin-downloader
+cameras: []
+unit_cli_args:
+  max_steps: --max-steps
+extra_cli_args:
+  task-config: demo_clean
+  instruction-type: seen
+  strict-seed: true
+native_env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  PYTHONHASHSEED: "0"
+  OMP_NUM_THREADS: "4"
+  ROBOTWIN_VULKAN_DIR: "{workspace_root}/.runtime-cache/robotwin-vulkan"

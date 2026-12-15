@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="Pi-RUA v2.3 5-Layer Unidirectional Architecture (Dark)">
+  <defs>
+    <style>
+      .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+    <filter id="shadow-arch-d" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+    <marker id="arr-down-d" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="6.5" markerHeight="6.5" orient="0">
+      <path d="M 1.5 1 L 5 8.5 L 8.5 1 z" fill="#E47B54"/>
+    </marker>
+    <marker id="arr-http-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#45B07A"/>
+    </marker>
+    <marker id="arr-https-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6EA4CC"/>
+    </marker>
+    <clipPath id="clip-env-d"><rect x="730" y="128" width="212" height="130" rx="12"/></clipPath>
+    <clipPath id="clip-gw-d"><rect x="730" y="270" width="212" height="162" rx="12"/></clipPath>
+  </defs>
+
+  <!-- Warm dark canvas -->
+  <rect x="1.5" y="1.5" width="957" height="557" rx="16" fill="#161412" stroke="#332E29" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="22" y="33" class="sans" font-size="16.5" font-weight="700" fill="#F5F1EB">Pi-RUA v2.3 &#8212; 5-Layer Unidirectional Architecture</text>
+  <text x="938" y="32" text-anchor="end" class="sans" font-size="12" font-weight="500" fill="#8F877D">Strict Downward DAG &#183; L4 interfaces &#8594; L0 core</text>
+
+  <!-- LEFT MAIN CONTAINER: src/pi_rua/ -->
+  <g filter="url(#shadow-arch-d)">
+    <rect x="18" y="48" width="668" height="384" rx="14" fill="#201D1A" stroke="#3B352F" stroke-width="1.25"/>
+  </g>
+  <text x="32" y="67" class="mono" font-size="13" font-weight="700" fill="#E47B54">src/pi_rua/</text>
+  <text x="128" y="67" class="sans" font-size="12.5" font-weight="600" fill="#BDB5AA">Unidirectional Package Stack</text>
+  <text x="672" y="67" text-anchor="end" class="sans" font-size="12" fill="#8F877D">Layer i imports only &#8804; i</text>
+
+  <!-- L4: interfaces/ -->
+  <rect x="30" y="75" width="644" height="52" rx="10" fill="#2E1E18" stroke="#6B3826" stroke-width="1.15"/>
+  <rect x="40" y="88" width="32" height="26" rx="6" fill="#C85A32"/>
+  <text x="56" y="105" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#FAF8F5">L4</text>
+  <text x="80" y="105" class="mono" font-size="13" font-weight="700" fill="#F4A98B">interfaces/</text>
+  <line x1="176" y1="84" x2="176" y2="118" stroke="#6B3826" stroke-width="1"/>
+  <text x="186" y="97" class="sans" font-size="12" fill="#F5F1EB"><tspan class="mono" font-size="11.5" font-weight="600">EpisodeRunSpec</tspan> / <tspan class="mono" font-size="11.5" font-weight="600">SessionConfig.resolve()</tspan> &#8594; <tspan class="mono" font-size="11.5" font-weight="600">ResolvedSessionConfig</tspan></text>
+  <text x="186" y="116" class="sans" font-size="12" fill="#BDB5AA"><tspan class="mono" font-size="11.5" font-weight="600" fill="#F4A98B">Session</tspan> assembly, CLI/SDK entrypoint &amp; <tspan class="mono" font-size="11.5" font-weight="600" fill="#F4A98B">MemoryDomainAdapter</tspan> wiring</text>
+
+  <!-- Arrow L4 -> L3 -->
+  <line x1="56" y1="127" x2="56" y2="136" stroke="#E47B54" stroke-width="1.8" marker-end="url(#arr-down-d)"/>
+  <line x1="420" y1="127" x2="420" y2="136" stroke="#E47B54" stroke-width="1.8" marker-end="url(#arr-down-d)"/>
+
+  <!-- L3: envs/ -->
+  <rect x="30" y="137" width="644" height="68" rx="10" fill="#2B2317" stroke="#634B26" stroke-width="1.15"/>
+  <rect x="40" y="158" width="32" height="26" rx="6" fill="#A67432"/>
+  <text x="56" y="175" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#FAF8F5">L3</text>
+  <text x="80" y="175" class="mono" font-size="13" font-weight="700" fill="#EBC48A">envs/</text>
+  <line x1="176" y1="146" x2="176" y2="196" stroke="#634B26" stroke-width="1"/>
+  <text x="186" y="156" class="sans" font-size="12" font-weight="600" fill="#F5F1EB">10 environment integrations: <tspan font-weight="400">LIBERO / Plus / PRO, RoboTwin 2.0, RoboCasa,</tspan></text>
+  <text x="186" y="174" class="sans" font-size="12" fill="#F5F1EB">CALVIN, ManiSkill 3, Habitat VLN, RoboDojo, RoboLab</text>
+  <text x="186" y="193" class="sans" font-size="12" fill="#BDB5AA"><tspan class="mono" font-size="11.5" font-weight="600" fill="#EBC48A">EnvironmentService</tspan>, staged <tspan class="mono" font-size="11.5" font-weight="600" fill="#EBC48A">doctor</tspan> &amp; <tspan class="mono" font-size="11.5" font-weight="600" fill="#EBC48A">observation/</tspan> profiles</text>
+
+  <!-- Arrow L3 -> L2 -->
+  <line x1="56" y1="205" x2="56" y2="214" stroke="#E47B54" stroke-width="1.8" marker-end="url(#arr-down-d)"/>
+  <line x1="420" y1="205" x2="420" y2="214" stroke="#E47B54" stroke-width="1.8" marker-end="url(#arr-down-d)"/>
+
+  <!-- L2: embodied/ -->
+  <rect x="30" y="215" width="644" height="62" rx="10" fill="#19242E" stroke="#335068" stroke-width="1.15"/>
+  <rect x="40" y="233" width="32" height="26" rx="6" fill="#3E6787"/>
+  <text x="56" y="250" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#FAF8F5">L2</text>
+  <text x="80" y="250" class="mono" font-size="13" font-weight="700" fill="#9DC6E3">embodied/</text>
+  <line x1="176" y1="224" x2="176" y2="268" stroke="#335068" stroke-width="1"/>
+  <text x="186" y="234" class="sans" font-size="12" fill="#F5F1EB">Shared manipulation, navigation, guidance &amp; <tspan class="mono" font-size="11.5" font-weight="600" fill="#9DC6E3">finish</tspan> tools</text>
+  <text x="186" y="251" class="sans" font-size="12" fill="#F5F1EB">Perception: pinhole calibration, <tspan class="mono" font-size="11.5" font-weight="600" fill="#9DC6E3">locate</tspan> &amp; <tspan class="mono" font-size="11.5" font-weight="600" fill="#9DC6E3">crop_zoom</tspan></text>
+  <text x="186" y="268" class="sans" font-size="12" fill="#BDB5AA"><tspan class="mono" font-size="11.5" font-weight="600" fill="#9DC6E3">ManipulationMemoryAdapter</tspan> (implements L1 memory protocol)</text>
+
+  <!-- Arrow L2 -> L1 -->
+  <line x1="56" y1="277" x2="56" y2="286" stroke="#E47B54" stroke-width="1.8" marker-end="url(#arr-down-d)"/>
+  <line x1="420" y1="277" x2="420" y2="286" stroke="#E47B54" stroke-width="1.8" marker-end="url(#arr-down-d)"/>
+
+  <!-- L1: runtime/ -->
+  <rect x="30" y="287" width="644" height="72" rx="10" fill="#172729" stroke="#2D575C" stroke-width="1.15"/>
+  <rect x="40" y="310" width="32" height="26" rx="6" fill="#2E747B"/>
+  <text x="56" y="327" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#FAF8F5">L1</text>
+  <text x="80" y="327" class="mono" font-size="13" font-weight="700" fill="#89CCD3">runtime/</text>
+  <line x1="176" y1="296" x2="176" y2="350" stroke="#2D575C" stroke-width="1"/>
+  <text x="186" y="307" class="sans" font-size="11.5" fill="#F5F1EB">Agents (<tspan class="mono" font-size="10.5" font-weight="600">Codex</tspan>, <tspan class="mono" font-size="10.5" font-weight="600">Claude Code</tspan>, <tspan class="mono" font-size="10.5" font-weight="600">Pi Agent</tspan>) &#183; <tspan class="mono" font-size="10.5" font-weight="600">SubloopModelClient</tspan> &#183; <tspan class="mono" font-size="10.5" font-weight="600">ExecutionEngine</tspan></text>
+  <text x="186" y="326" class="sans" font-size="12" fill="#F5F1EB"><tspan class="mono" font-size="11.5" font-weight="600">ProviderGateway</tspan> (Responses, Messages, Chat Completions) &#183; MCP &amp; telemetry</text>
+  <text x="186" y="345" class="sans" font-size="12" fill="#BDB5AA"><tspan class="mono" font-size="11.5" font-weight="600" fill="#89CCD3">ContextPolicy</tspan> (<tspan class="mono" font-size="11.5">identity</tspan> / <tspan class="mono" font-size="11.5">sliding_window</tspan> / <tspan class="mono" font-size="11.5">memory</tspan> via <tspan class="mono" font-size="11.5">MemoryDomainAdapter</tspan>)</text>
+
+  <!-- Arrow L1 -> L0 -->
+  <line x1="56" y1="359" x2="56" y2="368" stroke="#E47B54" stroke-width="1.8" marker-end="url(#arr-down-d)"/>
+  <line x1="420" y1="359" x2="420" y2="368" stroke="#E47B54" stroke-width="1.8" marker-end="url(#arr-down-d)"/>
+
+  <!-- L0: core/ -->
+  <rect x="30" y="369" width="644" height="52" rx="10" fill="#162920" stroke="#27573F" stroke-width="1.15"/>
+  <rect x="40" y="382" width="32" height="26" rx="6" fill="#2E7D57"/>
+  <text x="56" y="399" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#FAF8F5">L0</text>
+  <text x="80" y="399" class="mono" font-size="13" font-weight="700" fill="#88D6AE">core/</text>
+  <line x1="176" y1="378" x2="176" y2="412" stroke="#27573F" stroke-width="1"/>
+  <text x="186" y="391" class="sans" font-size="12" font-weight="600" fill="#F5F1EB">Zero-heavy-dep pure contracts &amp; schemas <tspan font-weight="400" fill="#BDB5AA">(no numpy, PIL, FastAPI, SDKs)</tspan></text>
+  <text x="186" y="410" class="mono" font-size="11.5" fill="#88D6AE">episode_spec &#183; harness_spec &#183; canonical &#183; events &#183; proprioception</text>
+
+  <!-- Connectors: L3 <-> EnvironmentService & L1 <-> ProviderGateway -->
+  <line x1="676" y1="171" x2="727" y2="171" stroke="#45B07A" stroke-width="2" stroke-dasharray="4 3" marker-start="url(#arr-http-d)" marker-end="url(#arr-http-d)"/>
+  <text x="702" y="162" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#88D6AE">HTTP</text>
+
+  <line x1="676" y1="323" x2="727" y2="323" stroke="#6EA4CC" stroke-width="2" stroke-dasharray="4 3" marker-start="url(#arr-https-d)" marker-end="url(#arr-https-d)"/>
+  <text x="702" y="314" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#9DC6E3">HTTPS</text>
+
+  <!-- RIGHT COLUMN: AST CI Gate + EnvironmentService + ProviderGateway -->
+  <!-- Card 1: AST CI Gate -->
+  <g filter="url(#shadow-arch-d)">
+    <rect x="730" y="48" width="212" height="68" rx="12" fill="#2E1E18" stroke="#6B3826" stroke-width="1.25"/>
+  </g>
+  <circle cx="746" cy="67" r="4" fill="#E47B54"/>
+  <text x="756" y="71" class="sans" font-size="12.5" font-weight="700" fill="#F4A98B">AST CI Boundary Gate</text>
+  <text x="742" y="90" class="mono" font-size="11.5" font-weight="600" fill="#F5F1EB">test_layer_boundaries.py</text>
+  <text x="742" y="106" class="sans" font-size="12" fill="#BDB5AA">Enforces L4&#8594;L0 &amp; pure L0</text>
+
+  <!-- Card 2: EnvironmentService -->
+  <g filter="url(#shadow-arch-d)">
+    <rect x="730" y="128" width="212" height="130" rx="12" fill="#201D1A" stroke="#27573F" stroke-width="1.35"/>
+  </g>
+  <rect x="730" y="128" width="212" height="4.5" fill="#45B07A" clip-path="url(#clip-env-d)"/>
+  <text x="744" y="152" class="sans" font-size="11.5" font-weight="700" fill="#45B07A">ISOLATED SIM / ROBOT</text>
+  <text x="744" y="172" class="mono" font-size="13.5" font-weight="700" fill="#F5F1EB">EnvironmentService</text>
+  <text x="744" y="195" class="sans" font-size="12" fill="#BDB5AA">&#8226; Local venv &amp; Docker HTTP</text>
+  <text x="744" y="215" class="sans" font-size="12" fill="#BDB5AA">&#8226; MuJoCo &#183; SAPIEN 3 &#183; Habitat</text>
+  <text x="744" y="235" class="sans" font-size="12" fill="#BDB5AA">&#8226; Real-robot API &amp; receipts</text>
+
+  <!-- Card 3: ProviderGateway -->
+  <g filter="url(#shadow-arch-d)">
+    <rect x="730" y="270" width="212" height="162" rx="12" fill="#201D1A" stroke="#335068" stroke-width="1.35"/>
+  </g>
+  <rect x="730" y="270" width="212" height="4.5" fill="#6EA4CC" clip-path="url(#clip-gw-d)"/>
+  <text x="744" y="294" class="sans" font-size="11.5" font-weight="700" fill="#6EA4CC">MODEL API BOUNDARY</text>
+  <text x="744" y="314" class="mono" font-size="13.5" font-weight="700" fill="#F5F1EB">ProviderGateway</text>
+  <text x="744" y="338" class="sans" font-size="12" fill="#BDB5AA">&#8226; Responses / Messages / Chat</text>
+  <text x="744" y="359" class="sans" font-size="12" fill="#BDB5AA">&#8226; SubloopModelClient calls</text>
+  <text x="744" y="380" class="sans" font-size="12" fill="#BDB5AA">&#8226; ContextPolicy transforms</text>
+  <text x="744" y="401" class="sans" font-size="12" fill="#BDB5AA">&#8226; Wire logs &amp; prefix caching</text>
+
+  <!-- BOTTOM STRIP: Workspace Tools (tools/) -->
+  <g filter="url(#shadow-arch-d)">
+    <rect x="18" y="442" width="924" height="76" rx="12" fill="#201D1A" stroke="#3B352F" stroke-width="1.25"/>
+  </g>
+  <text x="32" y="461" class="sans" font-size="12.5" font-weight="700" fill="#F5F1EB">Workspace Tools (<tspan class="mono" font-size="12" fill="#E47B54">tools/</tspan>)</text>
+  <text x="928" y="461" text-anchor="end" class="sans" font-size="12" fill="#8F877D">Orchestration &#183; Live Observability &#183; Parquet &amp; SFT Export</text>
+
+  <!-- Tool Card 1: exp_runner -->
+  <rect x="30" y="469" width="292" height="41" rx="8" fill="#1B1815" stroke="#332E29" stroke-width="1"/>
+  <text x="42" y="486" class="mono" font-size="12" font-weight="700" fill="#F4A98B">exp_runner</text>
+  <text x="42" y="502" class="sans" font-size="12" fill="#BDB5AA"><tspan class="mono" font-size="11.5">./exp</tspan> &#183; <tspan class="mono" font-size="11.5">AttemptStore</tspan> &#183; <tspan class="mono" font-size="11.5">projector</tspan></text>
+
+  <!-- Tool Card 2: viewer -->
+  <rect x="334" y="469" width="292" height="41" rx="8" fill="#1B1815" stroke="#332E29" stroke-width="1"/>
+  <text x="346" y="486" class="mono" font-size="12" font-weight="700" fill="#9DC6E3">viewer</text>
+  <text x="346" y="502" class="sans" font-size="12" fill="#BDB5AA">FastAPI Hub &#183; Dashboard &#183; 3D Trace Viewer</text>
+
+  <!-- Tool Card 3: traj_store -->
+  <rect x="638" y="469" width="292" height="41" rx="8" fill="#1B1815" stroke="#332E29" stroke-width="1"/>
+  <text x="650" y="486" class="mono" font-size="12" font-weight="700" fill="#88D6AE">traj_store</text>
+  <text x="650" y="502" class="sans" font-size="12" fill="#BDB5AA">ATIF-v1.8 Parquet &#183; DuckDB &#183; SFT export</text>
+
+  <!-- Observation Policy Footer Bar -->
+  <rect x="18" y="526" width="924" height="24" rx="8" fill="#162920" stroke="#27573F" stroke-width="1"/>
+  <text x="480" y="542" text-anchor="middle" class="sans" font-size="12" font-weight="600" fill="#88D6AE">
+    Realistic default observation policy &#183; Official task verifiers stay out of model feedback
+  </text>
+</svg>

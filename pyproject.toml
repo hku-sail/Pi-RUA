@@ -1,0 +1,206 @@
+[project]
+name = "pi-rua"
+version = "0.1.2.dev0"
+description = "A unified harness for robot-use agents, with CLI and Python SDK"
+readme = "docs/packaging/pypi.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["robotics", "agents", "mcp", "embodied-ai"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS :: MacOS X",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "rich>=13.0.0",
+    "huggingface-hub>=0.28,<2",
+    "numpy>=1.24",
+    "pillow>=10",
+    "pydantic>=2,<3",
+    "PyYAML>=6,<7",
+    "jsonschema>=4.18",
+    "httpx>=0.28,<1",
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.29,<1",
+    "openai-codex>=0.147.0,<0.148",
+    "claude-agent-sdk>=0.2.165,<0.2.166",
+]
+
+[project.urls]
+Documentation = "https://pi-rua.com/docs"
+Homepage = "https://pi-rua.com/"
+
+[project.optional-dependencies]
+i2rt-perception = [
+    "scipy>=1.16",
+    "opencv-python-headless>=4.10,<6",
+    "pyrealsense2==2.58.4.10922; platform_system == 'Linux'",
+    "python-can>=4.6,<5",
+]
+benchmarks = ["scipy>=1.10"]
+# Compatibility extras: the base package already includes these features.
+codex = []
+claude = []
+dev = [
+    "build>=1",
+    "twine>=6",
+    "tomli-w>=1",
+    "ruff>=0.8",
+    "pyright>=1.1.390",
+    "pytest>=8",
+]
+docs = [
+    "mkdocs>=1.6,<2",
+    "mkdocs-material>=9.6,<10",
+    "mkdocstrings[python]>=1.0,<2",
+    "mkdocs-gen-files>=0.5,<1",
+    "mkdocs-section-index>=0.3,<1",
+    "mkdocs-minify-plugin>=0.8,<1",
+    "mike>=2.1,<3",
+    "ruff>=0.8",
+]
+robolab = ["scipy>=1.10", "trimesh>=4,<5", "python-fcl>=0.7,<0.8"]
+robodojo = [
+    "trimesh>=4,<5",
+    "imageio>=2.0",
+    "scipy>=1.10",
+    "imageio-ffmpeg>=0.4",
+]
+
+[project.entry-points."robouse.backends"]
+pi_rua_worker = "pi_rua.envs.adapters.robouse.environment.backends.worker_backend:WorkerBackend"
+uni_robot_agent_worker = "pi_rua.envs.adapters.robouse.environment.backends.worker_backend:WorkerBackend"
+
+[project.scripts]
+pi-rua = "pi_rua.interfaces.cli:main"
+
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["pi_rua*"]
+namespaces = false
+
+[tool.uv.workspace]
+members = [
+    "tools/exp_runner",
+    "tools/viewer",
+    "tools/traj_store",
+]
+
+[tool.setuptools.package-data]
+"pi_rua" = ["py.typed"]
+"pi_rua.runtime.agents.pi_agent" = ["bridge.mjs"]
+"pi_rua.resources" = ["prompts/**/*.md", "prompts/robodojo/instruction_supplements.json", "scratch/snap_tools.py"]
+"pi_rua.envs.adapters.robolab" = ["SOURCE.md", "deployment.toml"]
+"pi_rua.envs.adapters.robodojo" = ["deployment.toml", "SOURCE.md", "UPSTREAM_LICENSE", "environment/*.urdf"]
+"pi_rua.envs.adapters.robotwin" = ["deployment.toml"]
+"pi_rua.envs.adapters.habitat" = ["deployment.toml"]
+
+"pi_rua.envs.adapters.robouse" = ["recipes/*.toml"]
+"pi_rua.envs.adapters.libero" = [
+    "recipes/*.toml",
+    "pinned_tasks/tasks/*",
+    "pinned_tasks/tasks/*/*",
+    "pinned_tasks/tasks_variants/*/*/*",
+]
+"pi_rua.envs.adapters.libero_plus" = ["recipes/*.toml"]
+"pi_rua.envs.adapters.libero_pro" = ["recipes/*.toml"]
+"pi_rua.envs.adapters.robocasa" = ["recipes/*.toml", "episodes/*.json"]
+"pi_rua.envs.adapters.calvin" = ["recipes/*.toml", "recipes/*.json", "chains/*.json"]
+"pi_rua.envs.services.perception" = ["recipes/*.toml"]
+
+# Native services run in separate environments without planner/UI dependencies.
+[tool.pi-rua.runtime]
+exclude-dependencies = ["openai-codex", "claude-agent-sdk"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+src = ["src", "tests", "tools", "scripts", "docker"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S110", "C90"]
+ignore = ["E501"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 25
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S110"]
+
+[tool.pyright]
+pythonVersion = "3.11"
+typeCheckingMode = "standard"
+include = [
+    "src/pi_rua/core",
+    "src/pi_rua/interfaces",
+    "src/pi_rua/embodied",
+    "src/pi_rua/runtime",
+    "src/pi_rua/envs",
+    "tools/exp_runner/exp_runner",
+    "tools/viewer/viewer",
+    "tools/traj_store/traj_store",
+]
+reportMissingTypeStubs = "none"
+
+[[tool.pyright.executionEnvironments]]
+root = "src/pi_rua/envs/adapters"
+extraPaths = ["src"]
+reportMissingImports = "none"
+reportMissingModuleSource = "none"
+
+[[tool.pyright.executionEnvironments]]
+root = "tools/exp_runner"
+extraPaths = ["src", "tools/exp_runner", "tools/traj_store"]
+
+[[tool.pyright.executionEnvironments]]
+root = "tools/viewer"
+extraPaths = ["src", "tools/viewer", "tools/exp_runner", "tools/traj_store"]
+
+[[tool.pyright.executionEnvironments]]
+root = "tools/traj_store"
+extraPaths = ["src", "tools/traj_store", "tools/exp_runner"]
+reportMissingImports = "none"
+reportMissingModuleSource = "none"
+
+[tool.pytest.ini_options]
+testpaths = [
+    "tests/pi_rua",
+    "tests/exp_runner",
+    "tests/docs",
+    "tests/docker",
+    "tools/viewer/tests",
+]
+pythonpath = ["src", "tools/exp_runner", "tools/viewer"]
+addopts = "-q"
+markers = [
+    "internal: requires internal corporate SDK/network (e.g. ztijwthelper); skipped in public CI",
+    "traj_store: requires pyarrow/duckdb/atif workspace dependencies",
+    "gpu: requires CUDA GPU and simulator runtime",
+    "slow: long-running integration test",
+]
+
+[dependency-groups]
+docs = [
+    "mkdocs>=1.6,<2",
+    "mkdocs-material>=9.6,<10",
+    "mkdocstrings[python]>=1.0,<2",
+    "mkdocs-gen-files>=0.5,<1",
+    "mkdocs-section-index>=0.3,<1",
+    "mkdocs-minify-plugin>=0.8,<1",
+    "mike>=2.1,<3",
+    "ruff>=0.8",
+]

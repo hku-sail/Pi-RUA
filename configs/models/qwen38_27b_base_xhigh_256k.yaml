@@ -1,0 +1,19 @@
+name: qwen38_27b_base_xhigh_256k
+description: "Self-hosted native Qwen3.8-27B Base (no SFT, /mnt/hdfs/hdd_hldy_rayyang/Qwen3.8-27B-1d4bf0f2) SGLang endpoint with reasoning_effort=xhigh"
+model: qwen3.8-27b-base-256k
+provider_profile: sglang.chat_completions
+provider_url: http://10.122.224.199:30000/v1
+provider_url_env: QWEN38_SFT_URL
+api_key_env: QWEN38_SFT_API_KEY
+api_key_default: EMPTY
+env_file: null
+use_proxy: false
+reasoning_effort: xhigh
+# SGLang server context_length=262144; reserve 65536 for default max_tokens completion headroom.
+context_window: 196608
+provider_timeout_s: 600
+provider_retries: 4
+provider_retry_backoff_s: 6
+preflight:
+  first_tool_choice: auto
+  second_tool_choice: auto

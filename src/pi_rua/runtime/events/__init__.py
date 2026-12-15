@@ -1,0 +1,41 @@
+"""Shared event types and synchronous event bus."""
+
+from pi_rua.core.events import (
+    AgentActivity,
+    AgentRunFinished,
+    AgentRunStarted,
+    AssistantText,
+    ContextCompacted,
+    ErrorEvent,
+    Event,
+    EventBus,
+    ModelRequest,
+    ReasoningSummary,
+    SessionClosed,
+    SessionOpened,
+    ToolCall,
+    ToolCallBatch,
+    ToolExecution,
+    ToolQueueSnapshot,
+    ToolResult,
+)
+
+__all__ = [
+    "Event",
+    "SessionOpened",
+    "SessionClosed",
+    "AgentRunStarted",
+    "AgentRunFinished",
+    "ReasoningSummary",
+    "AssistantText",
+    "ToolCallBatch",
+    "ToolQueueSnapshot",
+    "ToolExecution",
+    "ModelRequest",
+    "AgentActivity",
+    "ContextCompacted",
+    "ToolCall",
+    "ToolResult",
+    "ErrorEvent",
+    "EventBus",
+]

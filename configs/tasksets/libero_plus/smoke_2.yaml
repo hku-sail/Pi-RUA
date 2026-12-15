@@ -1,0 +1,22 @@
+name: libero_plus/smoke_2
+benchmark: libero_plus
+description: "Fast 2-task LIBERO-Plus smoke set across spatial & goal perturbation suites"
+mode: libero_suite
+defaults:
+  init_state_index: 0
+  seed: 0
+  settle_steps: 10
+tasks:
+  - id: lp_spatial_0
+    suite: libero_spatial
+    task: "0"
+    name: libero_plus_spatial_0
+    perturbation_axis: spatial_layout
+    max_steps: 220
+
+  - id: lp_goal_0
+    suite: libero_goal
+    task: "0"
+    name: libero_plus_goal_0
+    perturbation_axis: goal_perturbation
+    max_steps: 300

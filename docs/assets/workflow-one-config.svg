@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-label="Pi-RUA One Config One Harness End-to-End Composition Workflow">
+  <defs>
+    <style>
+      .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+    <filter id="shadow-wc" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1F1D1A" flood-opacity="0.055"/>
+    </filter>
+    <marker id="arr-wc-terracotta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#C85A32"/>
+    </marker>
+    <marker id="arr-wc-ochre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#9A6B2F"/>
+    </marker>
+    <marker id="arr-wc-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2A6F4E"/>
+    </marker>
+    <clipPath id="clip-wc-1"><rect x="18" y="52" width="206" height="292" rx="12"/></clipPath>
+    <clipPath id="clip-wc-2"><rect x="244" y="52" width="268" height="292" rx="12"/></clipPath>
+    <clipPath id="clip-wc-3"><rect x="532" y="52" width="204" height="292" rx="12"/></clipPath>
+    <clipPath id="clip-wc-4"><rect x="756" y="52" width="186" height="292" rx="12"/></clipPath>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="1.5" y="1.5" width="957" height="357" rx="16" fill="#FAF8F5" stroke="#E6DFD5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="22" y="34" class="sans" font-size="16.5" font-weight="700" fill="#1F1D1A">One Config, One Harness &#8212; Composition to Replay</text>
+  <text x="938" y="33" text-anchor="end" class="sans" font-size="12" font-weight="500" fill="#78716C">Declarative YAML &#183; Frozen Assets &#183; Reproducible Runs</text>
+
+  <!-- STAGE 1: Inputs -->
+  <g filter="url(#shadow-wc)">
+    <rect x="18" y="52" width="206" height="292" rx="12" fill="#FFFFFF" stroke="#E2D9CC" stroke-width="1.25"/>
+  </g>
+  <rect x="18" y="52" width="206" height="32" fill="#EFF4F8" clip-path="url(#clip-wc-1)"/>
+  <line x1="18" y1="84" x2="224" y2="84" stroke="#D8E3EC" stroke-width="1"/>
+  <text x="30" y="73" class="sans" font-size="13" font-weight="700" fill="#2B4459">1. Inputs</text>
+
+  <g>
+    <rect x="28" y="94" width="186" height="42" rx="8" fill="#FAF8F5" stroke="#E2D9CC" stroke-width="1"/>
+    <text x="38" y="112" class="sans" font-size="12" font-weight="600" fill="#1F1D1A">Benchmark</text>
+    <text x="38" y="128" class="mono" font-size="11.5" fill="#57524B">configs/benchmarks/</text>
+
+    <rect x="28" y="143" width="186" height="42" rx="8" fill="#FAF8F5" stroke="#E2D9CC" stroke-width="1"/>
+    <text x="38" y="161" class="sans" font-size="12" font-weight="600" fill="#1F1D1A">Taskset</text>
+    <text x="38" y="177" class="mono" font-size="11.5" fill="#57524B">configs/tasksets/</text>
+
+    <rect x="28" y="192" width="186" height="42" rx="8" fill="#FAF8F5" stroke="#E2D9CC" stroke-width="1"/>
+    <text x="38" y="210" class="sans" font-size="12" font-weight="600" fill="#1F1D1A">Protocol (Harness v2)</text>
+    <text x="38" y="226" class="mono" font-size="11.5" fill="#57524B">configs/protocols/</text>
+
+    <rect x="28" y="241" width="186" height="42" rx="8" fill="#FAF8F5" stroke="#E2D9CC" stroke-width="1"/>
+    <text x="38" y="259" class="sans" font-size="12" font-weight="600" fill="#1F1D1A">Model Profile</text>
+    <text x="38" y="275" class="mono" font-size="11.5" fill="#57524B">configs/models/</text>
+
+    <rect x="28" y="290" width="186" height="44" rx="8" fill="#FAF4E8" stroke="#E4CFA9" stroke-width="1"/>
+    <text x="38" y="308" class="sans" font-size="12" font-weight="600" fill="#7A5322">Prompts &amp; Skills</text>
+    <text x="38" y="325" class="mono" font-size="11.5" fill="#9A6B2F">context/{prompts,skills}</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="224" y1="198" x2="241" y2="198" stroke="#C85A32" stroke-width="2" marker-end="url(#arr-wc-terracotta)"/>
+
+  <!-- STAGE 2: Resolver & Freeze -->
+  <g filter="url(#shadow-wc)">
+    <rect x="244" y="52" width="268" height="292" rx="12" fill="#FFFFFF" stroke="#C85A32" stroke-width="1.6"/>
+  </g>
+  <rect x="244" y="52" width="268" height="32" fill="#C85A32" clip-path="url(#clip-wc-2)"/>
+  <text x="256" y="73" class="sans" font-size="13" font-weight="700" fill="#FFFFFF">2. Resolver &amp; Freeze</text>
+
+  <!-- YAML recipe card -->
+  <rect x="254" y="94" width="248" height="106" rx="8" fill="#231F1B" stroke="#3B352F" stroke-width="1"/>
+  <g class="mono" font-size="11.5">
+    <text x="264" y="114" fill="#E47B54">benchmark:<tspan fill="#F5F1EB"> libero_managed</tspan></text>
+    <text x="264" y="133" fill="#E47B54">taskset:<tspan fill="#F5F1EB"> libero/demo_goal7</tspan></text>
+    <text x="264" y="152" fill="#E47B54">protocol:<tspan fill="#F5F1EB"> direct_rgb_compact_v2</tspan></text>
+    <text x="264" y="171" fill="#E47B54">model:<tspan fill="#F5F1EB"> deepseek_official</tspan></text>
+    <text x="264" y="190" fill="#D9A45B">harness_overrides:<tspan fill="#BDB5AA"> ...</tspan></text>
+  </g>
+
+  <!-- CLI steps -->
+  <rect x="254" y="212" width="248" height="34" rx="8" fill="#FDF2ED" stroke="#ECC5B5" stroke-width="1"/>
+  <text x="378" y="233" text-anchor="middle" class="mono" font-size="12" font-weight="600" fill="#9A3F1F">./exp plan &lt;yaml&gt;</text>
+
+  <rect x="254" y="254" width="248" height="34" rx="8" fill="#C85A32"/>
+  <text x="378" y="275" text-anchor="middle" class="mono" font-size="12" font-weight="600" fill="#FFFFFF">./exp launch &lt;yaml&gt;</text>
+
+  <!-- Freeze verification -->
+  <text x="378" y="310" text-anchor="middle" class="sans" font-size="12" font-weight="500" fill="#57524B">Freezes assets + thin overlay</text>
+  <text x="378" y="329" text-anchor="middle" class="mono" font-size="12" font-weight="600" fill="#C85A32">harness_sha256 verified</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="512" y1="198" x2="529" y2="198" stroke="#9A6B2F" stroke-width="2" marker-end="url(#arr-wc-ochre)"/>
+
+  <!-- STAGE 3: Runtime Execution -->
+  <g filter="url(#shadow-wc)">
+    <rect x="532" y="52" width="204" height="292" rx="12" fill="#FFFFFF" stroke="#E2D9CC" stroke-width="1.25"/>
+  </g>
+  <rect x="532" y="52" width="204" height="32" fill="#FAF4E8" clip-path="url(#clip-wc-3)"/>
+  <line x1="532" y1="84" x2="736" y2="84" stroke="#E8D8BC" stroke-width="1"/>
+  <text x="544" y="73" class="sans" font-size="13" font-weight="700" fill="#7A5322">3. Runtime Execution</text>
+
+  <rect x="542" y="94" width="184" height="68" rx="8" fill="#FAF8F5" stroke="#E2D9CC" stroke-width="1"/>
+  <text x="634" y="114" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#1F1D1A">VLM Agent Runtime</text>
+  <text x="634" y="133" text-anchor="middle" class="sans" font-size="10.5" fill="#57524B">Codex / Claude Code / Pi Agent</text>
+  <text x="634" y="151" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#9A3F1F">+ ProviderGateway</text>
+
+  <line x1="634" y1="162" x2="634" y2="179" stroke="#9A6B2F" stroke-width="1.8" marker-end="url(#arr-wc-ochre)"/>
+
+  <rect x="542" y="182" width="184" height="62" rx="8" fill="#FDF2ED" stroke="#ECC5B5" stroke-width="1"/>
+  <text x="634" y="202" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#9A3F1F">Embodied MCP Tools</text>
+  <text x="634" y="220" text-anchor="middle" class="mono" font-size="11.5" fill="#7A3219">move &#183; grasp &#183; locate</text>
+  <text x="634" y="236" text-anchor="middle" class="mono" font-size="11.5" fill="#7A3219">crop_zoom &#183; finish</text>
+
+  <line x1="634" y1="244" x2="634" y2="261" stroke="#9A6B2F" stroke-width="1.8" marker-end="url(#arr-wc-ochre)"/>
+
+  <rect x="542" y="264" width="184" height="68" rx="8" fill="#EFF4F8" stroke="#C3D4E2" stroke-width="1"/>
+  <text x="634" y="284" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#2B4459">Isolated Services</text>
+  <text x="634" y="303" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#3B5B76">EnvironmentService</text>
+  <text x="634" y="321" text-anchor="middle" class="sans" font-size="12" fill="#57524B">10 adapters &#183; HTTP</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="736" y1="198" x2="753" y2="198" stroke="#2A6F4E" stroke-width="2" marker-end="url(#arr-wc-green)"/>
+
+  <!-- STAGE 4: Artifacts & Replay -->
+  <g filter="url(#shadow-wc)">
+    <rect x="756" y="52" width="186" height="292" rx="12" fill="#FFFFFF" stroke="#E2D9CC" stroke-width="1.25"/>
+  </g>
+  <rect x="756" y="52" width="186" height="32" fill="#EEF6F1" clip-path="url(#clip-wc-4)"/>
+  <line x1="756" y1="84" x2="942" y2="84" stroke="#CBE3D5" stroke-width="1"/>
+  <text x="768" y="73" class="sans" font-size="13" font-weight="700" fill="#1F543A">4. Artifacts &amp; Replay</text>
+
+  <rect x="766" y="94" width="166" height="72" rx="8" fill="#FAF8F5" stroke="#BBDAC9" stroke-width="1"/>
+  <text x="778" y="115" class="sans" font-size="12.5" font-weight="700" fill="#1F543A">Live Dashboard</text>
+  <text x="778" y="135" class="mono" font-size="11.5" font-weight="600" fill="#2A6F4E">./exp dashboard</text>
+  <text x="778" y="154" class="sans" font-size="12" fill="#57524B">GPU slots, SSE &amp; KPIs</text>
+
+  <rect x="766" y="177" width="166" height="72" rx="8" fill="#FAF8F5" stroke="#BBDAC9" stroke-width="1"/>
+  <text x="778" y="198" class="sans" font-size="12.5" font-weight="700" fill="#1F543A">3D Trace Viewer</text>
+  <text x="778" y="218" class="mono" font-size="11.5" font-weight="600" fill="#2A6F4E">./exp trace-viewer</text>
+  <text x="778" y="237" class="sans" font-size="12" fill="#57524B">Multi-view RGB + diff</text>
+
+  <rect x="766" y="260" width="166" height="72" rx="8" fill="#FAF8F5" stroke="#BBDAC9" stroke-width="1"/>
+  <text x="778" y="281" class="sans" font-size="12.5" font-weight="700" fill="#1F543A">Trajectory Store</text>
+  <text x="778" y="301" class="mono" font-size="11.5" font-weight="600" fill="#2A6F4E">./exp traj</text>
+  <text x="778" y="320" class="sans" font-size="12" fill="#57524B">ATIF-v1.8 + DuckDB</text>
+</svg>

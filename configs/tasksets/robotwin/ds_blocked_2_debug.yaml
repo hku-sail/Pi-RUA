@@ -1,0 +1,17 @@
+name: robotwin/ds_blocked_2_debug
+benchmark: robotwin
+description: "2 RoboTwin 2.0 demo_clean tasks that were BLOCKED in the DeepSeek baseline run"
+mode: seed_grid
+seeds:
+- 100000
+tasks:
+- id: put_object_cabinet
+  suite: dual_arm_clean
+  max_steps: 250
+  seeds:
+  - 100044
+- id: scan_object
+  suite: dual_arm_clean
+  max_steps: 250
+  seeds:
+  - 100006

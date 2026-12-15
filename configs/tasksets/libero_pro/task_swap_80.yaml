@@ -1,0 +1,504 @@
+name: libero_pro/task_swap_80
+benchmark: libero_pro
+description: "All 80 LIBERO-PRO Task (_task) and Swap (_swap) perturbation variants across Spatial, Object, Goal, and LIBERO-10 (1 init state per variant)"
+mode: libero_suite
+defaults:
+  init_state_index: 0
+  seed: 0
+  settle_steps: 10
+tasks:
+  # LIBERO-Spatial Task (10)
+  - id: lpro_spatial_task_0
+    suite: libero_spatial_task
+    task: "0"
+    name: pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate
+    perturbation_axis: task
+    max_steps: 220
+  - id: lpro_spatial_task_1
+    suite: libero_spatial_task
+    task: "1"
+    name: pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate
+    perturbation_axis: task
+    max_steps: 220
+  - id: lpro_spatial_task_2
+    suite: libero_spatial_task
+    task: "2"
+    name: pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate
+    perturbation_axis: task
+    max_steps: 220
+  - id: lpro_spatial_task_3
+    suite: libero_spatial_task
+    task: "3"
+    name: pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate
+    perturbation_axis: task
+    max_steps: 220
+  - id: lpro_spatial_task_4
+    suite: libero_spatial_task
+    task: "4"
+    name: pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate
+    perturbation_axis: task
+    max_steps: 220
+  - id: lpro_spatial_task_5
+    suite: libero_spatial_task
+    task: "5"
+    name: pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate
+    perturbation_axis: task
+    max_steps: 220
+  - id: lpro_spatial_task_6
+    suite: libero_spatial_task
+    task: "6"
+    name: pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate
+    perturbation_axis: task
+    max_steps: 220
+  - id: lpro_spatial_task_7
+    suite: libero_spatial_task
+    task: "7"
+    name: pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate
+    perturbation_axis: task
+    max_steps: 220
+  - id: lpro_spatial_task_8
+    suite: libero_spatial_task
+    task: "8"
+    name: pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate
+    perturbation_axis: task
+    max_steps: 220
+  - id: lpro_spatial_task_9
+    suite: libero_spatial_task
+    task: "9"
+    name: pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate
+    perturbation_axis: task
+    max_steps: 220
+
+  # LIBERO-Spatial Swap (10)
+  - id: lpro_spatial_swap_0
+    suite: libero_spatial_swap
+    task: "0"
+    name: pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate
+    perturbation_axis: swap
+    max_steps: 220
+  - id: lpro_spatial_swap_1
+    suite: libero_spatial_swap
+    task: "1"
+    name: pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate
+    perturbation_axis: swap
+    max_steps: 220
+  - id: lpro_spatial_swap_2
+    suite: libero_spatial_swap
+    task: "2"
+    name: pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate
+    perturbation_axis: swap
+    max_steps: 220
+  - id: lpro_spatial_swap_3
+    suite: libero_spatial_swap
+    task: "3"
+    name: pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate
+    perturbation_axis: swap
+    max_steps: 220
+  - id: lpro_spatial_swap_4
+    suite: libero_spatial_swap
+    task: "4"
+    name: pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate
+    perturbation_axis: swap
+    max_steps: 220
+  - id: lpro_spatial_swap_5
+    suite: libero_spatial_swap
+    task: "5"
+    name: pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate
+    perturbation_axis: swap
+    max_steps: 220
+  - id: lpro_spatial_swap_6
+    suite: libero_spatial_swap
+    task: "6"
+    name: pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate
+    perturbation_axis: swap
+    max_steps: 220
+  - id: lpro_spatial_swap_7
+    suite: libero_spatial_swap
+    task: "7"
+    name: pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate
+    perturbation_axis: swap
+    max_steps: 220
+  - id: lpro_spatial_swap_8
+    suite: libero_spatial_swap
+    task: "8"
+    name: pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate
+    perturbation_axis: swap
+    max_steps: 220
+  - id: lpro_spatial_swap_9
+    suite: libero_spatial_swap
+    task: "9"
+    name: pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate
+    perturbation_axis: swap
+    max_steps: 220
+
+  # LIBERO-Object Task (10)
+  - id: lpro_object_task_0
+    suite: libero_object_task
+    task: "0"
+    name: pick_up_the_alphabet_soup_and_place_it_in_the_basket
+    perturbation_axis: task
+    max_steps: 280
+  - id: lpro_object_task_1
+    suite: libero_object_task
+    task: "1"
+    name: pick_up_the_cream_cheese_and_place_it_in_the_basket
+    perturbation_axis: task
+    max_steps: 280
+  - id: lpro_object_task_2
+    suite: libero_object_task
+    task: "2"
+    name: pick_up_the_salad_dressing_and_place_it_in_the_basket
+    perturbation_axis: task
+    max_steps: 280
+  - id: lpro_object_task_3
+    suite: libero_object_task
+    task: "3"
+    name: pick_up_the_bbq_sauce_and_place_it_in_the_basket
+    perturbation_axis: task
+    max_steps: 280
+  - id: lpro_object_task_4
+    suite: libero_object_task
+    task: "4"
+    name: pick_up_the_ketchup_and_place_it_in_the_basket
+    perturbation_axis: task
+    max_steps: 280
+  - id: lpro_object_task_5
+    suite: libero_object_task
+    task: "5"
+    name: pick_up_the_tomato_sauce_and_place_it_in_the_basket
+    perturbation_axis: task
+    max_steps: 280
+  - id: lpro_object_task_6
+    suite: libero_object_task
+    task: "6"
+    name: pick_up_the_butter_and_place_it_in_the_basket
+    perturbation_axis: task
+    max_steps: 280
+  - id: lpro_object_task_7
+    suite: libero_object_task
+    task: "7"
+    name: pick_up_the_milk_and_place_it_in_the_basket
+    perturbation_axis: task
+    max_steps: 280
+  - id: lpro_object_task_8
+    suite: libero_object_task
+    task: "8"
+    name: pick_up_the_chocolate_pudding_and_place_it_in_the_basket
+    perturbation_axis: task
+    max_steps: 280
+  - id: lpro_object_task_9
+    suite: libero_object_task
+    task: "9"
+    name: pick_up_the_orange_juice_and_place_it_in_the_basket
+    perturbation_axis: task
+    max_steps: 280
+
+  # LIBERO-Object Swap (10)
+  - id: lpro_object_swap_0
+    suite: libero_object_swap
+    task: "0"
+    name: pick_up_the_alphabet_soup_and_place_it_in_the_basket
+    perturbation_axis: swap
+    max_steps: 280
+  - id: lpro_object_swap_1
+    suite: libero_object_swap
+    task: "1"
+    name: pick_up_the_cream_cheese_and_place_it_in_the_basket
+    perturbation_axis: swap
+    max_steps: 280
+  - id: lpro_object_swap_2
+    suite: libero_object_swap
+    task: "2"
+    name: pick_up_the_salad_dressing_and_place_it_in_the_basket
+    perturbation_axis: swap
+    max_steps: 280
+  - id: lpro_object_swap_3
+    suite: libero_object_swap
+    task: "3"
+    name: pick_up_the_bbq_sauce_and_place_it_in_the_basket
+    perturbation_axis: swap
+    max_steps: 280
+  - id: lpro_object_swap_4
+    suite: libero_object_swap
+    task: "4"
+    name: pick_up_the_ketchup_and_place_it_in_the_basket
+    perturbation_axis: swap
+    max_steps: 280
+  - id: lpro_object_swap_5
+    suite: libero_object_swap
+    task: "5"
+    name: pick_up_the_tomato_sauce_and_place_it_in_the_basket
+    perturbation_axis: swap
+    max_steps: 280
+  - id: lpro_object_swap_6
+    suite: libero_object_swap
+    task: "6"
+    name: pick_up_the_butter_and_place_it_in_the_basket
+    perturbation_axis: swap
+    max_steps: 280
+  - id: lpro_object_swap_7
+    suite: libero_object_swap
+    task: "7"
+    name: pick_up_the_milk_and_place_it_in_the_basket
+    perturbation_axis: swap
+    max_steps: 280
+  - id: lpro_object_swap_8
+    suite: libero_object_swap
+    task: "8"
+    name: pick_up_the_chocolate_pudding_and_place_it_in_the_basket
+    perturbation_axis: swap
+    max_steps: 280
+  - id: lpro_object_swap_9
+    suite: libero_object_swap
+    task: "9"
+    name: pick_up_the_orange_juice_and_place_it_in_the_basket
+    perturbation_axis: swap
+    max_steps: 280
+
+  # LIBERO-Goal Task (10)
+  - id: lpro_goal_task_0
+    suite: libero_goal_task
+    task: "0"
+    name: open_the_middle_drawer_of_the_cabinet
+    perturbation_axis: task
+    max_steps: 300
+  - id: lpro_goal_task_1
+    suite: libero_goal_task
+    task: "1"
+    name: put_the_bowl_on_the_stove
+    perturbation_axis: task
+    max_steps: 300
+  - id: lpro_goal_task_2
+    suite: libero_goal_task
+    task: "2"
+    name: put_the_wine_bottle_on_top_of_the_cabinet
+    perturbation_axis: task
+    max_steps: 300
+  - id: lpro_goal_task_3
+    suite: libero_goal_task
+    task: "3"
+    name: open_the_top_drawer_and_put_the_bowl_inside
+    perturbation_axis: task
+    max_steps: 300
+  - id: lpro_goal_task_4
+    suite: libero_goal_task
+    task: "4"
+    name: put_the_bowl_on_top_of_the_cabinet
+    perturbation_axis: task
+    max_steps: 300
+  - id: lpro_goal_task_5
+    suite: libero_goal_task
+    task: "5"
+    name: push_the_plate_to_the_front_of_the_stove
+    perturbation_axis: task
+    max_steps: 300
+  - id: lpro_goal_task_6
+    suite: libero_goal_task
+    task: "6"
+    name: put_the_cream_cheese_in_the_bowl
+    perturbation_axis: task
+    max_steps: 300
+  - id: lpro_goal_task_7
+    suite: libero_goal_task
+    task: "7"
+    name: turn_on_the_stove
+    perturbation_axis: task
+    max_steps: 300
+  - id: lpro_goal_task_8
+    suite: libero_goal_task
+    task: "8"
+    name: put_the_bowl_on_the_plate
+    perturbation_axis: task
+    max_steps: 300
+  - id: lpro_goal_task_9
+    suite: libero_goal_task
+    task: "9"
+    name: put_the_wine_bottle_on_the_rack
+    perturbation_axis: task
+    max_steps: 300
+
+  # LIBERO-Goal Swap (10)
+  - id: lpro_goal_swap_0
+    suite: libero_goal_swap
+    task: "0"
+    name: open_the_middle_drawer_of_the_cabinet
+    perturbation_axis: swap
+    max_steps: 300
+  - id: lpro_goal_swap_1
+    suite: libero_goal_swap
+    task: "1"
+    name: put_the_bowl_on_the_stove
+    perturbation_axis: swap
+    max_steps: 300
+  - id: lpro_goal_swap_2
+    suite: libero_goal_swap
+    task: "2"
+    name: put_the_wine_bottle_on_top_of_the_cabinet
+    perturbation_axis: swap
+    max_steps: 300
+  - id: lpro_goal_swap_3
+    suite: libero_goal_swap
+    task: "3"
+    name: open_the_top_drawer_and_put_the_bowl_inside
+    perturbation_axis: swap
+    max_steps: 300
+  - id: lpro_goal_swap_4
+    suite: libero_goal_swap
+    task: "4"
+    name: put_the_bowl_on_top_of_the_cabinet
+    perturbation_axis: swap
+    max_steps: 300
+  - id: lpro_goal_swap_5
+    suite: libero_goal_swap
+    task: "5"
+    name: push_the_plate_to_the_front_of_the_stove
+    perturbation_axis: swap
+    max_steps: 300
+  - id: lpro_goal_swap_6
+    suite: libero_goal_swap
+    task: "6"
+    name: put_the_cream_cheese_in_the_bowl
+    perturbation_axis: swap
+    max_steps: 300
+  - id: lpro_goal_swap_7
+    suite: libero_goal_swap
+    task: "7"
+    name: turn_on_the_stove
+    perturbation_axis: swap
+    max_steps: 300
+  - id: lpro_goal_swap_8
+    suite: libero_goal_swap
+    task: "8"
+    name: put_the_bowl_on_the_plate
+    perturbation_axis: swap
+    max_steps: 300
+  - id: lpro_goal_swap_9
+    suite: libero_goal_swap
+    task: "9"
+    name: put_the_wine_bottle_on_the_rack
+    perturbation_axis: swap
+    max_steps: 300
+
+  # LIBERO-10 Task (10)
+  - id: lpro_10_task_0
+    suite: libero_10_task
+    task: "0"
+    name: LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket
+    perturbation_axis: task
+    max_steps: 520
+  - id: lpro_10_task_1
+    suite: libero_10_task
+    task: "1"
+    name: LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket
+    perturbation_axis: task
+    max_steps: 520
+  - id: lpro_10_task_2
+    suite: libero_10_task
+    task: "2"
+    name: KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it
+    perturbation_axis: task
+    max_steps: 520
+  - id: lpro_10_task_3
+    suite: libero_10_task
+    task: "3"
+    name: KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it
+    perturbation_axis: task
+    max_steps: 520
+  - id: lpro_10_task_4
+    suite: libero_10_task
+    task: "4"
+    name: LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate
+    perturbation_axis: task
+    max_steps: 520
+  - id: lpro_10_task_5
+    suite: libero_10_task
+    task: "5"
+    name: STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy
+    perturbation_axis: task
+    max_steps: 520
+  - id: lpro_10_task_6
+    suite: libero_10_task
+    task: "6"
+    name: LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate
+    perturbation_axis: task
+    max_steps: 520
+  - id: lpro_10_task_7
+    suite: libero_10_task
+    task: "7"
+    name: LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket
+    perturbation_axis: task
+    max_steps: 520
+  - id: lpro_10_task_8
+    suite: libero_10_task
+    task: "8"
+    name: KITCHEN_SCENE8_put_both_moka_pots_on_the_stove
+    perturbation_axis: task
+    max_steps: 520
+  - id: lpro_10_task_9
+    suite: libero_10_task
+    task: "9"
+    name: KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it
+    perturbation_axis: task
+    max_steps: 520
+
+  # LIBERO-10 Swap (10)
+  - id: lpro_10_swap_0
+    suite: libero_10_swap
+    task: "0"
+    name: LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket
+    perturbation_axis: swap
+    max_steps: 520
+  - id: lpro_10_swap_1
+    suite: libero_10_swap
+    task: "1"
+    name: LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket
+    perturbation_axis: swap
+    max_steps: 520
+  - id: lpro_10_swap_2
+    suite: libero_10_swap
+    task: "2"
+    name: KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it
+    perturbation_axis: swap
+    max_steps: 520
+  - id: lpro_10_swap_3
+    suite: libero_10_swap
+    task: "3"
+    name: KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it
+    perturbation_axis: swap
+    max_steps: 520
+  - id: lpro_10_swap_4
+    suite: libero_10_swap
+    task: "4"
+    name: LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate
+    perturbation_axis: swap
+    max_steps: 520
+  - id: lpro_10_swap_5
+    suite: libero_10_swap
+    task: "5"
+    name: STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy
+    perturbation_axis: swap
+    max_steps: 520
+  - id: lpro_10_swap_6
+    suite: libero_10_swap
+    task: "6"
+    name: LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate
+    perturbation_axis: swap
+    max_steps: 520
+  - id: lpro_10_swap_7
+    suite: libero_10_swap
+    task: "7"
+    name: LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket
+    perturbation_axis: swap
+    max_steps: 520
+  - id: lpro_10_swap_8
+    suite: libero_10_swap
+    task: "8"
+    name: KITCHEN_SCENE8_put_both_moka_pots_on_the_stove
+    perturbation_axis: swap
+    max_steps: 520
+  - id: lpro_10_swap_9
+    suite: libero_10_swap
+    task: "9"
+    name: KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it
+    perturbation_axis: swap
+    max_steps: 520

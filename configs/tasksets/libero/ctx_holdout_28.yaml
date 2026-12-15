@@ -1,0 +1,125 @@
+name: libero/ctx_holdout_28
+benchmark: libero
+description: "Held-out 28-task LIBERO blind validation split (exact complement of libero/baseline_12 within libero/all_40; 7 per suite, seed 0; uses official pruned_init[0] like libero/all_40, whereas libero/baseline_12 uses pinned demo_0 states[0])"
+mode: seed_grid
+seeds: [0]
+tasks:
+  # LIBERO-Spatial (7 tasks)
+  - id: libero-spatial-1
+    suite: libero_spatial
+    name: pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate
+    max_steps: 280
+  - id: libero-spatial-2
+    suite: libero_spatial
+    name: pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate
+    max_steps: 280
+  - id: libero-spatial-5
+    suite: libero_spatial
+    name: pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate
+    max_steps: 280
+  - id: libero-spatial-6
+    suite: libero_spatial
+    name: pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate
+    max_steps: 280
+  - id: libero-spatial-7
+    suite: libero_spatial
+    name: pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate
+    max_steps: 280
+  - id: libero-spatial-8
+    suite: libero_spatial
+    name: pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate
+    max_steps: 280
+  - id: libero-spatial-9
+    suite: libero_spatial
+    name: pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate
+    max_steps: 280
+
+  # LIBERO-Object (7 tasks)
+  - id: libero-object-3
+    suite: libero_object
+    name: pick_up_the_bbq_sauce_and_place_it_in_the_basket
+    max_steps: 280
+  - id: libero-object-4
+    suite: libero_object
+    name: pick_up_the_ketchup_and_place_it_in_the_basket
+    max_steps: 280
+  - id: libero-object-5
+    suite: libero_object
+    name: pick_up_the_tomato_sauce_and_place_it_in_the_basket
+    max_steps: 280
+  - id: libero-object-6
+    suite: libero_object
+    name: pick_up_the_butter_and_place_it_in_the_basket
+    max_steps: 280
+  - id: libero-object-7
+    suite: libero_object
+    name: pick_up_the_milk_and_place_it_in_the_basket
+    max_steps: 280
+  - id: libero-object-8
+    suite: libero_object
+    name: pick_up_the_chocolate_pudding_and_place_it_in_the_basket
+    max_steps: 280
+  - id: libero-object-9
+    suite: libero_object
+    name: pick_up_the_orange_juice_and_place_it_in_the_basket
+    max_steps: 280
+
+  # LIBERO-Goal (7 tasks)
+  - id: libero-goal-1
+    suite: libero_goal
+    name: put_the_bowl_on_the_stove
+    max_steps: 300
+  - id: libero-goal-2
+    suite: libero_goal
+    name: put_the_wine_bottle_on_top_of_the_cabinet
+    max_steps: 300
+  - id: libero-goal-3
+    suite: libero_goal
+    name: open_the_top_drawer_and_put_the_bowl_inside
+    max_steps: 300
+  - id: libero-goal-4
+    suite: libero_goal
+    name: put_the_bowl_on_top_of_the_cabinet
+    max_steps: 300
+  - id: libero-goal-6
+    suite: libero_goal
+    name: put_the_cream_cheese_in_the_bowl
+    max_steps: 300
+  - id: libero-goal-8
+    suite: libero_goal
+    name: put_the_bowl_on_the_plate
+    max_steps: 300
+  - id: libero-goal-9
+    suite: libero_goal
+    name: put_the_wine_bottle_on_the_rack
+    max_steps: 300
+
+  # LIBERO-10 / Long (7 tasks)
+  - id: libero-10-1
+    suite: libero_10
+    name: LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket
+    max_steps: 520
+  - id: libero-10-2
+    suite: libero_10
+    name: KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it
+    max_steps: 520
+  - id: libero-10-4
+    suite: libero_10
+    name: LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate
+    max_steps: 520
+  - id: libero-10-5
+    suite: libero_10
+    name: STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy
+    max_steps: 520
+  - id: libero-10-6
+    suite: libero_10
+    name: LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate
+    max_steps: 520
+  - id: libero-10-7
+    suite: libero_10
+    name: LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket
+    max_steps: 520
+  - id: libero-10-8
+    suite: libero_10
+    name: KITCHEN_SCENE8_put_both_moka_pots_on_the_stove
+    max_steps: 520

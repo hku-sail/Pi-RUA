@@ -1,0 +1,13 @@
+name: r2r_ce
+description: "R2R-CE continuous navigation in headless Habitat-Sim"
+env_ref: r2r_ce
+integration: habitat
+backend: local_venv
+cameras: [ego]
+extra_cli_args:
+  split: rand100
+  max_steps: 200
+native_env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  EMBODIEDSCORE_SCENE_ROOT: "{workspace_root}/.runtime-cache/r2r-ce/mp3d-rebuilt"
+  HABITAT_EGL_DIR: "{workspace_root}/.runtime-cache/robotwin-vulkan"

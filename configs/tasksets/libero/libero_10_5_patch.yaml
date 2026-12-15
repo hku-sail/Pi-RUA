@@ -1,0 +1,10 @@
+name: libero/libero_10_5_patch
+benchmark: libero
+description: "Single LIBERO-10 task (libero-10-5) that previously hit the 120-image API cap under identity context policy"
+mode: seed_grid
+seeds: [0]
+tasks:
+  - id: libero-10-5
+    suite: libero_10
+    name: STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy
+    max_steps: 520

@@ -1,0 +1,16 @@
+name: deepseek_official
+description: "DeepSeek official Responses API (deepseek-flash, reasoning=high) via enterprise proxy"
+model: deepseek-flash
+provider_profile: passthrough.responses
+provider_url: https://api.deepseek.com
+provider_url_env: DEEPSEEK_BASE_URL
+api_key_env: DEEPSEEK_API_KEY
+env_file: null
+use_proxy: true
+reasoning_effort: high
+context_window: 1048576
+provider_timeout_s: 300
+provider_retries: 2
+preflight:
+  first_tool_choice: auto
+  second_tool_choice: auto

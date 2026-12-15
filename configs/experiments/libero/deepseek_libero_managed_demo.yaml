@@ -1,0 +1,19 @@
+name: deepseek_libero_managed_demo
+description: "Single LIBERO Goal task with DeepSeek Flash and the managed EGL runtime"
+
+benchmark: libero_managed
+taskset: libero/demo_goal7
+protocol: direct_rgb_compact_v2
+model: deepseek_official
+
+harness_overrides:
+  execution:
+    context_policy: identity
+
+execution:
+  repeats: 1
+  concurrency: 1
+  gpus: [0]
+  base_port: 19700
+
+tags: [demo, libero, deepseek, harness_v2]

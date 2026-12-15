@@ -1,0 +1,64 @@
+name: deepseek_all40_pi_agent_identity
+description: "DeepSeek official on LIBERO all_40 (40 tasks, 1 seed/init each) via Pi Coding Agent — identity context policy"
+
+benchmark: libero
+taskset: libero/all_40
+protocol: direct_rgb_compact_v2
+model: deepseek_official
+
+harness_overrides:
+  mcp_tools:
+    view_env_state: true
+    capture_scene: true
+    locate:
+      enabled: true
+      methods: [triangulate, epipolar]
+      epipolar_guidance: true
+      sam3: false
+    crop_zoom: true
+    move:
+      enabled: true
+      max_steps_per_call: 32
+    grasp: true
+    release: true
+    hold: true
+    finish: true
+
+  skills:
+    enabled: true
+    disclosure_mode: mcp_unified
+    auto_filter_by_capabilities: true
+    select:
+      - evidence-driven-gripper
+      - rgb-grounding
+      - pose-targeting
+      - grasp-geometry
+      - held-object-geometry
+      - placement-and-engagement
+      - contact-effect
+      - motion-recovery
+      - grasp-verification-and-calibration
+      - goal-state-verification
+
+  prompts:
+    system_files:
+      - context/prompts/general/manipulation_v1.md
+
+  agent:
+    backend: pi_agent
+    sdk_tools:
+      mode: mcp_only
+      allow_capabilities: []
+      allow_builtins: []
+
+  execution:
+    context_policy: identity
+
+execution:
+  repeats: 1
+  concurrency: 10
+  gpus: [0]
+  base_port: 21800
+  stop_on_invalid: false
+
+tags: [libero, all40, pi_agent, deepseek, harness_v2, compact, general_skills_v5, crop_zoom, epipolar, identity]

@@ -1,0 +1,213 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  UV_PYTHON: "3.11"
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  lint-and-complexity:
+    name: Lint & Complexity (ruff + C901 ratchet)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Install ruff
+        run: |
+          uv venv .venv-lint --python 3.11
+          uv pip install --python .venv-lint/bin/python "ruff==0.17.6"
+      - name: Run ruff check
+        run: .venv-lint/bin/ruff check src tests tools scripts docker
+      - name: Verify C901 function-level ratchet budget
+        run: |
+          .venv-lint/bin/python -c '
+          from pathlib import Path
+          import re, sys, tomllib
+          BUDGET = 0  # Ratcheted down to 0/0: 47 -> 38 (Phase 2) -> 0 (Phases 3-5 complete)
+          cfg = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))
+          lint = cfg.get("tool", {}).get("ruff", {}).get("lint", {})
+          selected = {str(c).upper() for c in (lint.get("select") or ())}
+          if not ({"C90", "C901"} & selected):
+              sys.exit(f"pyproject.toml must select C90/C901 in tool.ruff.lint.select, got {sorted(selected)}")
+          ignored = {str(c).upper() for c in (lint.get("ignore") or ())}
+          if {"C90", "C901"} & ignored:
+              sys.exit(f"pyproject.toml must not ignore C90/C901 in tool.ruff.lint.ignore, got {sorted(ignored)}")
+          max_complexity = lint.get("mccabe", {}).get("max-complexity")
+          if max_complexity != 25:
+              sys.exit(f"pyproject.toml tool.ruff.lint.mccabe.max-complexity must be 25, got {max_complexity!r}")
+          for glob, codes in (lint.get("per-file-ignores") or {}).items():
+              if any(str(c).upper() in {"C90", "C901"} for c in codes):
+                  sys.exit(f"pyproject.toml per-file-ignores must not ignore C90/C901: {glob!r} -> {codes!r}")
+          pat_c90 = re.compile(r"#\s*noqa:\s*[^\n]*\bC90(?:1)?\b", re.IGNORECASE)
+          pat_file_noqa = re.compile(
+              r"#\s*(?:ruff|flake8):\s*noqa\b(?:\s*(?:#.*)?$|\s*:\s*[^\n]*\bC90(?:1)?\b)",
+              re.IGNORECASE,
+          )
+          pat_bare = re.compile(r"#\s*(?:(?:ruff|flake8):\s*)?noqa(?:\s*(?:#.*)?$)", re.IGNORECASE)
+          tag = re.compile(r"v2\.3-ratchet:\s*PR\s+[0-9]+\.[0-9]+")
+          hits, untagged, forbidden = [], [], []
+          for root in ("src", "tools", "scripts", "docker"):
+              for p in sorted(Path(root).rglob("*.py")):
+                  if "tests" in p.parts:
+                      continue
+                  for i, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+                      if pat_bare.search(line) or pat_file_noqa.search(line):
+                          forbidden.append(f"{p}:{i}: {line.strip()}")
+                          continue
+                      if pat_c90.search(line):
+                          hits.append(f"{p}:{i}")
+                          if not tag.search(line):
+                              untagged.append(f"{p}:{i}")
+          if forbidden:
+              sys.exit("Forbidden bare/file-level noqa bypass found:\n  " + "\n  ".join(forbidden))
+          if untagged:
+              sys.exit("Untagged noqa:C901 found:\n  " + "\n  ".join(untagged))
+          if len(hits) > BUDGET:
+              sys.exit(f"C901 ratchet exceeded: {len(hits)} > {BUDGET}")
+          print(f"C901 ratchet OK: {len(hits)}/{BUDGET} (max-complexity={max_complexity})")
+          '
+
+  typecheck:
+    name: Typecheck (pyright tiered)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Sync workspace typing environment
+        run: uv sync --frozen --all-packages --extra dev
+      - name: Run pyright
+        run: uv run pyright
+
+  architecture-and-hygiene:
+    name: Architecture DAG & Repo Hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Install lightweight gate environment
+        run: |
+          uv venv .venv-gate --python 3.11
+          uv pip install --python .venv-gate/bin/python -e . --no-deps
+          uv pip install --python .venv-gate/bin/python \
+            "pytest>=8" "pydantic>=2,<3" "PyYAML>=6,<7" "rich>=13" \
+            "httpx>=0.28,<1" "jsonschema>=4.18" "pillow>=10" "numpy>=1.24" \
+            "fastapi>=0.115,<1" "uvicorn>=0.29,<1" "huggingface-hub>=0.28,<2"
+      - name: Run DAG, docs integrity, and public/private hygiene checks
+        env:
+          PYTHONPATH: src:tools/exp_runner:tools/viewer:tools/traj_store
+        run: |
+          .venv-gate/bin/pytest -q \
+            tests/pi_rua/core/test_layer_boundaries.py \
+            tests/pi_rua/core/test_docs_integrity.py \
+            tests/pi_rua/core/test_repo_hygiene.py
+
+  unit-tests-core:
+    name: Unit Tests (core / docs / docker / viewer)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Provision pure-CPU core + viewer test env
+        run: |
+          uv venv .venv-core --python 3.11
+          uv pip install --python .venv-core/bin/python -e ".[dev]" -e tools/exp_runner -e tools/viewer --no-deps
+          uv pip install --python .venv-core/bin/python \
+            "pytest>=8" "pydantic>=2,<3" "PyYAML>=6,<7" "rich>=13" \
+            "httpx>=0.28,<1" "jsonschema>=4.18" "pillow>=10" "numpy>=1.24" \
+            "fastapi>=0.115,<1" "uvicorn>=0.29,<1" "huggingface-hub>=0.28,<2"
+      - name: Run pure-CPU core, docs, docker, and viewer suites
+        env:
+          PYTHONPATH: src:tools/exp_runner:tools/viewer:tools/traj_store
+        run: |
+          .venv-core/bin/pytest -q -m "not internal and not gpu" \
+            tests/pi_rua tests/docs tests/docker tools/viewer/tests
+
+  unit-tests-tools:
+    name: Unit Tests (exp_runner / traj_store)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Provision isolated tools workspace env (with pyarrow/duckdb/atif)
+        run: |
+          uv venv .venv-tools --python 3.11
+          uv pip install --python .venv-tools/bin/python -e . -e tools/exp_runner --no-deps
+          uv pip install --python .venv-tools/bin/python -e "tools/traj_store[dev]"
+          uv pip install --python .venv-tools/bin/python \
+            "rich>=13" "httpx>=0.28,<1" "jsonschema>=4.18" "numpy>=1.24" \
+            "fastapi>=0.115,<1" "uvicorn>=0.29,<1" "huggingface-hub>=0.28,<2" \
+            "build>=1" "tomli-w>=1" "setuptools>=77.0.3"
+      - name: Run exp_runner & traj_store suites
+        env:
+          PYTHONPATH: src:tools/exp_runner:tools/traj_store
+        run: |
+          .venv-tools/bin/pytest -q -m "not internal and not gpu" \
+            tests/exp_runner tools/traj_store/tests
+
+  packaging-smoke:
+    name: Packaging Smoke (sdist -> wheel -> clean venv)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Install build & twine
+        run: |
+          uv venv .venv-build --python 3.11 --seed
+          uv pip install --python .venv-build/bin/python "build>=1" "twine>=6" "tomli-w>=1" "setuptools>=77.0.3"
+      - name: Build pi-rua & pi-rua-runtime wheels strictly FROM sdist + validate contents
+        run: |
+          .venv-build/bin/python scripts/release/prepare.py --output-dir /tmp/rc-smoke
+      - name: Verify embedded license files & clean venv import
+        run: |
+          uv venv /tmp/venv-wheel-smoke --python 3.11
+          uv pip install --python /tmp/venv-wheel-smoke/bin/python /tmp/rc-smoke/dist/pi_rua-*.whl
+          /tmp/venv-wheel-smoke/bin/python -I -c '
+          import pathlib, sys, pi_rua
+          root = pathlib.Path(pi_rua.__file__).parent
+          assert root.is_relative_to(sys.prefix)
+          assert (root / "py.typed").is_file()
+          for rel in (
+              "envs/adapters/libero/pinned_tasks/tasks/LICENSE",
+              "envs/adapters/libero/pinned_tasks/tasks/NOTICE",
+              "envs/adapters/robodojo/UPSTREAM_LICENSE",
+          ):
+              assert (root / rel).is_file(), f"Missing packaged license: {rel}"
+          for name in pi_rua.__all__:
+              getattr(pi_rua, name)
+          print("Wheel import & license verification OK:", pi_rua.__version__)
+          '
+          /tmp/venv-wheel-smoke/bin/pi-rua --version
+          /tmp/venv-wheel-smoke/bin/python -m pi_rua --version
+          uv venv /tmp/venv-runtime-smoke --python 3.11
+          uv pip install --python /tmp/venv-runtime-smoke/bin/python /tmp/rc-smoke/dist/pi_rua_runtime-*.whl
+          /tmp/venv-runtime-smoke/bin/python -I -c '
+          import importlib.util, pathlib, pi_rua
+          root = pathlib.Path(pi_rua.__file__).parent
+          assert importlib.util.find_spec("exp_runner") is None
+          assert importlib.util.find_spec("openai_codex") is None
+          assert (root / "envs/adapters/robodojo/UPSTREAM_LICENSE").is_file()
+          print("Runtime wheel isolation OK:", pi_rua.__version__)
+          '
