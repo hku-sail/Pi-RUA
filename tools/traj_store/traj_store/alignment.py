@@ -352,10 +352,14 @@ def _align_tier2_content_anchors(
             wc, unclaimed_results, aliases
         )
 
-    tier2_unique_claims: dict[str, list[str]] = {}
+    # Track only results that could match. Calls with multiple candidates still compete for them.
+    tier2_claims: dict[str, list[str]] = {
+        cands[0].internal_call_id: [] for cands, _ in tier2_candidates.values() if len(cands) == 1
+    }
     for wid, (cands, _ev) in tier2_candidates.items():
-        if len(cands) == 1:
-            tier2_unique_claims.setdefault(cands[0].internal_call_id, []).append(wid)
+        for candidate in cands:
+            if candidate.internal_call_id in tier2_claims:
+                tier2_claims[candidate.internal_call_id].append(wid)
 
     for wid, (cands, ev) in tier2_candidates.items():
         cand_ids = [c.internal_call_id for c in cands]
@@ -379,7 +383,7 @@ def _align_tier2_content_anchors(
             )
         else:
             cid = cand_ids[0]
-            claimants = tier2_unique_claims.get(cid, [])
+            claimants = tier2_claims[cid]
             if len(claimants) == 1:
                 records[wid] = AlignmentRecord(
                     wire_call_id=wid,
@@ -400,7 +404,7 @@ def _align_tier2_content_anchors(
                     evidence={
                         **ev,
                         "reason": "competing_wire_calls_for_same_candidate",
-                        "competing_wire_ids": sorted(claimants),
+                        "competing_wire_ids": sorted(set(claimants)),
                     },
                 )
 

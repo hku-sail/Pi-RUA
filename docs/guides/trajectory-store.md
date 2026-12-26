@@ -88,6 +88,11 @@ discovery → turns → alignment → media_calibration → atif_assembly
 
 Downstream export is split into pluggable exporters under `tools/traj_store/traj_store/exporters/` (`openai_messages`, `ms_swift`, and `atif_dir` via `atif_io.py`).
 
+After ID-based matches, a content match requires a single candidate that no other call can use.
+For example, if the image from one `move` call matches only result A and a text-only repeat could
+match A or B, both calls are `ambiguous`. Neither inherits physics steps, robot state, or camera
+calibration. Repack from the original session to apply this rule to an existing archive.
+
 ### Online Archival During Batch Runs (`trajectory_store:` YAML)
 
 To archive episodes automatically as they finish during a `dynamic_worklist` batch run, first initialize the isolated `traj-tools` environment (`./scripts/setup_traj_tools.sh`) and confirm `traj_tools_python` in `configs/runtime.local.yaml` (defaults to `.venvs/traj-tools/bin/python`). Then enable `trajectory_store` in `configs/runtime.local.yaml` or an experiment recipe (validated by `tools/exp_runner/exp_runner/config/trajectory_store.py`):

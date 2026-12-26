@@ -136,6 +136,32 @@ def test_tier2_content_anchor_unique_match_with_snapshot_alias() -> None:
     assert outcome.records_by_wire_id["call_wire_locate"].internal_call_id == "mcp_target"
 
 
+def test_tier2_single_candidate_is_ambiguous_when_other_calls_can_use_it() -> None:
+    # Only one call retained its image on the wire. Either text-only call could own that result.
+    args = {"max_steps": 1}
+    wire = [
+        WireToolCallSpec("text_b", "move", args, args),
+        WireToolCallSpec("image", "move", args, args, output_image_sha256s=("frame_1",)),
+        WireToolCallSpec("text_a", "move", args, args),
+    ]
+    internal = [
+        InternalToolResultSpec("mcp_1", "move", args, True, {}, image_sha256s=("frame_1",)),
+        InternalToolResultSpec("mcp_2", "move", args, True, {}, image_sha256s=("frame_2",)),
+    ]
+
+    outcome = align_tool_calls(wire, internal)
+
+    record = outcome.records_by_wire_id["image"]
+    assert record.status == "ambiguous"
+    assert record.internal_call_id is None
+    assert record.candidate_internal_call_ids == ["mcp_1"]
+    assert record.evidence["reason"] == "competing_wire_calls_for_same_candidate"
+    assert record.evidence["competing_wire_ids"] == ["image", "text_a", "text_b"]
+    assert outcome.records_by_wire_id["text_a"].candidate_internal_call_ids == ["mcp_1", "mcp_2"]
+    assert outcome.summary.ambiguous == 3
+    assert outcome.matched_results_by_wire_id == {}
+
+
 def test_ambiguous_duplicate_calls_without_bridge_never_misassign_calibration_or_physics() -> None:
     # No activity bridge; two identical calls with same name, same args, same image sha256
     blob_bytes = _png_bytes((10, 20, 30))
