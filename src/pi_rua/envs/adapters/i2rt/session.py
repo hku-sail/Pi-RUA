@@ -85,14 +85,25 @@ class I2rtSession(PreparedEpisodeSession):
                 raise RuntimeError("Cannot finalize before an episode is prepared")
             err = error or getattr(agent_result, "error", None)
             live = self.episode.description.metadata.get("mode") in ("live_commissioning", "live_manipulation")
-            outcome = self.episode.finalize(
-                reason="agent_error" if err else "execution_complete" if live else "preview_complete"
-            )
+            already_finished = bool(getattr(self.episode, "finished", False))
+            if already_finished and isinstance(getattr(self.episode, "outcome", None), dict):
+                # A finish receipt is authoritative even when the agent reports a late error.
+                outcome = dict(self.episode.outcome)
+                task_success = outcome.get("task_success")
+                if task_success is not None and type(task_success) is not bool:
+                    task_success = None
+                failure_category = outcome.get("failure_category") or ("physical_unscored" if live else "preview_only")
+            else:
+                outcome = self.episode.finalize(
+                    reason="agent_error" if err else "execution_complete" if live else "preview_complete"
+                )
+                task_success = None
+                failure_category = "agent_error" if err else "physical_unscored" if live else "preview_only"
             self.result = EpisodeOutcome(
-                success=None,
+                success=task_success,
                 accepted=False,
                 retryable=False,
-                failure_category="agent_error" if err else "physical_unscored" if live else "preview_only",
+                failure_category=failure_category,
                 metadata={**outcome, "physical_task_evaluated": False, "execution_uncertain": False},
             )
         return self.result

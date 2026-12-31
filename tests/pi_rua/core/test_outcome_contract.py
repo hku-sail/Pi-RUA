@@ -8,6 +8,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from pi_rua.envs.adapters.base import EpisodeOutcome
+from pi_rua.envs.adapters.i2rt.session import I2rtSession
 from pi_rua.envs.adapters.prepared_episode import PreparedEpisodeSession
 from pi_rua.envs.adapters.robolab.session import Session as RoboLabSession
 from pi_rua.envs.services.environment.client import ExecutionUncertain
@@ -224,6 +225,25 @@ class OutcomeContractTests(unittest.TestCase):
         rec = build_run_result(_make_args(), agent_result=None, error_msg=None, elapsed_s=1.0, outcome=res)
         self.assertTrue(rec["execution_uncertain"])
         self.assertEqual(rec["outcome_contract_version"], OUTCOME_CONTRACT_VERSION)
+
+    def test_i2rt_sealed_finish_survives_late_agent_error(self) -> None:
+        context = _DummyContext()
+        sess = I2rtSession(context, configure_tools=lambda _s: ())
+        sess.episode = SimpleNamespace(
+            description=SimpleNamespace(metadata={"mode": "preview_only"}),
+            finished=True,
+            outcome={"task_success": None, "reason": "preview_complete", "physical_task_evaluated": False},
+        )
+
+        result = sess.finalize(
+            agent_result=AgentResult(success=False, error="late provider error"),
+            error="late provider error",
+        )
+
+        self.assertFalse(result.accepted)
+        self.assertIsNone(result.success)
+        self.assertEqual(result.failure_category, "preview_only")
+        self.assertEqual(result.metadata["reason"], "preview_complete")
 
     def test_robolab_preserves_interrupted_agent_error_and_uncertain(self) -> None:
         # Ctrl-C on robolab with native metadata failure_category="episode_incomplete" must stay user_interrupted
