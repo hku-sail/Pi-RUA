@@ -74,6 +74,7 @@ Success rates (`SR`, 100% valid `294/294` episodes) across five core benchmarks 
 
 Manipulation benchmarks use `direct_rgb_compact_v2`; Habitat R2R-CE uses `vln_rgb_guided_v2`. Macro Avg weights the 5 benchmarks equally; Micro Avg weights all 294 episodes equally (`135/294`, `134/294`, `186/294`, and `203/294`).
 
+> **RoboCasa** · GPT-6.1sol completed **18/24** episodes on [24 atomic tasks](configs/tasksets/robocasa/atomic_24.yaml), one seed each. The separate RoboCasa365 agent benchmark includes 18 atomic and 32 composite tasks. [![External RoboCasa365 reference for agents on 50 kitchen tasks](https://img.shields.io/badge/RoboCasa365%20reference-50%20tasks-2E626E)](https://physicalysis.com/rankings/agents/kitchens#chart "View the results on Physicalysis")
 ## Quick Start
 
 ### Install with an Agent (Recommended)
